@@ -50,8 +50,8 @@ This glossary is the single source of truth for playbook terminology. Each core 
 
 | Term | Definition |
 |---|---|
-| Build Machine | The single remotely accessible machine that hosts the Executor, all builds, and all signing material. |
-| Manager Environment | The sandboxed environment bundled with the Manager, used for coordination and light work only. Builds and training MUST NOT run in the Manager Environment. |
+| Build Machine | The single remotely accessible machine that hosts the Executor, all builds, and all signing material. In the reference deployment it is called "the Work Machine". |
+| Manager Environment | The sandboxed environment bundled with the Manager, used for coordination and light work only. Builds and training MUST NOT run in the Manager Environment. In the reference deployment it is called "the Office". |
 | Heavy Job | A CPU- or memory-intensive operation (build, rendering, long Executor task, training run) subject to the Mutual-Exclusion Lock. |
 | Mutual-Exclusion Lock | The blocking lock that serializes Heavy Jobs on the Build Machine; see [scripts/heavy-lock.sh](../scripts/heavy-lock.sh). |
 | Always-on Rules | The rule set loaded into every Session, capped at 2,000 tokens; see [D7](02-workflow-spec.md#d7-always-on-rules-budget). |

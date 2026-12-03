@@ -1,8 +1,28 @@
+<div align="center">
+
 # personal-agent-team
 
 **Purpose: a field-tested operating spec for a four-role team — one human, a coordinating agent, a coding agent, and platform services — that ships software under the controls of a small team, on free-tier infrastructure.**
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
+[![Docs: English](https://img.shields.io/badge/Docs-English-green?style=flat-square)](docs/00-glossary.md)
+[![README: 中文](https://img.shields.io/badge/README-%E4%B8%AD%E6%96%87-orange?style=flat-square)](README.md)
+
+</div>
+
 [中文版](README.md)
+
+## Contents
+
+- [What This System Is](#what-this-system-is)
+- [Currently Available Capabilities](#currently-available-capabilities)
+- [Core Mechanisms](#core-mechanisms)
+- [Repository Layout](#repository-layout)
+- [How to Adopt This Playbook](#how-to-adopt-this-playbook)
+- [Scope and Disclosure](#scope-and-disclosure)
+- [License](#license)
+
+---
 
 ## What This System Is
 
@@ -17,12 +37,32 @@ Target adopters: solo developers and teams of two to five. The pipeline runs on 
 
 The collaboration sequence is fixed: **Boss decides → Manager packages → Executor builds → Manager verifies → Boss accepts.** The Manager does not write code in the Executor's place; the Executor does not ship past the Manager; the Boss does not modify implementation details. The role boundaries are the quality gate. Full definitions: [Team Architecture](docs/01-team-architecture.md).
 
+```mermaid
+flowchart LR
+    B["Boss (human)"]
+    subgraph ME["Manager Environment"]
+        M["Manager · Muse"]
+    end
+    subgraph BM["Build Machine"]
+        E["Executor · Antigravity"]
+    end
+    C["Collaborators (platforms and services)"]
+    B -->|"1. Direction and decisions"| M
+    M -->|"2. Task Packages"| E
+    E -->|"3. Results with evidence"| M
+    M -->|"4. Verified delivery"| B
+    C -.->|"Capacity on demand"| M
+    C -.->|"Build and test capacity"| E
+```
+
 The system runs on two environments:
 
-- **Manager Environment.** The temporary sandbox bundled with the subscription. It hosts coordination, Task Package authoring, review, and scheduling; builds do not run here.
-- **Build Machine.** A rented cloud development machine that hosts builds, signing, Executor Sessions, and long jobs. The reference deployment is one InstaBox instance with 4 vCPUs and 8 GB of RAM, as of writing. See [Environment Topology](docs/01-team-architecture.md#a9-environment-topology).
+- **Manager Environment** (called "the Office" in the reference deployment). The temporary sandbox bundled with the subscription. It hosts coordination, Task Package authoring, review, and scheduling; builds do not run here.
+- **Build Machine** (called "the Work Machine" in the reference deployment). A rented cloud development machine that hosts builds, signing, Executor Sessions, and long jobs. The reference deployment is one InstaBox instance with 4 vCPUs and 8 GB of RAM, as of writing. See [Environment Topology](docs/01-team-architecture.md#a9-environment-topology).
 
 Cost structure: the Manager and the Executor are subscription AI tools; build, compute, device testing, code hosting, and backup capacity come from platform free tiers. The pipeline requires no expenditure beyond one mainstream AI subscription. Human input is exactly two functions: decisions and final acceptance.
+
+---
 
 ## Currently Available Capabilities
 
@@ -50,6 +90,8 @@ Proven workflow-level capabilities: continuous iteration and release for real ap
 
 - **Additional stack profiles, multiple Executors, role fission, deeper automation.** Reserved extension paths, untested. See [Reserved Extension Paths](docs/04-capabilities-and-extensions.md#reserved-extension-paths).
 
+---
+
 ## Core Mechanisms
 
 - **Decisions first (D0).** Research is completed in full before a decision item is presented; items are presented one at a time.
@@ -62,6 +104,8 @@ Proven workflow-level capabilities: continuous iteration and release for real ap
 
 Full spec: [Development Workflow Spec](docs/02-workflow-spec.md). Android implementation layer: [Android Profile](docs/03-android-profile.md).
 
+---
+
 ## Repository Layout
 
 | Directory | Contents |
@@ -71,11 +115,26 @@ Full spec: [Development Workflow Spec](docs/02-workflow-spec.md). Android implem
 | `checklists/` | [Quota Circuit Breaker](checklists/quota-circuit-breaker.md), [Release Gate](checklists/release-gate.md), [Rules Pruning](checklists/rules-pruning.md) |
 | `scripts/` | [Heavy-Job Lock](scripts/heavy-lock.sh), [Gradle Dual Cache](scripts/gradle-dual-cache.md), [Cloud Device Smoke Round](scripts/testlab-smoke.sh), [Usage Snapshot Hook](scripts/usage-snapshot-hook.sh) |
 
+---
+
+## How to Adopt This Playbook
+
+1. **Set up the two environments.** Use the subscription sandbox as the Manager Environment and rent one small cloud development machine as the Build Machine; builds, signing, and long jobs run only on the Build Machine. See [Environment Topology](docs/01-team-architecture.md#a9-environment-topology).
+2. **Fix the four roles and the sequence.** The Boss only decides and accepts; the Manager only packages and verifies; the Executor only implements Task Packages; Collaborators connect on demand. See [Team Architecture](docs/01-team-architecture.md).
+3. **Install two disciplines first.** The Task Package contract (D3) and Quota Circuit Breakers (D5) come first; the remaining mechanisms follow. See [Development Workflow Spec](docs/02-workflow-spec.md).
+4. **Connect Collaborators on demand.** Code hosting and the notification channel first; compute, Cloud Device Testing, and backup one at a time as projects require, with each credential placed in its storage domain. See [Platform Access and Credentials](docs/05-platform-access-and-credentials.md).
+5. **Run one small project end to end.** Validate the role split and the gates with one full release cycle (decide → package → build → verify → accept) before scaling to parallel projects. See [Proven Capabilities](docs/04-capabilities-and-extensions.md#proven-capabilities).
+6. **Gate every release.** Render previews for UI changes, run a cloud-device Smoke Round before release, and execute the Acceptance Checklist on physical hardware for every version. See [Release Gate](checklists/release-gate.md).
+
+---
+
 ## Scope and Disclosure
 
 This lineup is tested with exactly one combination: Muse as Manager and Antigravity as Executor. Other agents are untested; drop-in substitution is not guaranteed. The tool-independent parts — the four-role split, the Task Package contract, Quota Circuit Breakers, Tiered Verification, Render Acceptance, real-device acceptance — are designed to transfer to other agents and stacks; substitution of the Executor changes tool configuration, not the method.
 
 Free-tier figures in this playbook are orders of magnitude as of writing. Platform policies change; consult the official source for current values.
+
+---
 
 ## License
 

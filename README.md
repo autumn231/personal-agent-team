@@ -1,8 +1,28 @@
+<div align="center">
+
 # personal-agent-team
 
 **定位：本手册定义一套四角色协作规范——真人、经理 agent、执行者 agent、平台服务——使小团队规模的软件交付在免费层基础设施上受控运行。**
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
+[![Docs: English](https://img.shields.io/badge/Docs-English-green?style=flat-square)](docs/00-glossary.md)
+[![README: 中文](https://img.shields.io/badge/README-%E4%B8%AD%E6%96%87-orange?style=flat-square)](README.md)
+
+</div>
+
 [English version](README.en.md)
+
+## 目录
+
+- [这套体系是什么](#这套体系是什么)
+- [目前可用的能力](#目前可用的能力)
+- [核心机制](#核心机制)
+- [仓库导览](#仓库导览)
+- [如何套用这套手册](#如何套用这套手册)
+- [适用范围与诚实声明](#适用范围与诚实声明)
+- [许可证](#许可证)
+
+---
 
 ## 这套体系是什么
 
@@ -17,12 +37,32 @@
 
 协作时序固定：**老板拍板 → 经理拆包 → 执行者落地 → 经理验收 → 老板终验**。经理不代执行者写代码，执行者不越过经理交付，老板不介入实现细节。分工边界即质量门禁。完整定义见 [团队架构](docs/01-team-architecture.md)（英文）。
 
+```mermaid
+flowchart LR
+    B["老板（真人）"]
+    subgraph OFFICE["办公室（经理环境）"]
+        M["经理 · Muse"]
+    end
+    subgraph WORK["工作机（构建机）"]
+        E["执行者 · Antigravity"]
+    end
+    C["协作者（平台与服务）"]
+    B -->|"1 定方向、逐条拍板"| M
+    M -->|"2 任务包"| E
+    E -->|"3 以证据回报"| M
+    M -->|"4 验收后的交付"| B
+    C -.->|"按需提供能力"| M
+    C -.->|"构建与测试能力"| E
+```
+
 体系运行在两个环境上：
 
-- **经理环境**：订阅自带的临时沙箱，只承载协调、拆包、审查与调度，不跑构建。
-- **构建机**：租用的云端开发机，承载构建、签名、执行者会话与长任务；现行参考配置为 InstaBox 一台，4 核 CPU、8 GB 内存（截至写作时）。见 [环境拓扑](docs/01-team-architecture.md#a9-environment-topology)（英文）。
+- **办公室（经理环境）**：订阅自带的临时沙箱，只承载协调、拆包、审查与调度，不跑构建。
+- **工作机（构建机）**：租用的云端开发机，承载构建、签名、执行者会话与长任务；现行参考配置为 InstaBox 一台，4 核 CPU、8 GB 内存（截至写作时）。见 [环境拓扑](docs/01-team-architecture.md#a9-environment-topology)（英文）。
 
 成本结构：经理与执行者均为订阅制 AI 工具；构建、算力、真机测试、代码托管与备份优先使用各平台免费额度。流水线本身除一份主流 AI 订阅外无额外支出。真人职责仅两项：拍板与终验。
+
+---
 
 ## 目前可用的能力
 
@@ -50,6 +90,8 @@
 
 - **更多技术栈 Profile、多执行者、角色裂变、更大自动化**：均为预留扩展位，未经实测。见 [预留扩展路径](docs/04-capabilities-and-extensions.md#reserved-extension-paths)（英文）。
 
+---
+
 ## 核心机制
 
 - **决策先行（D0）**：方案类事项先完成全部调研，再逐条提交老板确认。
@@ -62,6 +104,8 @@
 
 完整规范见 [开发工作流规范](docs/02-workflow-spec.md)（英文），Android 实现层见 [Android 技术栈包](docs/03-android-profile.md)（英文）。
 
+---
+
 ## 仓库导览
 
 | 目录 | 内容 |
@@ -71,11 +115,26 @@
 | `checklists/` | [额度熔断清单](checklists/quota-circuit-breaker.md)、[发版门禁](checklists/release-gate.md)、[规则瘦身复核](checklists/rules-pruning.md)（均为英文） |
 | `scripts/` | [重型任务互斥锁](scripts/heavy-lock.sh)、[Gradle 双缓存](scripts/gradle-dual-cache.md)、[云真机冒烟](scripts/testlab-smoke.sh)、[用量快照钩子](scripts/usage-snapshot-hook.sh) |
 
+---
+
+## 如何套用这套手册
+
+1. **备齐两个环境**：以订阅自带的沙箱作办公室，另租一台小型云开发机作工作机；构建、签名与长任务只在工作机执行。见 [环境拓扑](docs/01-team-architecture.md#a9-environment-topology)（英文）。
+2. **定四角色与时序**：老板只拍板与终验，经理只拆包与验收，执行者只按任务包落地，协作者按需接入。见 [团队架构](docs/01-team-architecture.md)（英文）。
+3. **先落两条纪律**：任务包契约（D3）与额度熔断（D5）先行，其余机制随后补齐。见 [开发工作流规范](docs/02-workflow-spec.md)（英文）。
+4. **按需接协作者**：先接代码托管与通知通道；算力、云真机测试与备份按项目需要逐个接入，凭证按存放域分置。见 [平台接入与凭证](docs/05-platform-access-and-credentials.md)（英文）。
+5. **先跑通一个小项目**：以一个完整版本周期（拍板 → 拆包 → 落地 → 验收 → 终验）验证分工与门禁，再扩大到多项目并行。见 [已验证能力](docs/04-capabilities-and-extensions.md#proven-capabilities)（英文）。
+6. **发版走门禁**：界面改动先渲染预览，发版前跑云真机冒烟，每版在真机上执行验收清单。见 [发版门禁](checklists/release-gate.md)（英文）。
+
+---
+
 ## 适用范围与诚实声明
 
 本团队只实测过 Muse（经理）与 Antigravity（执行者）这一组合，其他 agent 未测试，不保证照搬即合用。与具体工具无关的部分——四角色分工、任务包契约、额度熔断、分级验证、先渲染后编包、真机验收——在设计上可平移到其他 agent 与技术栈；更换执行者主要替换工具配置，不改变方法本身。
 
 手册中的免费额度数字为量级参考（截至写作时）；各平台政策会变化，以官方页面为准。
+
+---
 
 ## 许可证
 
