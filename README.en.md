@@ -12,8 +12,16 @@
 
 [中文版](README.md)
 
+## Highlights
+
+- **Lightweight.** Daily operation requires no local computer: the Boss issues decisions and performs final acceptance from a phone; the Manager runs in the cloud sandbox bundled with the subscription; execution and builds run on a rented cloud Build Machine. A computer owned by the adopter can also be connected to serve as the Build Machine, adding a work node of one's own.
+- **Low cost.** The core cost is one mainstream AI subscription (the Executor is driven by Google AI Pro); build, compute, device testing, code hosting, and backup all run on platform free tiers. One exception: metered compute (e.g., Modal) requires a linked bank card even when only the free credit is used; where card linking is unacceptable, that slot can be filled by free-tier compute instead.
+- **Pluggable capabilities.** Collaborators connect through capability interfaces; replacing a provider does not change the workflow itself — remote compute can be swapped between Kaggle and Colab, and likewise for hosting and device-testing platforms. Adding or removing a capability changes only the access configuration and credential placement, not the spec clauses.
+- **Professional, not bloated.** The full discipline set is defined — Task Packages, Quota Circuit Breakers, Tiered Verification, release gates — but every clause is sized for small scale: solo developers and teams of two to five, with no heavy multi-agent framework and no dedicated operations role.
+
 ## Contents
 
+- [Highlights](#highlights)
 - [What This System Is](#what-this-system-is)
 - [Currently Available Capabilities](#currently-available-capabilities)
 - [Core Mechanisms](#core-mechanisms)
