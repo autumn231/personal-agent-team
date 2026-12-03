@@ -10,6 +10,9 @@ completed instance:
 - `tier` of a Task Package is `lite` or `full`;
 - `negative_samples` of a Session Handoff is present and non-empty
   (D2.3: the field MUST NOT be omitted);
+- a Task Package carries its numbered body sections (all six for the
+  Full tier; sections 1, 4, and 5 for the Lite tier — the template's
+  Completion Criteria);
 - a `rework_summary` field, when present, does not exceed 8 KB (D6.4).
 
 Every failure prints a copy-pasteable fix hint. Exit code 0 when valid,
@@ -23,6 +26,9 @@ import sys
 import tempfile
 
 REWORK_CAP_BYTES = 8 * 1024
+
+SECTION_RE = re.compile(r"^#{2,4}\s+(\d+)\.\s", re.MULTILINE)
+PACKAGE_SECTIONS = {"full": [1, 2, 3, 4, 5, 6], "lite": [1, 4, 5]}
 
 REQUIRED = {
     "task-package": {
@@ -123,6 +129,17 @@ def validate(path, text):
         if not any("negative_samples" in e for e in errors):
             errors.append("field `negative_samples` is empty — fix: %s"
                           % FIX_HINTS["negative_samples"])
+    if kind == "task-package":
+        tier = fields.get("tier")
+        if tier in PACKAGE_SECTIONS:
+            present = {int(n) for n in SECTION_RE.findall(text)}
+            missing = [n for n in PACKAGE_SECTIONS[tier] if n not in present]
+            if missing:
+                errors.append(
+                    "body section(s) %s missing — fix: keep the numbered "
+                    "section headings of the template (### N. ...) and "
+                    "complete the sections the %s tier requires"
+                    % (", ".join(str(n) for n in missing), tier))
     summary = fields.get("rework_summary")
     if isinstance(summary, str) and len(summary.encode("utf-8")) > REWORK_CAP_BYTES:
         errors.append("`rework_summary` is %d bytes, over the 8 KB cap — fix: %s"
@@ -133,6 +150,33 @@ def validate(path, text):
 VALID_PACKAGE = """---
 type: task-package
 tier: lite
+job: demo-job
+batch: batch-1
+objective: Fix the export crash on empty lists
+no_go_zones:
+  - src/export/api.py public signatures
+verification_command: pytest tests/test_export.py -q
+root_cause_tag: empty-input
+---
+
+# Task Package
+
+### 1. Goal and Acceptance Criteria
+
+- Batch objective: Fix the export crash on empty lists
+
+### 4. Affected Tests and Verification Level
+
+- Verification command: pytest tests/test_export.py -q
+
+### 5. No-Go Zones
+
+- src/export/api.py public signatures
+"""
+
+INVALID_PACKAGE_NO_SECTIONS = """---
+type: task-package
+tier: full
 job: demo-job
 batch: batch-1
 objective: Fix the export crash on empty lists
@@ -193,6 +237,8 @@ def self_test():
         ("valid session handoff", VALID_HANDOFF, True),
         ("invalid task package (bad tier, placeholder, missing fields)",
          INVALID_PACKAGE, False),
+        ("invalid task package (full tier, body sections missing)",
+         INVALID_PACKAGE_NO_SECTIONS, False),
         ("invalid session handoff (negative_samples empty)",
          INVALID_HANDOFF, False),
     ]
@@ -219,15 +265,30 @@ def self_test():
 def main(argv):
     if "--self-test" in argv:
         return self_test()
-    paths = [a for a in argv if not a.startswith("--")]
+    if "--help" in argv or "-h" in argv:
+        print(__doc__.strip())
+        print("usage: validate-dispatch.py <file.md> [more files...] | --self-test")
+        return 0
+    unknown = [a for a in argv if a.startswith("--")]
+    if unknown:
+        print("unknown option(s): %s" % ", ".join(unknown))
+        print("usage: validate-dispatch.py <file.md> [more files...] | --self-test")
+        return 2
+    paths = [a for a in argv if not a.startswith("-")]
     if not paths:
         print(__doc__.strip().splitlines()[0])
         print("usage: validate-dispatch.py <file.md> [more files...] | --self-test")
         return 2
     status = 0
     for path in paths:
-        with open(path, encoding="utf-8") as fh:
-            text = fh.read()
+        try:
+            with open(path, encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as exc:
+            status = 1
+            print("%s: ERROR — cannot read file (%s)"
+                  % (path, exc.strerror or exc))
+            continue
         errors = validate(path, text)
         if errors:
             status = 1
