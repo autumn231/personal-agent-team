@@ -33,6 +33,8 @@ The authoritative inventory, with free-tier figures, is [Collaborators](docs/01-
 - **AI subscription tools.** The Manager (Muse) and the Executor (Antigravity); subscription sign-in.
 - **Code hosting and CI.** GitHub: version control, collaboration, and continuous integration.
 - **Remote compute.** Kaggle: the GPU/TPU free tier carries training and bulk jobs.
+- **Remote compute (fallback).** Colab: a fallback access point for GPU notebook sessions; available, currently idle.
+- **Metered compute.** Modal: metered compute capacity, enabled on demand.
 - **Cloud Device Testing.** Firebase Test Lab: pre-release Smoke Rounds on physical devices.
 - **Edge hosting.** EdgeOne Pages: publishing of web projects.
 - **Cloud storage backup.** Google Drive: scheduled mirror sync of the workspace.
@@ -44,13 +46,8 @@ The authoritative inventory, with free-tier figures, is [Collaborators](docs/01-
 
 Proven workflow-level capabilities: continuous iteration and release for real applications; parallel maintenance of multiple projects; orchestration of remote compute jobs; content production collaboration; unattended routine duty. Itemized definitions: [Proven Capabilities](docs/04-capabilities-and-extensions.md#proven-capabilities).
 
-### Suspended
-
-- **Colab.** A fallback access point for remote compute. Free-tier stability is insufficient for scheduled work; currently suspended, with the access point retained.
-
 ### Reserved, Not Enabled
 
-- **Metered compute expansion.** Modal: the access procedure is recorded (see the Access Inventory); not enabled in practice.
 - **Additional stack profiles, multiple Executors, role fission, deeper automation.** Reserved extension paths, untested. See [Reserved Extension Paths](docs/04-capabilities-and-extensions.md#reserved-extension-paths).
 
 ## Core Mechanisms
