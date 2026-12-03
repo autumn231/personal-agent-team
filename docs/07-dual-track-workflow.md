@@ -49,7 +49,7 @@ Principle: the subscription pool carries the main production; metered seats buy 
 
 All metered seats are currently supplied by **Haoyong API (hhyapi.cc)**, a relay offering OpenAI-compatible and Anthropic-native endpoints. This is a current choice, not a structural dependency: seats are pluggable by design — replacing the provider changes connection configuration and credential storage only, and no clause of the workflow changes (see *Capabilities are pluggable* in the README).
 
-Paid seats are metered per token; on the routine track they stay closed, and on the surge track a cost cap is set before each campaign and enforced by the circuit breaker above. Actual spend is tracked against the measured bookkeeping of [D4](02-workflow-spec.md#d4-quota-discipline) and recalibrates the cap chosen for the next campaign.
+Paid seats are metered per token; on the routine track they stay closed, and on the surge track a cost cap is set before each campaign and enforced by the circuit breaker above. Actual spend is read from the provider's billing pages (the official source for metered seats, per [D4.5](02-workflow-spec.md#d4-quota-discipline)) and recalibrates the cap chosen for the next campaign. One bounded exception to D4.5 applies here: at the close of each surge run, exactly one local line — `quote / actual / delta%` — is recorded for that run. This record exists solely to calibrate the next campaign's cost cap; it MUST NOT be used to infer or reconstruct any platform quota, balance, or status, and every other local-ledger use remains prohibited by D4.5.
 
 ## Cross-References
 

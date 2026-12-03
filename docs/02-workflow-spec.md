@@ -72,7 +72,7 @@ This clause merges bookkeeping and circuit breakers (formerly D4 and D5) into a 
 | Cycle Pool | ≥ 30% | Schedule work normally |
 | Cycle Pool | < 30% AND refresh more than 2 days away | Small jobs only; queue large jobs until after the refresh |
 
-- D4.5 Quota, balances, and status MUST be pulled from the official source and MUST NOT be estimated or reconstructed from a local ledger — reconstruction diverges from platform billing rules (e.g., failed-session billing, see [L2](06-field-lessons.md#l2-failed-session-billing)). If a figure cannot be read, the Manager states the failure explicitly. Operational checks are in [checklists/quota-circuit-breaker.md](../checklists/quota-circuit-breaker.md).
+- D4.5 Quota, balances, and status MUST be pulled from the official source and MUST NOT be estimated or reconstructed from a local ledger — reconstruction diverges from platform billing rules (e.g., failed-session billing, see [L2](06-field-lessons.md#l2-failed-session-billing)). For metered (pay-per-use) seats, the metered provider's billing pages count as the official source for that seat's charges. If a figure cannot be read, the Manager states the failure explicitly. Operational checks are in [checklists/quota-circuit-breaker.md](../checklists/quota-circuit-breaker.md).
 
 ## D5 Merged into D4
 
