@@ -4,25 +4,54 @@
 
 [中文版](README.md)
 
-## Positioning
+## What This System Is
 
-This playbook defines an AI development pipeline that runs on the free tiers of existing platforms. Target adopters: solo developers and teams of two to five.
-
-- **Cost.** The Manager and the Executor are subscription AI tools. Build, compute, device testing, code hosting, and backup capacity come from platform free tiers. The pipeline requires no expenditure beyond one mainstream AI subscription.
-- **Entry requirements.** No server cluster and no multi-agent framework. One small remotely accessible machine plus platform accounts suffice.
-- **Quota sufficiency.** Under the tiering and circuit-breaker rules in this playbook (D1, D5), free tiers plus one subscription cover the iteration pace of a small developer.
-- **Human input.** The human performs exactly two functions: decisions and final acceptance. Task decomposition, coding, testing, and delivery preparation are performed by agents.
-
-## Roles
+Target adopters: solo developers and teams of two to five. The pipeline runs on the free tiers of existing platforms.
 
 | Role | Filled By | Responsibilities |
 |---|---|---|
 | Boss | A human | Sets direction; approves decisions one item at a time; performs final acceptance on a real device |
 | Manager | Muse | Decomposes work into Task Packages; reviews code; runs verification; produces render previews; schedules quota and pacing |
 | Executor | Antigravity (agy) | Implements Task Packages; runs builds; reports results with evidence; raises Objections |
-| Collaborators | Platforms and services | External capacity on demand: compute, device verification, code hosting, notification, backup |
+| Collaborators | Platforms and services | External capacity on demand; the inventory is given in Currently Available Capabilities below |
 
 The collaboration sequence is fixed: **Boss decides → Manager packages → Executor builds → Manager verifies → Boss accepts.** The Manager does not write code in the Executor's place; the Executor does not ship past the Manager; the Boss does not modify implementation details. The role boundaries are the quality gate. Full definitions: [Team Architecture](docs/01-team-architecture.md).
+
+The system runs on two environments:
+
+- **Manager Environment.** The temporary sandbox bundled with the subscription. It hosts coordination, Task Package authoring, review, and scheduling; builds do not run here.
+- **Build Machine.** A rented cloud development machine that hosts builds, signing, Executor Sessions, and long jobs. The reference deployment is one InstaBox instance with 4 vCPUs and 8 GB of RAM, as of writing. See [Environment Topology](docs/01-team-architecture.md#a9-environment-topology).
+
+Cost structure: the Manager and the Executor are subscription AI tools; build, compute, device testing, code hosting, and backup capacity come from platform free tiers. The pipeline requires no expenditure beyond one mainstream AI subscription. Human input is exactly two functions: decisions and final acceptance.
+
+## Currently Available Capabilities
+
+The authoritative inventory, with free-tier figures, is [Collaborators](docs/01-team-architecture.md#a5-collaborators) and the [Access Inventory](docs/05-platform-access-and-credentials.md#p1-access-inventory). This section summarizes status only; quota figures are not repeated here.
+
+### In Use
+
+- **AI subscription tools.** The Manager (Muse) and the Executor (Antigravity); subscription sign-in.
+- **Code hosting and CI.** GitHub: version control, collaboration, and continuous integration.
+- **Remote compute.** Kaggle: the GPU/TPU free tier carries training and bulk jobs.
+- **Cloud Device Testing.** Firebase Test Lab: pre-release Smoke Rounds on physical devices.
+- **Edge hosting.** EdgeOne Pages: publishing of web projects.
+- **Cloud storage backup.** Google Drive: scheduled mirror sync of the workspace.
+- **Notification channel.** An instant-messaging push service that delivers delivery and decision notices to the Boss; the provider is not named.
+- **Platform services and documentation.** Cloudflare: official documentation retrieval and platform resource management through the API.
+- **Content production.** NotebookLM: source-grounded notebooks. The API surface is partial; functions outside the API are performed in the web interface or not at all.
+- **Web retrieval.** Parallel: search, page fetch, and typed decisions through the provider's hosted MCP server; anonymous tier, no credential.
+- **Network egress.** URNetwork: proxy egress through a distributed network.
+
+Proven workflow-level capabilities: continuous iteration and release for real applications; parallel maintenance of multiple projects; orchestration of remote compute jobs; content production collaboration; unattended routine duty. Itemized definitions: [Proven Capabilities](docs/04-capabilities-and-extensions.md#proven-capabilities).
+
+### Suspended
+
+- **Colab.** A fallback access point for remote compute. Free-tier stability is insufficient for scheduled work; currently suspended, with the access point retained.
+
+### Reserved, Not Enabled
+
+- **Metered compute expansion.** Modal: the access procedure is recorded (see the Access Inventory); not enabled in practice.
+- **Additional stack profiles, multiple Executors, role fission, deeper automation.** Reserved extension paths, untested. See [Reserved Extension Paths](docs/04-capabilities-and-extensions.md#reserved-extension-paths).
 
 ## Core Mechanisms
 
@@ -34,9 +63,7 @@ The collaboration sequence is fixed: **Boss decides → Manager packages → Exe
 - **Render Acceptance (D9).** UI changes are rendered from real code and approved before packaging. Hand-drawn mockups are prohibited as previews.
 - **Real-device acceptance (D10).** Every release ships with an Acceptance Checklist executed on physical hardware. Merge follows acceptance, never precedes it.
 
-## Capabilities
-
-Proven in practice: continuous iteration and release for real applications; parallel maintenance of multiple projects; orchestration of remote compute jobs; content production collaboration; unattended routine duty. Reserved and untested: additional stack profiles, multiple Executors, role fission, paid-tier expansion, deeper automation. Itemized list and boundaries: [Capabilities and Extensions](docs/04-capabilities-and-extensions.md).
+Full spec: [Development Workflow Spec](docs/02-workflow-spec.md). Android implementation layer: [Android Profile](docs/03-android-profile.md).
 
 ## Repository Layout
 
@@ -47,7 +74,7 @@ Proven in practice: continuous iteration and release for real applications; para
 | `checklists/` | [Quota Circuit Breaker](checklists/quota-circuit-breaker.md), [Release Gate](checklists/release-gate.md), [Rules Pruning](checklists/rules-pruning.md) |
 | `scripts/` | [Heavy-Job Lock](scripts/heavy-lock.sh), [Gradle Dual Cache](scripts/gradle-dual-cache.md), [Cloud Device Smoke Round](scripts/testlab-smoke.sh), [Usage Snapshot Hook](scripts/usage-snapshot-hook.sh) |
 
-## Scope and Compatibility
+## Scope and Disclosure
 
 This lineup is tested with exactly one combination: Muse as Manager and Antigravity as Executor. Other agents are untested; drop-in substitution is not guaranteed. The tool-independent parts — the four-role split, the Task Package contract, Quota Circuit Breakers, Tiered Verification, Render Acceptance, real-device acceptance — are designed to transfer to other agents and stacks; substitution of the Executor changes tool configuration, not the method.
 
