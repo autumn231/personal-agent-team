@@ -42,6 +42,12 @@ One cycle counts as **run through** when all five steps have happened once, in o
 
 After the first cycle, add mechanisms in the order your failures demand them — rendering discipline (D8) when the first UI change lands, device testing (D12) at the first major release, the surge track ([07](07-dual-track-workflow.md)) at the first deadline that needs it.
 
+## Distribution
+
+The recommended adoption path is a **fork**: fork this repository, then replace the `docs/` contents with your own stack's clauses, keeping the clause-numbering discipline (stable IDs, merged clauses leave placeholders) and the templates. There is deliberately no one-shot installer — the value of the playbook is in clauses fitted to your team, and fitting them is the adoption work.
+
+Syncing with upstream: the upstream documents evolve by dated revisions (see [CHANGELOG.md](../CHANGELOG.md)). To take in an upstream change, diff the upstream clause against your fork's corresponding clause ID and merge by hand; clause IDs are stable across revisions precisely so this diff stays clause-sized. Never overwrite a fork clause wholesale — your local amendments are the point of the fork.
+
 ## Cross-References
 
 - [02 · Development Workflow Spec](02-workflow-spec.md)
