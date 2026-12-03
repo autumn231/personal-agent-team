@@ -16,7 +16,11 @@
 #   - Wrap ONLY the leaf-level heavy command itself. NEVER nest lock calls:
 #     if an outer command already runs under this lock, an inner invocation
 #     opens a new descriptor and blocks on the lock held by its own caller,
-#     deadlocking against itself.
+#     deadlocking against itself. The script detects the nesting marker
+#     (HEAVY_HELD) and refuses to run instead of hanging silently.
+#   - Daemons started by the wrapped command can inherit the lock file
+#     descriptor and keep the lock held after this script exits. Stop
+#     daemons before the wrapped command returns (the job wrap-up rule).
 #   - The lock is released automatically when the wrapped command exits,
 #     including on failure.
 #   - Set HEAVY_LOCK_FILE to override the lock file path.
@@ -31,6 +35,14 @@ if [ "$#" -eq 0 ]; then
   echo "usage: $0 <command> [args...]" >&2
   exit 2
 fi
+
+# Nesting guard: a command already running under this lock carries the
+# HEAVY_HELD marker; an inner invocation would deadlock against it.
+if [ "${HEAVY_HELD:-}" = "1" ]; then
+  echo "[heavy-lock] error: already running under heavy-lock; nested invocation would deadlock — refusing to run: $*" >&2
+  exit 3
+fi
+export HEAVY_HELD=1
 
 # Open a dedicated file descriptor for the lock file.
 exec 9>"$LOCK_FILE"

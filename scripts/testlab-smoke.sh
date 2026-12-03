@@ -25,6 +25,21 @@ DEVICE_VERSION="${TESTLAB_DEVICE_VERSION:-<ANDROID_API_LEVEL>}"
 LOCALE="${TESTLAB_LOCALE:-<LOCALE>}"        # e.g. en_US
 RESULTS_DIR="${TESTLAB_RESULTS_DIR:-<RESULTS_DIR>}"
 
+# --- Placeholder and tool guards ---
+# Refuse to run with unfilled placeholders: the remote error for a literal
+# "<YOUR_PROJECT_ID>" is far harder to read than this message.
+for var in PROJECT_ID APP_APK DEVICE_MODEL DEVICE_VERSION LOCALE RESULTS_DIR; do
+  value="${!var}"
+  if [ -z "$value" ] || [ "${value#*<}" != "$value" ] || [ "${value#*>}" != "$value" ]; then
+    echo "[testlab-smoke] error: $var is unset or still a placeholder — fill in every <PLACEHOLDER> above (or export the TESTLAB_* variables) first" >&2
+    exit 2
+  fi
+done
+if ! command -v gcloud >/dev/null 2>&1; then
+  echo "[testlab-smoke] error: gcloud CLI not found on PATH — install and authenticate it on the build machine first" >&2
+  exit 2
+fi
+
 # --- Smoke round ---
 # One device, portrait orientation, fixed locale.
 # The argument list is built as a bash array so that paths containing spaces

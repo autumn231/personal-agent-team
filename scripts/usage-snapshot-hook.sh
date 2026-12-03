@@ -10,6 +10,11 @@
 #   This skeleton is bound to no specific tool. Point USAGE_CMD at any command
 #   that prints the executor's official usage (a CLI subcommand, an API call
 #   wrapped in a script).
+#
+# Scope:
+#   This hook only pulls the reading and appends the snapshot. Publishing
+#   the snapshot to the usage page is a separate step of the same closing
+#   action (spec D4.1) and is not performed here.
 
 set -euo pipefail
 
@@ -18,6 +23,11 @@ set -euo pipefail
 # premise: USAGE_CMD is trusted configuration set by the operator; it must
 # never be populated from untrusted input.
 USAGE_CMD="${USAGE_CMD:-<YOUR_USAGE_COMMAND>}"
+
+if [ "$USAGE_CMD" = "<YOUR_USAGE_COMMAND>" ]; then
+  echo "[usage-snapshot] error: USAGE_CMD is not set — point it at the command that prints the official usage reading (see the header of this script)" >&2
+  exit 2
+fi
 
 # Snapshot store: one JSON object per line, append-only.
 SNAPSHOT_FILE="${SNAPSHOT_FILE:-$HOME/.local/share/usage-snapshots.jsonl}"
