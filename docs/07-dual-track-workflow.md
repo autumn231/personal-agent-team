@@ -6,6 +6,17 @@ status: proven
 
 # Dual-Track Workflow
 
+## Normative Summary
+
+- On the routine track, metered seats MUST stay closed except for the three call-outs defined below.
+- A surge run MUST NOT start without a goal, a time box, and a cost cap fixed in advance.
+- At 70% of the cost cap an alarm MUST be raised; at the cap, metered seats MUST close and the run MUST fall back to the routine track.
+- On the surge track the Executor MUST remain the main production capacity; metered seats MUST NOT take over the whole run.
+- Rescue escalation MUST follow the mechanical triggers; it MUST NOT wait for a model to ask for help.
+- Each surge run MUST leave exactly three retrospective lines: the spend, the result, the biggest lesson.
+
+This summary is a reading aid only: in any conflict, the section text below prevails.
+
 ## Scope
 
 The [Workflow Spec](02-workflow-spec.md) governs how a single batch of work is executed. This document governs the layer above it: **seats and cost modes**. The pipeline runs in one of two tracks. The **routine track** is the default and keeps metered (pay-per-use) models out of the cost base. The **surge track** is entered for contests, hard problems, and deadlines, and admits metered seats under a hard cost cap. Everything not restated here — Task Packages, verification tiers, rendering, delivery — follows the Workflow Spec unchanged in both tracks; the tracks differ only in seats and triggers. Terms follow the [Glossary](00-glossary.md).

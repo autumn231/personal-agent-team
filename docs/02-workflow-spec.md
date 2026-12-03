@@ -6,6 +6,20 @@ status: proven
 
 # Development Workflow Spec
 
+## Normative Summary
+
+- The Manager MUST complete all research before presenting a decision item, and MUST present items one at a time (D0).
+- All batches of one job MUST run in a single Session (D2.1); a Session MUST be split proactively at 3–4 batches or half the context window (D2.2), and every handoff MUST include negative samples (D2.3).
+- Work MUST be packaged as a Task Package, Lite or Full (D3.2); the Full tier is mandatory for cross-module changes, public-contract changes, and new features (D3.3).
+- Quota, balances, and status MUST be pulled from official sources only and MUST NOT be estimated or reconstructed from a local ledger (D4.5).
+- Deterministic checks MUST run before any model review (D6.3); acceptance MUST cite a written verification record (D6.7).
+- The Always-on Rules MUST NOT exceed 2,000 tokens (D7.1).
+- UI previews MUST be rendered from real code (D8); builds and heavy jobs MUST run on the Build Machine (D10).
+- Cloud Device Testing is mandatory only in the two cases of D12.1.
+- The No-Go List (D16) MUST NOT be crossed.
+
+This summary is a reading aid only: in any conflict, the clause text below prevails.
+
 ## Scope
 
 This document defines the workflow rules in two layers: a general layer that applies to every stack, and an Android layer that implements the general rules in Android tooling. Replacing the stack replaces the Android layer only. Clauses carry D-numbers (D0–D16) so that Task Packages and reviews cite clauses directly; numbering is stable and merged clauses leave a placeholder rather than renumbering. This spec governs how a single batch of work is executed. Seats and cost modes — which model sits where, and when metered seats open — are defined separately in [07 · Dual-Track Workflow](07-dual-track-workflow.md). Terms follow the [Glossary](00-glossary.md).
@@ -107,6 +121,7 @@ Quota circuit breakers were merged into [D4 Quota Discipline](#d4-quota-discipli
   - Red lines (safety No-Go Zones, settled decisions, behavioral floors) reside in the Always-on Rules.
   - Detail rules reside in [On-Demand Rules](00-glossary.md#infrastructure-and-rules), read only when relevant.
 - D7.3 Every review of the Always-on Rules or of this spec starts with deletion: stale rules and oversized files are hunted and removed before any addition is considered (see [checklists/rules-pruning.md](../checklists/rules-pruning.md)). Pruning precedes adding, always.
+- D7.4 **Rule-reading cost.** Reading the rule corpus is itself quota spend and counts toward quota accounting (see [D4](#d4-quota-discipline)): normative summaries are read first, full clause texts on demand.
 
 ## D14 Versions and Changelog
 
