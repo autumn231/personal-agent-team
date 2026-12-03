@@ -41,7 +41,7 @@ Principle: metered models are not a fixed cost of development. On this track the
 5. **UI and release.** Rendering follows the graded confirmation of [D8](02-workflow-spec.md#d8-rendering); device testing follows [D12](02-workflow-spec.md#d12-cloud-device-testing); merge and release follow the decoupled rule of [D15](02-workflow-spec.md#d15-delivery).
 6. **Metered-seat call-outs (closed by default).** A metered seat opens in exactly three situations:
    - The Boss names it.
-   - **Rescue:** the Executor fails repeatedly on the *same root cause* (counted per root cause via the tags of D3.6). A single rescue call at or below a small pre-authorized spending ceiling (a standing figure the Boss fixes in advance in the Always-on Rules; see [templates/always-on-rules.md](../templates/always-on-rules.md)) MAY be released by the Manager directly and reported after the fact; anything above the ceiling is quoted first and spent only after approval.
+   - **Rescue:** the Executor fails twice on the *same root cause* (counted per root cause via the tags of D3.6). A single rescue call at or below a small pre-authorized spending ceiling (a standing figure the Boss fixes in advance in the Always-on Rules; see [templates/always-on-rules.md](../templates/always-on-rules.md)) MAY be released by the Manager directly and reported after the fact; anything above the ceiling is quoted first and spent only after approval.
    - **Pre-release architecture review** for a major version: quoted first, spent only after approval.
 
 ## Surge Track (Contests, Hard Problems, Deadlines)
