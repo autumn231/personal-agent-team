@@ -35,7 +35,7 @@ Every clause ID in the corpus: where it is defined, and which files cite it.
 | D4.3 | [docs/02-workflow-spec.md#d4-quota-discipline](docs/02-workflow-spec.md#d4-quota-discipline) | checklists/quota-circuit-breaker.md, index.md |
 | D4.4 | [docs/02-workflow-spec.md#d4-quota-discipline](docs/02-workflow-spec.md#d4-quota-discipline) | checklists/quota-circuit-breaker.md, index.md |
 | D4.5 | [docs/02-workflow-spec.md#d4-quota-discipline](docs/02-workflow-spec.md#d4-quota-discipline) | checklists/quota-circuit-breaker.md, docs/06-field-lessons.md, docs/07-dual-track-workflow.md, docs/08-dependencies.md, index.md |
-| D5 | [CHANGELOG.md#merged](CHANGELOG.md#merged) | docs/02-workflow-spec.md, index.md |
+| D5 | [docs/02-workflow-spec.md#d5-merged-into-d4](docs/02-workflow-spec.md#d5-merged-into-d4) | CHANGELOG.md, index.md |
 | D6 | [docs/02-workflow-spec.md#d6-tiered-verification](docs/02-workflow-spec.md#d6-tiered-verification) | README.en.md, README.md, checklists/release-gate.md, docs/00-glossary.md, docs/03-android-profile.md, docs/07-dual-track-workflow.md, index.md, templates/task-package.md, templates/verification-record.md |
 | D6.1 | [docs/02-workflow-spec.md#d6-tiered-verification](docs/02-workflow-spec.md#d6-tiered-verification) | index.md |
 | D6.2 | [docs/02-workflow-spec.md#d6-tiered-verification](docs/02-workflow-spec.md#d6-tiered-verification) | index.md |
@@ -56,14 +56,14 @@ Every clause ID in the corpus: where it is defined, and which files cite it.
 | D8.4 | [docs/02-workflow-spec.md#d8-rendering](docs/02-workflow-spec.md#d8-rendering) | CHANGELOG.md, checklists/release-gate.md, docs/03-android-profile.md, index.md |
 | D8.5 | [docs/02-workflow-spec.md#d8-rendering](docs/02-workflow-spec.md#d8-rendering) | CHANGELOG.md, index.md |
 | D8.6 | [docs/02-workflow-spec.md#d8-rendering](docs/02-workflow-spec.md#d8-rendering) | docs/03-android-profile.md, index.md |
-| D9 | [CHANGELOG.md#merged](CHANGELOG.md#merged) | docs/02-workflow-spec.md, index.md |
+| D9 | [docs/02-workflow-spec.md#d9-merged-into-d8](docs/02-workflow-spec.md#d9-merged-into-d8) | CHANGELOG.md, index.md |
 | D10 | [docs/02-workflow-spec.md#d10-build-machine-builds](docs/02-workflow-spec.md#d10-build-machine-builds) | CHANGELOG.md, index.md |
 | D10.1 | [docs/02-workflow-spec.md#d10-build-machine-builds](docs/02-workflow-spec.md#d10-build-machine-builds) | index.md |
 | D10.2 | [docs/02-workflow-spec.md#d10-build-machine-builds](docs/02-workflow-spec.md#d10-build-machine-builds) | index.md |
 | D10.3 | [docs/02-workflow-spec.md#d10-build-machine-builds](docs/02-workflow-spec.md#d10-build-machine-builds) | index.md |
 | D10.4 | [docs/02-workflow-spec.md#d10-build-machine-builds](docs/02-workflow-spec.md#d10-build-machine-builds) | index.md |
 | D10.5 | [docs/02-workflow-spec.md#d10-build-machine-builds](docs/02-workflow-spec.md#d10-build-machine-builds) | index.md |
-| D11 | [CHANGELOG.md#merged](CHANGELOG.md#merged) | docs/02-workflow-spec.md, index.md |
+| D11 | [docs/02-workflow-spec.md#d11-merged-into-d10](docs/02-workflow-spec.md#d11-merged-into-d10) | CHANGELOG.md, index.md |
 | D12 | [docs/02-workflow-spec.md#d12-cloud-device-testing](docs/02-workflow-spec.md#d12-cloud-device-testing) | CHANGELOG.md, README.en.md, README.md, checklists/release-gate.md, docs/00-glossary.md, docs/01-team-architecture.md, docs/03-android-profile.md, docs/07-dual-track-workflow.md, docs/08-dependencies.md, docs/90-quickstart.md, index.md, templates/release-checklist.md |
 | D12.1 | [docs/02-workflow-spec.md#d12-cloud-device-testing](docs/02-workflow-spec.md#d12-cloud-device-testing) | docs/03-android-profile.md, index.md |
 | D12.2 | [docs/02-workflow-spec.md#d12-cloud-device-testing](docs/02-workflow-spec.md#d12-cloud-device-testing) | checklists/release-gate.md, index.md, templates/release-checklist.md |
@@ -150,7 +150,7 @@ Every clause ID in the corpus: where it is defined, and which files cite it.
 | C8 | [docs/04-capabilities-and-extensions.md#c8-role-fission](docs/04-capabilities-and-extensions.md#c8-role-fission) | index.md |
 | C9 | [docs/04-capabilities-and-extensions.md#c9-paid-tier-expansion](docs/04-capabilities-and-extensions.md#c9-paid-tier-expansion) | index.md |
 | C10 | [docs/04-capabilities-and-extensions.md#c10-deeper-automation](docs/04-capabilities-and-extensions.md#c10-deeper-automation) | index.md |
-| P1 | [docs/05-platform-access-and-credentials.md#p1-access-inventory](docs/05-platform-access-and-credentials.md#p1-access-inventory) | checklists/quota-circuit-breaker.md, docs/01-team-architecture.md, docs/08-dependencies.md, index.md |
+| P1 | [docs/05-platform-access-and-credentials.md#p1-access-inventory](docs/05-platform-access-and-credentials.md#p1-access-inventory) | docs/01-team-architecture.md, docs/08-dependencies.md, index.md |
 | P2 | [docs/05-platform-access-and-credentials.md#p2-acquisition-rules](docs/05-platform-access-and-credentials.md#p2-acquisition-rules) | index.md |
 | P2.1 | [docs/05-platform-access-and-credentials.md#p2-acquisition-rules](docs/05-platform-access-and-credentials.md#p2-acquisition-rules) | index.md |
 | P2.2 | [docs/05-platform-access-and-credentials.md#p2-acquisition-rules](docs/05-platform-access-and-credentials.md#p2-acquisition-rules) | index.md |
@@ -184,3 +184,4 @@ Every clause ID in the corpus: where it is defined, and which files cite it.
 | L6 | [docs/06-field-lessons.md#l6-long-random-string-transcription](docs/06-field-lessons.md#l6-long-random-string-transcription) | docs/05-platform-access-and-credentials.md, index.md |
 | L7 | [docs/06-field-lessons.md#l7-nested-lock-deadlock](docs/06-field-lessons.md#l7-nested-lock-deadlock) | docs/03-android-profile.md, index.md |
 | L8 | [docs/06-field-lessons.md#l8-preview-provenance](docs/06-field-lessons.md#l8-preview-provenance) | index.md |
+| L9 | [docs/06-field-lessons.md#l9-silent-hang-before-the-first-request](docs/06-field-lessons.md#l9-silent-hang-before-the-first-request) | index.md |

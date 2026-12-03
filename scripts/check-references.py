@@ -142,8 +142,17 @@ def analyze():
                         )
 
     # Check 3: clause IDs cited in prose must be defined in the corpus.
-    defined = {}   # id -> (relpath, anchor)
+    defined = {}       # id -> (relpath, anchor)
+    defined_rank = {}  # id -> 0 for a heading definition, 1 for a list item
     cited = {}     # id -> [(relpath, lineno)]
+
+    def record_definition(cid, rel, anchor, rank):
+        # A heading definition (the clause's own section, e.g. a merged
+        # clause's placeholder in the spec) outranks a list-item mention
+        # (e.g. a changelog entry recording the merge).
+        if cid not in defined or rank < defined_rank[cid]:
+            defined[cid] = (rel, anchor)
+            defined_rank[cid] = rank
     for path in files:
         rel = os.path.relpath(path, ROOT)
         slugs = heading_slugs(texts[path])
@@ -159,10 +168,10 @@ def analyze():
             if hm:
                 im = ID_HEAD_RE.match(hm.group(2).strip())
                 if im:
-                    defined.setdefault(im.group(1), (rel, current_anchor))
+                    record_definition(im.group(1), rel, current_anchor, 0)
             dm = ID_DEF_RE.match(line)
             if dm:
-                defined.setdefault(dm.group(1), (rel, current_anchor))
+                record_definition(dm.group(1), rel, current_anchor, 1)
         for lineno, line in enumerate(clean.splitlines(), 1):
             # Link targets are covered by checks 1-2; strip them so that
             # anchor slugs are not mistaken for clause citations.
