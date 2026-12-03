@@ -36,7 +36,7 @@ Each lesson follows a fixed format: **Phenomenon** (with the recognizable featur
 - **Phenomenon.** A dispatched background task reports an accepted or queued state while never starting execution (blocked at a sign-in page, an unmet precondition, a silent rejection). Recognizable feature: backend records for the task (device reservation records, run snapshots, output artifacts) show zero activity while the dispatch layer reports normal status.
 - **Determination.** Progress is determined from backend execution records, not from the dispatch acknowledgement.
 - **Rule.** Before reporting that a task is running, the Manager MUST verify at least one backend execution record. "Accepted" MUST NOT be reported as "running".
-- **Codified in:** —
+- **Codified in:** C3.4
 
 ## L5 Verify Every Stream of a Media Deliverable
 
