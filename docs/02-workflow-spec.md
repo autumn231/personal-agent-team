@@ -22,7 +22,7 @@ This summary is a reading aid only: in any conflict, the clause text below preva
 
 ## Scope
 
-This document defines the workflow rules in two layers: a general layer that applies to every stack, and an Android layer that implements the general rules in Android tooling. Replacing the stack replaces the Android layer only. Clauses carry D-numbers (D0–D16) so that Task Packages and reviews cite clauses directly; numbering is stable and merged clauses leave a placeholder rather than renumbering. This spec governs how a single batch of work is executed. Seats and cost modes — which model sits where, and when metered seats open — are defined separately in [07 · Dual-Track Workflow](07-dual-track-workflow.md). Terms follow the [Glossary](00-glossary.md).
+This document defines the workflow rules in two layers: a general layer that applies to every stack, and an Android layer that implements the general rules in Android tooling. Replacing the stack replaces the Android layer only. Clauses carry D-numbers (D0–D16) so that Task Packages and reviews cite clauses directly; numbering is stable and merged clauses leave a placeholder rather than renumbering. This spec governs how a single batch of work is executed. Seats and cost modes — which model sits where, and when metered seats open — are defined separately in [07 · Dual-Track Workflow](07-dual-track-workflow.md). Terms follow the [Glossary](00-glossary.md). Clauses are ordered by layer, not by number: the general layer (D0–D7, D14–D16) comes first, then the Android layer (D8–D13).
 
 This revision (2026-12-03) is the post-audit simplified edition: it folds in two full workflow audits (thirteen optimizations and thirteen small-team simplifications), three adoptions from an external fresh-context review methodology, a seven-item spec slimming, and the dual-track seat model. See [CHANGELOG.md](../CHANGELOG.md).
 
@@ -42,7 +42,7 @@ Decisions are divided into two classes, handled by two different procedures.
 ## D1 Model Tiering
 
 - D1.1 The default assignment is [Tier-Mid](00-glossary.md#quota-and-verification). Work is not pre-graded into finer tiers batch by batch.
-- D1.2 **Gentlemen's agreement on escalation.** When the Executor cannot get through a problem at the default tier, it MAY escalate itself to Tier-High and MUST note the escalation in its report. No prior failure-evidence filing is required.
+- D1.2 **Escalation by agreement.** When the Executor cannot get through a problem at the default tier, it MAY escalate itself to Tier-High and MUST note the escalation in its report. No prior failure-evidence filing is required.
 - D1.3 Tiers above Tier-High, and specialty model pools, MUST NOT be used for routine work; use requires an explicit instruction from the Boss.
 - D1.4 Repository reading and exploration SHOULD run on Tier-Low sub-agents where the platform supports them, reserving the main Session's context for implementation.
 - D1.5 **Bundled-quota seats.** A model seat whose bundled quota is clearly insufficient for production use is not used by default. The principle is provider-neutral; which seats it currently applies to is a current selection, recorded in [07](07-dual-track-workflow.md), not in this spec. A seat excluded under this clause inside one tool MAY still be called through another channel (e.g., metered API seats) where the quota logic differs.
@@ -79,7 +79,7 @@ The current product mapping of the tiers above — which named models and effort
 
 This clause merges bookkeeping and circuit breakers (formerly D4 and D5) into a single quota discipline.
 
-- D4.1 **Bookkeeping.** Bookkeeping is snapshot-based. After each working Session with the Executor, the Manager pulls the official usage figures once and stores one snapshot; pulling the figures and publishing the snapshot to the usage page are a single closing action (see [scripts/usage-snapshot-hook.sh](../scripts/usage-snapshot-hook.sh)). Per-call ledgers, pre-estimates, and variance reconciliation MUST NOT be maintained; the administrative cost exceeds the quota protected.
+- D4.1 **Bookkeeping.** Bookkeeping is snapshot-based. After each working Session with the Executor, the Manager pulls the official usage figures once and stores one snapshot; pulling the figures and publishing the snapshot to the usage page are a single closing action (the hook performs the pull and the snapshot append — see [scripts/usage-snapshot-hook.sh](../scripts/usage-snapshot-hook.sh); publishing is the closing step of the same action). Per-call ledgers, pre-estimates, and variance reconciliation MUST NOT be maintained; the administrative cost exceeds the quota protected.
 - D4.2 **Check cadence.** Mandatory usage reads occur at exactly three points: before starting work, at every Session switch, and at job wrap-up — roughly once every 3–4 batches. Each read is judged against the thresholds of D4.4 at read time and recorded.
 - D4.3 Per-batch reads resume only under an exception: remaining quota below 40% at the start of work; escalation to Tier-High or above; or the surge track being active (see [07](07-dual-track-workflow.md)). A passive script alarm fires only when a pool drops below 25%.
 - D4.4 **[Quota Circuit Breaker](00-glossary.md#quota-and-verification) thresholds.** All thresholds apply to official readings only.
@@ -123,7 +123,7 @@ Quota circuit breakers were merged into [D4 Quota Discipline](#d4-quota-discipli
   - Red lines (safety No-Go Zones, settled decisions, behavioral floors) reside in the Always-on Rules.
   - Detail rules reside in [On-Demand Rules](00-glossary.md#infrastructure-and-rules), read only when relevant.
 - D7.3 Every review of the Always-on Rules or of this spec starts with deletion: stale rules and oversized files are hunted and removed before any addition is considered (see [checklists/rules-pruning.md](../checklists/rules-pruning.md)). Pruning precedes adding, always.
-- D7.4 **Rule-reading cost.** Reading the rule corpus is itself quota spend and counts toward quota accounting (see [D4](#d4-quota-discipline)): normative summaries are read first, full clause texts on demand.
+- D7.4 **Rule-reading cost.** Reading the rule corpus is itself quota spend: normative summaries are read first, full clause texts on demand. (Normative summaries are currently maintained in this spec and in [07](07-dual-track-workflow.md) only; whether to extend them to further documents is decided by reading cost.)
 
 ## D14 Versions and Changelog
 
@@ -187,7 +187,7 @@ Render Acceptance was merged into [D8 Rendering](#d8-rendering) in the 2026-12-0
 
 This clause merges build caching and build orchestration (formerly D10 and D11).
 
-- D10.1 **Dual cache.** Two Gradle caches are mandatory on the Build Machine: the configuration cache (skips repeated configuration-phase work) and the local build cache (reuses task outputs for identical inputs). Both reside on the Build Machine's cache volume, which routine cleanup MUST NOT clear. Configuration-cache rollout order: report mode first, enforced mode after a clean report. A module incompatible with the configuration cache is exempted individually; the cache is never disabled globally for one module. Configuration: [scripts/gradle-dual-cache.md](../scripts/gradle-dual-cache.md).
+- D10.1 **Dual cache.** Two Gradle caches are mandatory on the Build Machine: the configuration cache (skips repeated configuration-phase work) and the local build cache (reuses task outputs for identical inputs). Both reside on the Build Machine's cache volume, which routine cleanup MUST NOT clear. Configuration-cache rollout order: report mode first, enforced mode after a clean report. Compatibility is per task: an incompatible task declares itself incompatible, or the invocation passes the opt-out flag; the cache is never disabled globally for one task (see [AND2.3](03-android-profile.md#and2-build-cache-configuration)). Configuration: [scripts/gradle-dual-cache.md](../scripts/gradle-dual-cache.md).
 - D10.2 **Keepalive.** Hosted Build Machines sleep when idle. While the pipeline runs, the machine MUST be kept awake by periodic activity (at least every 10 minutes).
 - D10.3 **Serialization.** Heavy Jobs queue first-in-first-out under the [Mutual-Exclusion Lock](00-glossary.md#infrastructure-and-rules) (see [scripts/heavy-lock.sh](../scripts/heavy-lock.sh)): rendering, builds, and heavy Executor work share one queue.
 - D10.4 **Checkpoints.** Long jobs MUST carry per-batch checkpoints; a job cut off by host cooling resumes from the last checkpoint, not from zero.
@@ -218,7 +218,7 @@ Build orchestration was merged into [D10 Build-Machine Builds](#d10-build-machin
 Items below are recorded here, outside the normative text, per the slimming decision of 2026-12-03. An item leaves this list only by being verified (and, where relevant, enabled) or by being struck.
 
 - Availability of the Session-compaction command on the current Executor version (D2).
-- The quality floor of the fast tier (Tier-Low) on deletion-class work (D1).
+- The quality floor of Tier-Low on deletion-class work (D1).
 - CI rendering feasibility — the D13 prerequisite; D13 stays disabled until it passes.
 - A current size measurement of the Always-on Rules (D7 prerequisite for the next pruning pass).
 - Headless availability of the fresh-context reviewer pack, and the quota cost of the Lite package tier (D3).
