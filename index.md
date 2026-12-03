@@ -6,6 +6,38 @@ Every clause ID in the corpus: where it is defined, and which files cite it.
 
 | Clause | Defined in | Cited by |
 |---|---|---|
+| A1 | [docs/01-team-architecture.md#a1-role-model](docs/01-team-architecture.md#a1-role-model) | index.md |
+| A1.1 | [docs/01-team-architecture.md#a1-role-model](docs/01-team-architecture.md#a1-role-model) | index.md |
+| A1.2 | [docs/01-team-architecture.md#a1-role-model](docs/01-team-architecture.md#a1-role-model) | index.md |
+| A2 | [docs/01-team-architecture.md#a2-boss](docs/01-team-architecture.md#a2-boss) | index.md |
+| A2.1 | [docs/01-team-architecture.md#a2-boss](docs/01-team-architecture.md#a2-boss) | index.md |
+| A2.2 | [docs/01-team-architecture.md#a2-boss](docs/01-team-architecture.md#a2-boss) | index.md |
+| A2.3 | [docs/01-team-architecture.md#a2-boss](docs/01-team-architecture.md#a2-boss) | docs/04-capabilities-and-extensions.md, index.md |
+| A2.4 | [docs/01-team-architecture.md#a2-boss](docs/01-team-architecture.md#a2-boss) | index.md |
+| A3 | [docs/01-team-architecture.md#a3-manager](docs/01-team-architecture.md#a3-manager) | index.md |
+| A3.1 | [docs/01-team-architecture.md#a3-manager](docs/01-team-architecture.md#a3-manager) | index.md |
+| A3.2 | [docs/01-team-architecture.md#a3-manager](docs/01-team-architecture.md#a3-manager) | CHANGELOG.md, docs/02-workflow-spec.md, docs/90-quickstart.md, index.md, templates/verification-record.md |
+| A3.3 | [docs/01-team-architecture.md#a3-manager](docs/01-team-architecture.md#a3-manager) | CHANGELOG.md, index.md |
+| A3.4 | [docs/01-team-architecture.md#a3-manager](docs/01-team-architecture.md#a3-manager) | index.md |
+| A3.5 | [docs/01-team-architecture.md#a3-manager](docs/01-team-architecture.md#a3-manager) | index.md |
+| A4 | [docs/01-team-architecture.md#a4-executor](docs/01-team-architecture.md#a4-executor) | index.md |
+| A4.1 | [docs/01-team-architecture.md#a4-executor](docs/01-team-architecture.md#a4-executor) | index.md |
+| A4.2 | [docs/01-team-architecture.md#a4-executor](docs/01-team-architecture.md#a4-executor) | index.md |
+| A4.3 | [docs/01-team-architecture.md#a4-executor](docs/01-team-architecture.md#a4-executor) | index.md |
+| A4.4 | [docs/01-team-architecture.md#a4-executor](docs/01-team-architecture.md#a4-executor) | docs/02-workflow-spec.md, index.md |
+| A5 | [docs/01-team-architecture.md#a5-collaborators](docs/01-team-architecture.md#a5-collaborators) | CHANGELOG.md, docs/05-platform-access-and-credentials.md, docs/08-dependencies.md, index.md |
+| A6 | [docs/01-team-architecture.md#a6-collaborator-onboarding-rules](docs/01-team-architecture.md#a6-collaborator-onboarding-rules) | index.md |
+| A6.1 | [docs/01-team-architecture.md#a6-collaborator-onboarding-rules](docs/01-team-architecture.md#a6-collaborator-onboarding-rules) | index.md |
+| A6.2 | [docs/01-team-architecture.md#a6-collaborator-onboarding-rules](docs/01-team-architecture.md#a6-collaborator-onboarding-rules) | index.md |
+| A7 | [docs/01-team-architecture.md#a7-collaboration-sequence](docs/01-team-architecture.md#a7-collaboration-sequence) | index.md |
+| A8 | [docs/01-team-architecture.md#a8-boundary-rationale](docs/01-team-architecture.md#a8-boundary-rationale) | index.md |
+| A9 | [docs/01-team-architecture.md#a9-environment-topology](docs/01-team-architecture.md#a9-environment-topology) | index.md |
+| A9.1 | [docs/01-team-architecture.md#a9-environment-topology](docs/01-team-architecture.md#a9-environment-topology) | index.md |
+| A9.2 | [docs/01-team-architecture.md#a9-environment-topology](docs/01-team-architecture.md#a9-environment-topology) | index.md |
+| A9.3 | [docs/01-team-architecture.md#a9-environment-topology](docs/01-team-architecture.md#a9-environment-topology) | index.md |
+| A9.4 | [docs/01-team-architecture.md#a9-environment-topology](docs/01-team-architecture.md#a9-environment-topology) | index.md |
+| A9.5 | [docs/01-team-architecture.md#a9-environment-topology](docs/01-team-architecture.md#a9-environment-topology) | index.md |
+| A9.6 | [docs/01-team-architecture.md#a9-environment-topology](docs/01-team-architecture.md#a9-environment-topology) | index.md |
 | D0 | [docs/02-workflow-spec.md#d0-meta-rule](docs/02-workflow-spec.md#d0-meta-rule) | CHANGELOG.md, README.en.md, README.md, docs/01-team-architecture.md, docs/90-quickstart.md, index.md |
 | D0.1 | [docs/02-workflow-spec.md#d0-meta-rule](docs/02-workflow-spec.md#d0-meta-rule) | index.md |
 | D0.2 | [docs/02-workflow-spec.md#d0-meta-rule](docs/02-workflow-spec.md#d0-meta-rule) | index.md |
@@ -21,7 +53,7 @@ Every clause ID in the corpus: where it is defined, and which files cite it.
 | D2.1 | [docs/02-workflow-spec.md#d2-one-session-per-job](docs/02-workflow-spec.md#d2-one-session-per-job) | index.md |
 | D2.2 | [docs/02-workflow-spec.md#d2-one-session-per-job](docs/02-workflow-spec.md#d2-one-session-per-job) | CHANGELOG.md, index.md, templates/session-handoff.md |
 | D2.3 | [docs/02-workflow-spec.md#d2-one-session-per-job](docs/02-workflow-spec.md#d2-one-session-per-job) | CHANGELOG.md, index.md, templates/session-handoff.md |
-| D3 | [docs/02-workflow-spec.md#d3-task-package-contract](docs/02-workflow-spec.md#d3-task-package-contract) | README.en.md, README.md, docs/00-glossary.md, docs/01-team-architecture.md, docs/07-dual-track-workflow.md, docs/90-quickstart.md, index.md, templates/task-package.md |
+| D3 | [docs/02-workflow-spec.md#d3-task-package-contract](docs/02-workflow-spec.md#d3-task-package-contract) | CHANGELOG.md, README.en.md, README.md, docs/00-glossary.md, docs/01-team-architecture.md, docs/07-dual-track-workflow.md, docs/90-quickstart.md, index.md, templates/task-package.md |
 | D3.1 | [docs/02-workflow-spec.md#d3-task-package-contract](docs/02-workflow-spec.md#d3-task-package-contract) | CHANGELOG.md, docs/07-dual-track-workflow.md, index.md |
 | D3.2 | [docs/02-workflow-spec.md#d3-task-package-contract](docs/02-workflow-spec.md#d3-task-package-contract) | CHANGELOG.md, index.md |
 | D3.3 | [docs/02-workflow-spec.md#d3-task-package-contract](docs/02-workflow-spec.md#d3-task-package-contract) | index.md |
@@ -40,10 +72,10 @@ Every clause ID in the corpus: where it is defined, and which files cite it.
 | D6.1 | [docs/02-workflow-spec.md#d6-tiered-verification](docs/02-workflow-spec.md#d6-tiered-verification) | index.md |
 | D6.2 | [docs/02-workflow-spec.md#d6-tiered-verification](docs/02-workflow-spec.md#d6-tiered-verification) | index.md |
 | D6.3 | [docs/02-workflow-spec.md#d6-tiered-verification](docs/02-workflow-spec.md#d6-tiered-verification) | index.md |
-| D6.4 | [docs/02-workflow-spec.md#d6-tiered-verification](docs/02-workflow-spec.md#d6-tiered-verification) | index.md |
+| D6.4 | [docs/02-workflow-spec.md#d6-tiered-verification](docs/02-workflow-spec.md#d6-tiered-verification) | CHANGELOG.md, index.md, templates/session-handoff.md |
 | D6.5 | [docs/02-workflow-spec.md#d6-tiered-verification](docs/02-workflow-spec.md#d6-tiered-verification) | CHANGELOG.md, index.md |
 | D6.6 | [docs/02-workflow-spec.md#d6-tiered-verification](docs/02-workflow-spec.md#d6-tiered-verification) | CHANGELOG.md, docs/07-dual-track-workflow.md, index.md |
-| D6.7 | [docs/02-workflow-spec.md#d6-tiered-verification](docs/02-workflow-spec.md#d6-tiered-verification) | docs/90-quickstart.md, index.md |
+| D6.7 | [docs/02-workflow-spec.md#d6-tiered-verification](docs/02-workflow-spec.md#d6-tiered-verification) | CHANGELOG.md, docs/01-team-architecture.md, docs/90-quickstart.md, index.md |
 | D7 | [docs/02-workflow-spec.md#d7-always-on-rules-budget](docs/02-workflow-spec.md#d7-always-on-rules-budget) | checklists/rules-pruning.md, docs/00-glossary.md, index.md, templates/always-on-rules.md |
 | D7.1 | [docs/02-workflow-spec.md#d7-always-on-rules-budget](docs/02-workflow-spec.md#d7-always-on-rules-budget) | checklists/rules-pruning.md, index.md |
 | D7.2 | [docs/02-workflow-spec.md#d7-always-on-rules-budget](docs/02-workflow-spec.md#d7-always-on-rules-budget) | index.md |
@@ -53,21 +85,21 @@ Every clause ID in the corpus: where it is defined, and which files cite it.
 | D8.1 | [docs/02-workflow-spec.md#d8-rendering](docs/02-workflow-spec.md#d8-rendering) | index.md |
 | D8.2 | [docs/02-workflow-spec.md#d8-rendering](docs/02-workflow-spec.md#d8-rendering) | docs/03-android-profile.md, docs/06-field-lessons.md, index.md |
 | D8.3 | [docs/02-workflow-spec.md#d8-rendering](docs/02-workflow-spec.md#d8-rendering) | index.md |
-| D8.4 | [docs/02-workflow-spec.md#d8-rendering](docs/02-workflow-spec.md#d8-rendering) | CHANGELOG.md, checklists/release-gate.md, docs/03-android-profile.md, index.md |
+| D8.4 | [docs/02-workflow-spec.md#d8-rendering](docs/02-workflow-spec.md#d8-rendering) | CHANGELOG.md, checklists/release-gate.md, docs/01-team-architecture.md, docs/03-android-profile.md, index.md |
 | D8.5 | [docs/02-workflow-spec.md#d8-rendering](docs/02-workflow-spec.md#d8-rendering) | CHANGELOG.md, index.md |
 | D8.6 | [docs/02-workflow-spec.md#d8-rendering](docs/02-workflow-spec.md#d8-rendering) | docs/03-android-profile.md, index.md |
 | D9 | [docs/02-workflow-spec.md#d9-merged-into-d8](docs/02-workflow-spec.md#d9-merged-into-d8) | CHANGELOG.md, index.md |
-| D10 | [docs/02-workflow-spec.md#d10-build-machine-builds](docs/02-workflow-spec.md#d10-build-machine-builds) | CHANGELOG.md, index.md |
-| D10.1 | [docs/02-workflow-spec.md#d10-build-machine-builds](docs/02-workflow-spec.md#d10-build-machine-builds) | index.md |
+| D10 | [docs/02-workflow-spec.md#d10-build-machine-builds](docs/02-workflow-spec.md#d10-build-machine-builds) | CHANGELOG.md, docs/90-quickstart.md, index.md |
+| D10.1 | [docs/02-workflow-spec.md#d10-build-machine-builds](docs/02-workflow-spec.md#d10-build-machine-builds) | CHANGELOG.md, index.md |
 | D10.2 | [docs/02-workflow-spec.md#d10-build-machine-builds](docs/02-workflow-spec.md#d10-build-machine-builds) | index.md |
 | D10.3 | [docs/02-workflow-spec.md#d10-build-machine-builds](docs/02-workflow-spec.md#d10-build-machine-builds) | index.md |
 | D10.4 | [docs/02-workflow-spec.md#d10-build-machine-builds](docs/02-workflow-spec.md#d10-build-machine-builds) | index.md |
-| D10.5 | [docs/02-workflow-spec.md#d10-build-machine-builds](docs/02-workflow-spec.md#d10-build-machine-builds) | index.md |
+| D10.5 | [docs/02-workflow-spec.md#d10-build-machine-builds](docs/02-workflow-spec.md#d10-build-machine-builds) | docs/01-team-architecture.md, index.md |
 | D11 | [docs/02-workflow-spec.md#d11-merged-into-d10](docs/02-workflow-spec.md#d11-merged-into-d10) | CHANGELOG.md, index.md |
 | D12 | [docs/02-workflow-spec.md#d12-cloud-device-testing](docs/02-workflow-spec.md#d12-cloud-device-testing) | CHANGELOG.md, README.en.md, README.md, checklists/release-gate.md, docs/00-glossary.md, docs/01-team-architecture.md, docs/03-android-profile.md, docs/07-dual-track-workflow.md, docs/08-dependencies.md, docs/90-quickstart.md, index.md, templates/release-checklist.md |
-| D12.1 | [docs/02-workflow-spec.md#d12-cloud-device-testing](docs/02-workflow-spec.md#d12-cloud-device-testing) | docs/03-android-profile.md, index.md |
+| D12.1 | [docs/02-workflow-spec.md#d12-cloud-device-testing](docs/02-workflow-spec.md#d12-cloud-device-testing) | CHANGELOG.md, docs/00-glossary.md, docs/01-team-architecture.md, docs/03-android-profile.md, index.md |
 | D12.2 | [docs/02-workflow-spec.md#d12-cloud-device-testing](docs/02-workflow-spec.md#d12-cloud-device-testing) | checklists/release-gate.md, index.md, templates/release-checklist.md |
-| D12.3 | [docs/02-workflow-spec.md#d12-cloud-device-testing](docs/02-workflow-spec.md#d12-cloud-device-testing) | index.md |
+| D12.3 | [docs/02-workflow-spec.md#d12-cloud-device-testing](docs/02-workflow-spec.md#d12-cloud-device-testing) | CHANGELOG.md, docs/01-team-architecture.md, docs/03-android-profile.md, index.md |
 | D12.4 | [docs/02-workflow-spec.md#d12-cloud-device-testing](docs/02-workflow-spec.md#d12-cloud-device-testing) | index.md |
 | D12.5 | [docs/02-workflow-spec.md#d12-cloud-device-testing](docs/02-workflow-spec.md#d12-cloud-device-testing) | index.md |
 | D13 | [docs/02-workflow-spec.md#d13-ci-split-pending-field-test](docs/02-workflow-spec.md#d13-ci-split-pending-field-test) | docs/08-dependencies.md, index.md |
@@ -81,7 +113,7 @@ Every clause ID in the corpus: where it is defined, and which files cite it.
 | D14.4 | [docs/02-workflow-spec.md#d14-versions-and-changelog](docs/02-workflow-spec.md#d14-versions-and-changelog) | index.md |
 | D14.5 | [docs/02-workflow-spec.md#d14-versions-and-changelog](docs/02-workflow-spec.md#d14-versions-and-changelog) | CHANGELOG.md, index.md |
 | D14.6 | [docs/02-workflow-spec.md#d14-versions-and-changelog](docs/02-workflow-spec.md#d14-versions-and-changelog) | index.md |
-| D15 | [docs/02-workflow-spec.md#d15-delivery](docs/02-workflow-spec.md#d15-delivery) | README.en.md, README.md, checklists/release-gate.md, docs/00-glossary.md, docs/01-team-architecture.md, docs/03-android-profile.md, docs/07-dual-track-workflow.md, docs/90-quickstart.md, index.md |
+| D15 | [docs/02-workflow-spec.md#d15-delivery](docs/02-workflow-spec.md#d15-delivery) | CHANGELOG.md, README.en.md, README.md, checklists/release-gate.md, docs/00-glossary.md, docs/01-team-architecture.md, docs/03-android-profile.md, docs/07-dual-track-workflow.md, docs/90-quickstart.md, index.md |
 | D15.1 | [docs/02-workflow-spec.md#d15-delivery](docs/02-workflow-spec.md#d15-delivery) | index.md |
 | D15.2 | [docs/02-workflow-spec.md#d15-delivery](docs/02-workflow-spec.md#d15-delivery) | CHANGELOG.md, index.md, templates/release-checklist.md |
 | D15.3 | [docs/02-workflow-spec.md#d15-delivery](docs/02-workflow-spec.md#d15-delivery) | index.md |
@@ -107,7 +139,7 @@ Every clause ID in the corpus: where it is defined, and which files cite it.
 | AND2 | [docs/03-android-profile.md#and2-build-cache-configuration](docs/03-android-profile.md#and2-build-cache-configuration) | docs/02-workflow-spec.md, index.md, scripts/gradle-dual-cache.md |
 | AND2.1 | [docs/03-android-profile.md#and2-build-cache-configuration](docs/03-android-profile.md#and2-build-cache-configuration) | index.md |
 | AND2.2 | [docs/03-android-profile.md#and2-build-cache-configuration](docs/03-android-profile.md#and2-build-cache-configuration) | index.md |
-| AND2.3 | [docs/03-android-profile.md#and2-build-cache-configuration](docs/03-android-profile.md#and2-build-cache-configuration) | index.md |
+| AND2.3 | [docs/03-android-profile.md#and2-build-cache-configuration](docs/03-android-profile.md#and2-build-cache-configuration) | CHANGELOG.md, docs/02-workflow-spec.md, index.md |
 | AND2.4 | [docs/03-android-profile.md#and2-build-cache-configuration](docs/03-android-profile.md#and2-build-cache-configuration) | index.md |
 | AND2.5 | [docs/03-android-profile.md#and2-build-cache-configuration](docs/03-android-profile.md#and2-build-cache-configuration) | index.md |
 | AND3 | [docs/03-android-profile.md#and3-remote-build-machine-operation](docs/03-android-profile.md#and3-remote-build-machine-operation) | docs/02-workflow-spec.md, index.md |
@@ -119,7 +151,7 @@ Every clause ID in the corpus: where it is defined, and which files cite it.
 | AND4 | [docs/03-android-profile.md#and4-pre-release-smoke-round](docs/03-android-profile.md#and4-pre-release-smoke-round) | index.md |
 | AND4.1 | [docs/03-android-profile.md#and4-pre-release-smoke-round](docs/03-android-profile.md#and4-pre-release-smoke-round) | index.md |
 | AND4.2 | [docs/03-android-profile.md#and4-pre-release-smoke-round](docs/03-android-profile.md#and4-pre-release-smoke-round) | index.md |
-| AND4.3 | [docs/03-android-profile.md#and4-pre-release-smoke-round](docs/03-android-profile.md#and4-pre-release-smoke-round) | checklists/release-gate.md, index.md |
+| AND4.3 | [docs/03-android-profile.md#and4-pre-release-smoke-round](docs/03-android-profile.md#and4-pre-release-smoke-round) | CHANGELOG.md, checklists/release-gate.md, index.md |
 | AND4.4 | [docs/03-android-profile.md#and4-pre-release-smoke-round](docs/03-android-profile.md#and4-pre-release-smoke-round) | index.md |
 | AND4.5 | [docs/03-android-profile.md#and4-pre-release-smoke-round](docs/03-android-profile.md#and4-pre-release-smoke-round) | checklists/release-gate.md, index.md |
 | AND5 | [docs/03-android-profile.md#and5-release-discipline](docs/03-android-profile.md#and5-release-discipline) | index.md |
@@ -138,7 +170,7 @@ Every clause ID in the corpus: where it is defined, and which files cite it.
 | C3.1 | [docs/04-capabilities-and-extensions.md#c3-orchestration-of-remote-compute-jobs](docs/04-capabilities-and-extensions.md#c3-orchestration-of-remote-compute-jobs) | index.md |
 | C3.2 | [docs/04-capabilities-and-extensions.md#c3-orchestration-of-remote-compute-jobs](docs/04-capabilities-and-extensions.md#c3-orchestration-of-remote-compute-jobs) | docs/06-field-lessons.md, index.md |
 | C3.3 | [docs/04-capabilities-and-extensions.md#c3-orchestration-of-remote-compute-jobs](docs/04-capabilities-and-extensions.md#c3-orchestration-of-remote-compute-jobs) | index.md |
-| C3.4 | [docs/04-capabilities-and-extensions.md#c3-orchestration-of-remote-compute-jobs](docs/04-capabilities-and-extensions.md#c3-orchestration-of-remote-compute-jobs) | index.md |
+| C3.4 | [docs/04-capabilities-and-extensions.md#c3-orchestration-of-remote-compute-jobs](docs/04-capabilities-and-extensions.md#c3-orchestration-of-remote-compute-jobs) | CHANGELOG.md, docs/06-field-lessons.md, index.md |
 | C4 | [docs/04-capabilities-and-extensions.md#c4-content-production-collaboration](docs/04-capabilities-and-extensions.md#c4-content-production-collaboration) | index.md |
 | C4.1 | [docs/04-capabilities-and-extensions.md#c4-content-production-collaboration](docs/04-capabilities-and-extensions.md#c4-content-production-collaboration) | index.md |
 | C4.2 | [docs/04-capabilities-and-extensions.md#c4-content-production-collaboration](docs/04-capabilities-and-extensions.md#c4-content-production-collaboration) | index.md |
@@ -170,7 +202,7 @@ Every clause ID in the corpus: where it is defined, and which files cite it.
 | P5.2 | [docs/05-platform-access-and-credentials.md#p5-handling-prohibitions](docs/05-platform-access-and-credentials.md#p5-handling-prohibitions) | index.md |
 | P5.3 | [docs/05-platform-access-and-credentials.md#p5-handling-prohibitions](docs/05-platform-access-and-credentials.md#p5-handling-prohibitions) | docs/06-field-lessons.md, index.md |
 | P5.4 | [docs/05-platform-access-and-credentials.md#p5-handling-prohibitions](docs/05-platform-access-and-credentials.md#p5-handling-prohibitions) | index.md |
-| P6 | [docs/05-platform-access-and-credentials.md#p6-maintenance-notes](docs/05-platform-access-and-credentials.md#p6-maintenance-notes) | index.md |
+| P6 | [docs/05-platform-access-and-credentials.md#p6-maintenance-notes](docs/05-platform-access-and-credentials.md#p6-maintenance-notes) | docs/08-dependencies.md, index.md |
 | P6.1 | [docs/05-platform-access-and-credentials.md#p6-maintenance-notes](docs/05-platform-access-and-credentials.md#p6-maintenance-notes) | index.md |
 | P6.2 | [docs/05-platform-access-and-credentials.md#p6-maintenance-notes](docs/05-platform-access-and-credentials.md#p6-maintenance-notes) | index.md |
 | P6.3 | [docs/05-platform-access-and-credentials.md#p6-maintenance-notes](docs/05-platform-access-and-credentials.md#p6-maintenance-notes) | index.md |
@@ -179,7 +211,7 @@ Every clause ID in the corpus: where it is defined, and which files cite it.
 | L1 | [docs/06-field-lessons.md#l1-status-probes-are-not-evidence](docs/06-field-lessons.md#l1-status-probes-are-not-evidence) | index.md |
 | L2 | [docs/06-field-lessons.md#l2-failed-session-billing](docs/06-field-lessons.md#l2-failed-session-billing) | docs/02-workflow-spec.md, docs/04-capabilities-and-extensions.md, docs/08-dependencies.md, index.md |
 | L3 | [docs/06-field-lessons.md#l3-delete-and-query-errors-are-not-evidence](docs/06-field-lessons.md#l3-delete-and-query-errors-are-not-evidence) | index.md |
-| L4 | [docs/06-field-lessons.md#l4-acceptance-is-not-execution](docs/06-field-lessons.md#l4-acceptance-is-not-execution) | docs/04-capabilities-and-extensions.md, index.md |
+| L4 | [docs/06-field-lessons.md#l4-acceptance-is-not-execution](docs/06-field-lessons.md#l4-acceptance-is-not-execution) | CHANGELOG.md, docs/04-capabilities-and-extensions.md, index.md |
 | L5 | [docs/06-field-lessons.md#l5-verify-every-stream-of-a-media-deliverable](docs/06-field-lessons.md#l5-verify-every-stream-of-a-media-deliverable) | index.md |
 | L6 | [docs/06-field-lessons.md#l6-long-random-string-transcription](docs/06-field-lessons.md#l6-long-random-string-transcription) | docs/05-platform-access-and-credentials.md, index.md |
 | L7 | [docs/06-field-lessons.md#l7-nested-lock-deadlock](docs/06-field-lessons.md#l7-nested-lock-deadlock) | docs/03-android-profile.md, index.md |

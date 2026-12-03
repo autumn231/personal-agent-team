@@ -8,8 +8,8 @@ Zero-dependency (Python standard library only). Three checks over every
    exists on disk.
 2. Anchors exist: every `#fragment` matches a GitHub-style heading anchor
    (or an explicit HTML anchor) in the target file.
-3. Clause IDs resolve: every clause ID cited in prose (D, AND, C, P, L
-   series, e.g. D4.5, AND2, L8) is defined somewhere in the corpus —
+3. Clause IDs resolve: every clause ID cited in prose (A, D, AND, C, P, L
+   series, e.g. A3.2, D4.5, AND2, L8) is defined somewhere in the corpus —
    in a heading or as a list-item definition.
 
 Exit code 0 when clean, 1 when any problem is found.
@@ -31,12 +31,12 @@ INDEX_PATH = os.path.join(ROOT, "index.md")
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(\s*([^)\s]+)(?:\s+[\"'][^\"']*[\"'])?\s*\)")
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 HTML_ANCHOR_RE = re.compile(r"""<a\s+(?:id|name)=["']([^"']+)["']""")
-ID_TOKEN = r"(?:AND\d+(?:\.\d+)?|D\d+(?:\.\d+)?|[CLP]\d+(?:\.\d+)?)"
+ID_TOKEN = r"(?:AND\d+(?:\.\d+)?|A\d+(?:\.\d+)?|D\d+(?:\.\d+)?|[CLP]\d+(?:\.\d+)?)"
 ID_REF_RE = re.compile(r"(?<![A-Za-z0-9])(" + ID_TOKEN + r")(?![0-9A-Za-z])")
 ID_HEAD_RE = re.compile(r"^(" + ID_TOKEN + r")\b")
 ID_DEF_RE = re.compile(r"^\s*(?:[-*+]|\d+\.)\s+(" + ID_TOKEN + r")(?=[\s:*]|$)")
 SCHEME_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
-SERIES_RANK = {"D": 0, "AND": 1, "C": 2, "P": 3, "L": 4}
+SERIES_RANK = {"A": 0, "D": 1, "AND": 2, "C": 3, "P": 4, "L": 5}
 
 
 def github_anchor(heading_text):
@@ -194,7 +194,7 @@ def analyze():
 
 
 def id_sort_key(cid):
-    m = re.match(r"^(AND|D|C|P|L)(\d+(?:\.\d+)?)$", cid)
+    m = re.match(r"^(AND|A|D|C|P|L)(\d+(?:\.\d+)?)$", cid)
     series, num = m.group(1), m.group(2)
     return (SERIES_RANK[series], tuple(int(p) for p in num.split(".")))
 
@@ -225,6 +225,9 @@ def generate_index(defined, cited):
 
 
 def main(argv):
+    if "--help" in argv or "-h" in argv:
+        print(__doc__.strip())
+        return 0
     stats, problems, (defined, cited) = analyze()
     print(stats)
     if "--generate-index" in argv:
