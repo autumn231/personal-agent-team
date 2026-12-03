@@ -1,6 +1,19 @@
+---
+type: session-handoff
+job: <job identifier>
+completed_batches:
+  - <batch identifier: verdict>
+key_decisions:
+  - <decision, with a one-line reason>
+open_questions:
+  - <question: blocked on what, awaiting whom>
+negative_samples:
+  - <approach proven not to work, and the evidence>
+---
+
 # Session Handoff Template
 
-> Usage: The Manager completes this summary when a Session is replaced or a large job pauses, and places it as the opening brief of the successor Session (see [D2](../docs/02-workflow-spec.md#d2-one-session-per-job)). The successor Session must be able to continue without reading the predecessor's history.
+> Usage: The Manager completes this summary when a Session is replaced or a large job pauses, and places it as the opening brief of the successor Session (see [D2](../docs/02-workflow-spec.md#d2-one-session-per-job)). The successor Session must be able to continue without reading the predecessor's history. The YAML front matter is the machine-checkable form of the D2.3 fields; validate a completed handoff with [scripts/validate-dispatch.py](../scripts/validate-dispatch.py).
 
 ---
 

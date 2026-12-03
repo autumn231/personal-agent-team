@@ -43,6 +43,8 @@ Decisions are divided into two classes, handled by two different procedures.
   3. Open questions.
   4. **Negative samples**: approaches proven not to work, environment traps, and implicit trade-offs. This field MUST NOT be omitted; it is the easiest information to lose in a handoff and the most expensive to rediscover.
 
+  The machine-checkable form of these fields is the front matter of [templates/session-handoff.md](../templates/session-handoff.md); completeness is validated by [scripts/validate-dispatch.py](../scripts/validate-dispatch.py) before the successor Session opens.
+
 ## D3 Task Package Contract
 
 - D3.1 **Pre-step: spec review before packaging (architecture-level work only).** Before a Task Package is written for an architecture-level or large change, the Manager drafts a specification and has it cold-reviewed for blind spots by a fresh-context reviewer agent (the reference implementation is the reviewer pack of the EGM methodology). A human decides on the findings; only then is the work packaged. Large specifications are written in one pass under D0 and reviewed whole at the end; section-by-section confirmation is reserved for lite revisions.
@@ -54,6 +56,8 @@ Decisions are divided into two classes, handled by two different procedures.
 - D3.5 **Commit requirements.** Commits are standalone, with conventional message prefixes. Test counts are reported automatically by script; the Manager is alerted only when the test count decreases net. Manual test-count reconciliation is abolished.
 - D3.6 **Root-cause tags.** Every Task Package carries a root-cause tag, so that repeated failures are counted per root cause rather than per attempt. The tag feeds the rescue triggers of the surge track (see [07](07-dual-track-workflow.md)).
 - D3.7 A Task Package constrains outcomes, not the implementation path. If the Executor identifies a better implementation path, the Executor takes that path and states the substitution in the report. The Executor MUST halt and raise an [Objection](00-glossary.md#work-units-and-artifacts) under the conditions defined in [A4.4](01-team-architecture.md#a4-executor).
+
+  The machine-checkable form of this contract is the front matter of [templates/task-package.md](../templates/task-package.md); field completeness is validated by [scripts/validate-dispatch.py](../scripts/validate-dispatch.py) before dispatch.
 
 ## D4 Quota Discipline
 
