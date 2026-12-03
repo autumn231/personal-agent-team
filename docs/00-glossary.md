@@ -47,6 +47,17 @@ This glossary is the single source of truth for playbook terminology. Each core 
 | Metered Seat | A pay-per-use model seat (coding/rescue, review, consultation) called by API, outside the subscription pool; seats and their triggers are defined in [07 · Dual-Track Workflow](07-dual-track-workflow.md). |
 | Cloud Device Testing | Automated testing on physical or virtual devices operated by an external platform (e.g., Firebase Test Lab). |
 
+## Current Product Mapping — Executor Model Tiers
+
+This section records the **current** product mapping for the abstract Model Tiers. It is a current mapping, not normative text: product names and effort levels change, and if a product is renamed or withdrawn, the abstract Tier names govern and this table is simply updated.
+
+| Abstract tier | Current product mapping |
+|---|---|
+| Tier-Mid (the default; routine work runs here) | Antigravity Neon, Medium effort |
+| Tier-High (complex batches; self-escalation under [D1](02-workflow-spec.md#d1-model-tiering)) | Antigravity Neon, High effort; heavy rework batches MAY use Antigravity Hydrogen, High effort |
+| Tier-XHigh (the tier above Tier-High; named use only) | Antigravity Neon, Extra-High effort |
+| Not for routine use | Antigravity Carbon family |
+
 ## Infrastructure and Rules
 
 | Term | Definition |

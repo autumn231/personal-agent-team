@@ -47,6 +47,8 @@ Decisions are divided into two classes, handled by two different procedures.
 - D1.4 Repository reading and exploration SHOULD run on Tier-Low sub-agents where the platform supports them, reserving the main Session's context for implementation.
 - D1.5 **Bundled-quota seats.** A model seat whose bundled quota is clearly insufficient for production use is not used by default. The principle is provider-neutral; which seats it currently applies to is a current selection, recorded in [07](07-dual-track-workflow.md), not in this spec. A seat excluded under this clause inside one tool MAY still be called through another channel (e.g., metered API seats) where the quota logic differs.
 
+The current product mapping of the tiers above — which named models and effort levels each Tier currently corresponds to — is recorded in the [Glossary](00-glossary.md#current-product-mapping--executor-model-tiers); that mapping is informative, the Tier names in this clause are normative.
+
 ## D2 One Session per Job
 
 - D2.1 All batches of one job MUST be fed, round by round, into a single continuous [Session](00-glossary.md#work-units-and-artifacts). A new Session starts when a new job starts. Cold-starting a Session per batch is prohibited: re-briefing consumes quota and discards settled decisions.
