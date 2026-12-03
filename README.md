@@ -75,7 +75,7 @@ flowchart LR
 
 ## 目前可用的能力
 
-平台能力的权威清单与免费额度见 [协作者](docs/01-team-architecture.md#a5-collaborators) 与 [平台接入总表](docs/05-platform-access-and-credentials.md#p1-access-inventory)（均为英文）；本节只汇总状态，不复述额度数字。
+平台能力的权威清单见 [协作者](docs/01-team-architecture.md#a5-collaborators) 与 [平台接入总表](docs/05-platform-access-and-credentials.md#p1-access-inventory)（均为英文），免费额度与到期日只在 [依赖清单](docs/08-dependencies.md) 一处维护；本节只汇总状态，不复述额度数字。
 
 ### 在用
 
@@ -119,7 +119,7 @@ flowchart LR
 
 | 目录 | 内容 |
 |---|---|
-| `docs/` | [术语表](docs/00-glossary.md)、[团队架构](docs/01-team-architecture.md)、[工作流规范](docs/02-workflow-spec.md)、[Android 技术栈包](docs/03-android-profile.md)、[能力与拓展](docs/04-capabilities-and-extensions.md)、[平台接入与凭证](docs/05-platform-access-and-credentials.md)、[实测经验与教训](docs/06-field-lessons.md)、[双流程（席位与成本模式）](docs/07-dual-track-workflow.md)（均为英文）；根目录另有 [更新日志](CHANGELOG.md) |
+| `docs/` | [术语表](docs/00-glossary.md)、[团队架构](docs/01-team-architecture.md)、[工作流规范](docs/02-workflow-spec.md)、[Android 技术栈包](docs/03-android-profile.md)、[能力与拓展](docs/04-capabilities-and-extensions.md)、[平台接入与凭证](docs/05-platform-access-and-credentials.md)、[实测经验与教训](docs/06-field-lessons.md)、[双流程（席位与成本模式）](docs/07-dual-track-workflow.md)、[依赖清单（额度与到期日单一来源）](docs/08-dependencies.md)（均为英文）；根目录另有 [更新日志](CHANGELOG.md) |
 | `templates/` | [任务包](templates/task-package.md)、[交接摘要](templates/session-handoff.md)、[常开规则范本](templates/always-on-rules.md)、[发版交付与验收清单](templates/release-checklist.md)（均为英文） |
 | `checklists/` | [额度熔断清单](checklists/quota-circuit-breaker.md)、[发版门禁](checklists/release-gate.md)、[规则瘦身复核](checklists/rules-pruning.md)（均为英文） |
 | `scripts/` | [重型任务互斥锁](scripts/heavy-lock.sh)、[Gradle 双缓存](scripts/gradle-dual-cache.md)、[云真机冒烟](scripts/testlab-smoke.sh)、[用量快照钩子](scripts/usage-snapshot-hook.sh) |

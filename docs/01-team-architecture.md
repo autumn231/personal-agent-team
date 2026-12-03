@@ -39,22 +39,22 @@ This document defines the four roles of the pipeline, the responsibilities and p
 
 ## A5 Collaborators
 
-Each Collaborator has one defined function and one defined free-tier limit. The action on limit exhaustion MUST be decided before onboarding, not after. Free-tier figures are orders of magnitude as of writing; consult the official source for current values.
+Each Collaborator has one defined function and one defined free-tier limit. The action on limit exhaustion MUST be decided before onboarding, not after. Free-tier figures are maintained only in [08 Dependencies](08-dependencies.md); consult the official source for current values.
 
 | Function | Capability | Example Providers | Free-Tier Limit | Action on Exhaustion |
 |---|---|---|---|---|
 | Build hosting | Hosts the Executor and all builds; custodies signing material; long-term online, sleeps when idle | A self-owned idle machine; a rented cloud development machine (e.g., InstaBox) | N/A (owned hardware) or one rented instance | Queue Heavy Jobs serially under the Mutual-Exclusion Lock |
 | Coordination | Manager Environment for coordination, documents, light scripting | The sandbox bundled with the AI assistant | Included with the subscription | Keep light work only; builds and training run on the Build Machine |
-| Training and stress compute | GPU/TPU training, bulk stress tests, short heavy jobs | Notebook GPU platforms (e.g., Kaggle) | 30 GPU-hours and 20 TPU-hours per week | Schedule within the weekly window; split long jobs |
+| Training and stress compute | GPU/TPU training, bulk stress tests, short heavy jobs | Notebook GPU platforms (e.g., Kaggle) | Weekly GPU/TPU hours — see [08 Dependencies](08-dependencies.md) | Schedule within the weekly window; split long jobs |
 | Training compute (fallback) | GPU notebook sessions held as a fallback access point | Notebook GPU platforms (e.g., Google Colab) | Free tier available | Available on demand; currently idle |
-| Overflow compute | Overflow when free-tier compute capacity is exhausted | Serverless GPU platforms | USD 30 of free credit per month | State purpose and expected cost; spend only after Boss approval |
-| Code hosting | Version control, collaboration, CI | GitHub | 2,000 CI minutes per month | Reserve CI minutes for full test suites and bulk rendering |
-| Device verification | Pre-release Smoke Rounds on physical hardware | Cloud Device Testing (e.g., Firebase Test Lab) | 5 physical-device and 10 virtual-device runs per day | One fixed Smoke Round per release; hold the remainder for retests |
+| Overflow compute | Overflow when free-tier compute capacity is exhausted | Serverless GPU platforms | Monthly free credit — see [08 Dependencies](08-dependencies.md) | State purpose and expected cost; spend only after Boss approval |
+| Code hosting | Version control, collaboration, CI | GitHub | Monthly CI minutes — see [08 Dependencies](08-dependencies.md) | Reserve CI minutes for full test suites and bulk rendering |
+| Device verification | Pre-release Smoke Rounds on physical hardware | Cloud Device Testing (e.g., Firebase Test Lab) | Daily device runs — see [08 Dependencies](08-dependencies.md) | One fixed Smoke Round per release; hold the remainder for retests |
 | Deployment | Publishing of web projects | Edge hosting platforms (e.g., EdgeOne Pages) | Sufficient for small projects | Evaluate a paid tier only after traffic or build counts exceed the free tier |
 | Platform services and documentation | Official documentation retrieval and platform resource management through the provider API | Developer platforms (e.g., Cloudflare) | Included with the account | API write operations follow the standard approval path for external changes |
 | Web retrieval | Web search, page fetch, and typed web decisions through the provider's hosted MCP server | Web-retrieval MCP services (e.g., Parallel) | Anonymous tier; no account | Functions gated behind sign-in (e.g., deep research) are not onboarded |
-| Network egress | Proxy egress through a distributed provider network | Egress networks (e.g., URNetwork) | 30 GiB of traffic per day on the free tier, as of writing | Defer non-essential proxied traffic until the daily reset |
-| Notification | Delivery and decision notices to the Boss | Instant-messaging push services | 300 messages per day | Send deliveries and decision points only |
+| Network egress | Proxy egress through a distributed provider network | Egress networks (e.g., URNetwork) | Daily free-tier traffic — see [08 Dependencies](08-dependencies.md) | Defer non-essential proxied traffic until the daily reset |
+| Notification | Delivery and decision notices to the Boss | Instant-messaging push services | Daily message allowance — see [08 Dependencies](08-dependencies.md) | Send deliveries and decision points only |
 | Content production | Source-grounded notebooks for research material and drafting support | Notebook services (e.g., NotebookLM) | Free during the API public preview | The API surface is partial (see P1 in the Platform Access document); functions outside the API are performed in the web interface or not at all |
 | Metered model seats | Pay-per-use flagship, review, and consultation models called by API; they fill the paid seats of the dual-track workflow | Metered API relays (e.g., Haoyong API, hhyapi.cc) | None (per-token billing) | Closed by default on the routine track; on the surge track, spend runs under a hard cost cap fixed before the run (see [07](07-dual-track-workflow.md)) |
 | Backup | Scheduled mirroring of the workspace | Cloud-drive mirror sync | Sufficient for documents and configuration | Silent on success; alarm on failure; secrets MUST NOT enter the backup |

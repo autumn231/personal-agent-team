@@ -184,14 +184,14 @@ Build orchestration was merged into [D10 Build-Machine Builds](#d10-build-machin
 
 - D12.1 **Mandatory in exactly two cases:** (a) one full round before a major release; (b) changes touching the native layer, permissions, or vendor-ROM behavior.
 - D12.2 **Substitution for everything else.** Medium changes to pure business logic or UI are covered by local unit tests, Roborazzi rendering (D8), and Boss real-device acceptance instead. Low-risk patches run on virtual devices only, or skip device testing.
-- D12.3 **Standard configuration.** One fixed configuration for all rounds: a current flagship device profile on the target Android version, portrait orientation, the target locale. Fixed configuration keeps results comparable across releases. Of the free tier's physical-device runs per day (5 as of writing), at least 2 MUST be held in reserve for retests; consuming the daily allocation for debugging is prohibited.
+- D12.3 **Standard configuration.** One fixed configuration for all rounds: a current flagship device profile on the target Android version, portrait orientation, the target locale. Fixed configuration keeps results comparable across releases. Of the free tier's daily physical-device runs (allowance recorded in [08 Dependencies](08-dependencies.md)), at least 2 MUST be held in reserve for retests; consuming the daily allocation for debugging is prohibited.
 - D12.4 Directed test scripts for key screens SHOULD accompany the platform's automatic crawl test. The run ID, the verdict, and failure screenshot locations MUST be recorded in the delivery report.
-- D12.5 **Shutdown and replacement.** The reference service (Firebase Test Lab) has an announced shutdown date of 2027-09-30. A replacement MUST be evaluated before mid-2027. Candidate replacement tooling is recorded on the pending-test list (Appendix A) and MUST NOT be enabled meanwhile; enabling a candidate MUST NOT link billing to the free-tier cloud project (D16.1).
+- D12.5 **Shutdown and replacement.** The reference service has an announced shutdown date, recorded with its replacement-evaluation deadline in [08 Dependencies](08-dependencies.md). A replacement MUST be evaluated before that deadline. Candidate replacement tooling is recorded on the pending-test list (Appendix A) and MUST NOT be enabled meanwhile; enabling a candidate MUST NOT link billing to the free-tier cloud project (D16.1).
 
 ## D13 CI Split (Pending Field Test)
 
 - D13.1 **Prerequisite.** A field test MUST first establish that off-screen rendering (D8) and the full test suite run correctly on the CI provider's Linux runners.
-- D13.2 If the field test passes, full-suite runs and bulk rendering move to CI (free tier: 2,000 minutes per month as of writing), and the Build Machine retains the Executor, signed builds, and baseline recording.
+- D13.2 If the field test passes, full-suite runs and bulk rendering move to CI (free-tier minutes as recorded in [08 Dependencies](08-dependencies.md)), and the Build Machine retains the Executor, signed builds, and baseline recording.
 - D13.3 If the field test fails, this clause lapses automatically. A hosted workspace environment remains a fallback development machine (builds permitted, rendering prohibited) and is unaffected by this clause.
 
 ---

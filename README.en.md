@@ -74,7 +74,7 @@ Cost structure: the Manager and the Executor are subscription AI tools; build, c
 
 ## Currently Available Capabilities
 
-The authoritative inventory, with free-tier figures, is [Collaborators](docs/01-team-architecture.md#a5-collaborators) and the [Access Inventory](docs/05-platform-access-and-credentials.md#p1-access-inventory). This section summarizes status only; quota figures are not repeated here.
+The authoritative inventory is [Collaborators](docs/01-team-architecture.md#a5-collaborators) and the [Access Inventory](docs/05-platform-access-and-credentials.md#p1-access-inventory); free-tier figures and expiry dates are maintained in one place only, the [Dependencies](docs/08-dependencies.md) table. This section summarizes status only; quota figures are not repeated here.
 
 ### In Use
 
@@ -118,7 +118,7 @@ Full spec: [Development Workflow Spec](docs/02-workflow-spec.md). Android implem
 
 | Directory | Contents |
 |---|---|
-| `docs/` | [Glossary](docs/00-glossary.md), [Team Architecture](docs/01-team-architecture.md), [Workflow Spec](docs/02-workflow-spec.md), [Android Profile](docs/03-android-profile.md), [Capabilities and Extensions](docs/04-capabilities-and-extensions.md), [Platform Access and Credentials](docs/05-platform-access-and-credentials.md), [Field Lessons](docs/06-field-lessons.md), [Dual-Track Workflow](docs/07-dual-track-workflow.md); plus the [Changelog](CHANGELOG.md) at the repository root |
+| `docs/` | [Glossary](docs/00-glossary.md), [Team Architecture](docs/01-team-architecture.md), [Workflow Spec](docs/02-workflow-spec.md), [Android Profile](docs/03-android-profile.md), [Capabilities and Extensions](docs/04-capabilities-and-extensions.md), [Platform Access and Credentials](docs/05-platform-access-and-credentials.md), [Field Lessons](docs/06-field-lessons.md), [Dual-Track Workflow](docs/07-dual-track-workflow.md), [Dependencies](docs/08-dependencies.md); plus the [Changelog](CHANGELOG.md) at the repository root |
 | `templates/` | [Task Package](templates/task-package.md), [Session Handoff](templates/session-handoff.md), [Always-on Rules](templates/always-on-rules.md), [Release Checklist](templates/release-checklist.md) |
 | `checklists/` | [Quota Circuit Breaker](checklists/quota-circuit-breaker.md), [Release Gate](checklists/release-gate.md), [Rules Pruning](checklists/rules-pruning.md) |
 | `scripts/` | [Heavy-Job Lock](scripts/heavy-lock.sh), [Gradle Dual Cache](scripts/gradle-dual-cache.md), [Cloud Device Smoke Round](scripts/testlab-smoke.sh), [Usage Snapshot Hook](scripts/usage-snapshot-hook.sh) |
