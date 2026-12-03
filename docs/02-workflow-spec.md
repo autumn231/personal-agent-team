@@ -31,7 +31,7 @@ Decisions are divided into two classes, handled by two different procedures.
 - D1.2 **Gentlemen's agreement on escalation.** When the Executor cannot get through a problem at the default tier, it MAY escalate itself to Tier-High and MUST note the escalation in its report. No prior failure-evidence filing is required.
 - D1.3 Tiers above Tier-High, and specialty model pools, MUST NOT be used for routine work; use requires an explicit instruction from the Boss.
 - D1.4 Repository reading and exploration SHOULD run on Tier-Low sub-agents where the platform supports them, reserving the main Session's context for implementation.
-- D1.5 One model family bundled inside the Executor's own subscription is not used, because its bundled quota is too small to be useful. This restriction applies only inside the Executor; the same family MAY be called through metered API seats (see [07](07-dual-track-workflow.md)).
+- D1.5 **Bundled-quota seats.** A model seat whose bundled quota is clearly insufficient for production use is not used by default. The principle is provider-neutral; which seats it currently applies to is a current selection, recorded in [07](07-dual-track-workflow.md), not in this spec. A seat excluded under this clause inside one tool MAY still be called through another channel (e.g., metered API seats) where the quota logic differs.
 
 ## D2 One Session per Job
 
