@@ -25,7 +25,7 @@
 
 - [ ] Release package (single channel; superseded versions removed)
 - [ ] Changelog (the section above; README entries generated from the same source)
-- [ ] Smoke Round result, where a round is mandatory under [D12](../docs/02-workflow-spec.md#d12-cloud-device-testing) (run ID: < >, verdict: <pass or fail>); otherwise the D12.2 substitution evidence (local tests + rendering)
+- [ ] Smoke Round result, where a round is mandatory under [D12](../docs/02-workflow-spec.md#d12-cloud-device-testing) (run ID: <run / matrix ID from the D12 smoke round>, verdict: <pass or fail>); otherwise the D12.2 substitution evidence (local tests + rendering)
 - [ ] This checklist
 
 ### Per-Change Acceptance (executed on a real device)

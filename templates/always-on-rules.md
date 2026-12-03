@@ -29,6 +29,7 @@
 
 ## Quota
 - Read official usage at the check points (before starting work, at Session switches, at job wrap-up); on a tripped breaker, stop and write a Status Summary (thresholds: docs/02-workflow-spec.md, D4).
+- Metered-seat rescue ceiling, pre-authorized: <figure set by the Boss> (see docs/07-dual-track-workflow.md).
 
 ## Acceptance
 - UI changes pass Render Acceptance before packaging.

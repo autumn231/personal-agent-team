@@ -9,11 +9,12 @@ open_questions:
   - <question: blocked on what, awaiting whom>
 negative_samples:
   - <approach proven not to work, and the evidence>
+# rework_summary: <optional — include only when this handoff carries a rework summary; at most 8 KB, root-cause first (D6.4)>
 ---
 
 # Session Handoff Template
 
-> Usage: The Manager completes this summary when a Session is replaced or a large job pauses, and places it as the opening brief of the successor Session (see [D2](../docs/02-workflow-spec.md#d2-one-session-per-job)). The successor Session must be able to continue without reading the predecessor's history. The YAML front matter is the machine-checkable form of the D2.3 fields; validate a completed handoff with [scripts/validate-dispatch.py](../scripts/validate-dispatch.py) (example: `python3 scripts/validate-dispatch.py <path-to-file.md>`).
+> Usage: The Manager completes this summary when a Session is replaced or a large job pauses, and places it as the opening brief of the successor Session (see [D2](../docs/02-workflow-spec.md#d2-one-session-per-job)). The successor Session must be able to continue without reading the predecessor's history. The YAML front matter is the machine-checkable form of the D2.3 fields; validate a completed handoff with [scripts/validate-dispatch.py](../scripts/validate-dispatch.py) (example: `python3 scripts/validate-dispatch.py <path-to-file.md>`). When the handoff carries a rework summary, record it in the optional `rework_summary` front-matter field (capped at 8 KB, root-cause first; see [D6.4](../docs/02-workflow-spec.md#d6-tiered-verification)).
 
 ---
 
