@@ -53,11 +53,11 @@ Long-running jobs (e.g., GPU training, inference) run under four rule groups:
 
 ### C8 Role Fission
 
-- Status: reserved. At larger scale the Manager role splits into dedicated reviewer (review only, no packaging), dedicated tester (owns tests and baselines), and dedicated operator (owns machines and quota). The trigger condition is a review backlog that persists for 2 consecutive weeks, measured as Executor reports still awaiting Manager review at the close of each of those weeks. Below that trigger, fission is not cost-effective.
+- Status: reserved. At larger scale the Manager role splits into dedicated reviewer (review only, no packaging), dedicated tester (owns tests and baselines), and dedicated operator (owns machines and quota). The trigger condition is a review backlog that persists for two consecutive weeks, measured as Executor reports still awaiting Manager review at the close of each of those weeks. Below that trigger, fission is not cost-effective.
 
 ### C9 Paid-Tier Expansion
 
-- Status: reserved. Each Collaborator has a predefined upgrade point (metered compute, a higher device-testing tier, CI minute packs, a larger Build Machine). Upgrade requires both conditions: (a) the free tier falls short in 2 consecutive weeks; (b) the bottleneck is confirmed at that Collaborator. Advance payment and payment methods kept on file are prohibited (see [D16.1](02-workflow-spec.md#d16-no-go-list)).
+- Status: reserved. Each Collaborator has a predefined upgrade point (metered compute, a higher device-testing tier, CI minute packs, a larger Build Machine). Upgrade requires both conditions: (a) the free tier falls short in two consecutive weeks; (b) the bottleneck is confirmed at that Collaborator. Advance payment and payment methods kept on file are prohibited (see [D16.1](02-workflow-spec.md#d16-no-go-list)).
 
 ### C10 Deeper Automation
 
