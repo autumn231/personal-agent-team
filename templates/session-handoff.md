@@ -7,7 +7,7 @@
 ## Purpose and Trigger
 
 - Purpose: transfer complete working state across a Session boundary.
-- Trigger: any condition in [D2.3](../docs/02-workflow-spec.md#d2-one-session-per-job) holds, or a Quota Circuit Breaker stops work.
+- Trigger: the proactive split point of [D2.2](../docs/02-workflow-spec.md#d2-one-session-per-job) is reached (3–4 batches, or half the context window consumed), a large job pauses, or a Quota Circuit Breaker stops work.
 
 ## Required Sections
 
@@ -30,6 +30,12 @@
 
 - <Question 1: blocked on what, awaiting whom>
 - <Question 2>
+
+### Negative Samples (mandatory; must not be omitted)
+
+- <Approach proven not to work, and the evidence>
+- <Environment trap discovered>
+- <Implicit trade-off the successor Session must not re-litigate>
 
 ### Current State
 

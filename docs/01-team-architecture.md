@@ -26,7 +26,7 @@ This document defines the four roles of the pipeline, the responsibilities and p
 
 - A3.1 The Manager decomposes the Boss's direction into [Task Packages](00-glossary.md#work-units-and-artifacts), each independently verifiable (see [D3](02-workflow-spec.md#d3-task-package-contract)).
 - A3.2 The Manager reviews every Executor change and runs verification directly. The Manager MUST NOT accept the Executor's self-report as verification.
-- A3.3 For UI changes, the Manager produces render previews from real code, self-checks the previews, and submits the previews to the Boss for approval (see [D9](02-workflow-spec.md#d9-render-acceptance)).
+- A3.3 For UI changes, the Manager produces render previews from real code, self-checks the previews, and submits the previews to the Boss for approval (see [D8](02-workflow-spec.md#d8-rendering)).
 - A3.4 The Manager monitors quota on all platforms, assigns Model Tiers and pacing per batch, and halts work with a [Status Summary](00-glossary.md#work-units-and-artifacts) when a [Quota Circuit Breaker](00-glossary.md#quota-and-verification) trips.
 - A3.5 The Manager MUST NOT write code in the Executor's place. Manager-authored code eliminates independent review.
 
@@ -56,6 +56,7 @@ Each Collaborator has one defined function and one defined free-tier limit. The 
 | Network egress | Proxy egress through a distributed provider network | Egress networks (e.g., URNetwork) | 30 GiB of traffic per day on the free tier, as of writing | Defer non-essential proxied traffic until the daily reset |
 | Notification | Delivery and decision notices to the Boss | Instant-messaging push services | 300 messages per day | Send deliveries and decision points only |
 | Content production | Source-grounded notebooks for research material and drafting support | Notebook services (e.g., NotebookLM) | Free during the API public preview | The API surface is partial (see P1 in the Platform Access document); functions outside the API are performed in the web interface or not at all |
+| Metered model seats | Pay-per-use flagship, review, and consultation models called by API; they fill the paid seats of the dual-track workflow | Metered API relays (e.g., Haoyong API, hhyapi.cc) | None (per-token billing) | Closed by default on the routine track; on the surge track, spend runs under a hard cost cap fixed before the run (see [07](07-dual-track-workflow.md)) |
 | Backup | Scheduled mirroring of the workspace | Cloud-drive mirror sync | Sufficient for documents and configuration | Silent on success; alarm on failure; secrets MUST NOT enter the backup |
 
 ## A6 Collaborator Onboarding Rules
@@ -71,8 +72,8 @@ One release, end to end:
 2. **Packaging.** The Manager converts the scope into Task Packages with reference points, affected tests, No-Go Zones, and a verification level, and issues the packages to the Executor.
 3. **Construction.** The Executor works in one continuous Session, batch by batch: code, affected tests, commits per specification. Out-of-scope or ambiguous items halt the batch and are reported before further work.
 4. **Verification.** The Manager reviews the changes, re-runs the tests, and renders previews for UI work. Failed items return to the Executor; only passing work proceeds.
-5. **Packaging and Smoke Round.** The release build is produced and passes one Smoke Round on a Cloud Device Testing service.
-6. **Acceptance.** The Manager delivers the [Delivery Set](00-glossary.md#work-units-and-artifacts). The Boss executes the Acceptance Checklist on a real device. Merge to the main line and documentation updates occur only after acceptance passes.
+5. **Packaging and device testing.** The release build is produced. A Smoke Round on a Cloud Device Testing service is mandatory before a major release and for native-layer, permission, or vendor-ROM changes; other changes follow the substitution rules of [D12](02-workflow-spec.md#d12-cloud-device-testing).
+6. **Merge and acceptance.** Once Manager verification passes, the change merges to the main line and a pre-release tag is cut (see [D15](02-workflow-spec.md#d15-delivery)). The Manager delivers the [Delivery Set](00-glossary.md#work-units-and-artifacts); the Boss executes the Acceptance Checklist on a real device, and that acceptance gates the formal release — not the merge. High-risk changes (native layer, permissions, data migrations) are the exception: they merge only after Boss acceptance.
 
 ## A8 Boundary Rationale
 

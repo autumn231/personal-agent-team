@@ -1,6 +1,6 @@
 # Release Checklist Template
 
-> Usage: One instance per release. The Manager assembles the Delivery Set and sends it to the Boss; the Boss executes every acceptance item on a real device. Merge to the main line occurs only after acceptance passes (see [D10](../docs/02-workflow-spec.md#d10-changelog-and-delivery)).
+> Usage: One instance per large release (small releases use the three-line note of [D15.2](../docs/02-workflow-spec.md#d15-delivery) instead). The Manager assembles the Delivery Set and sends it to the Boss; the Boss executes every acceptance item on a real device. Acceptance gates the formal release; the merge to the main line follows Manager acceptance per D15.4, except for high-risk changes, which merge only after Boss acceptance (D15.5).
 
 ---
 
@@ -25,7 +25,7 @@
 
 - [ ] Release package (single channel; superseded versions removed)
 - [ ] Changelog (the section above; README entries generated from the same source)
-- [ ] Smoke Round result (run ID: < >, verdict: <pass or fail>)
+- [ ] Smoke Round result, where a round is mandatory under [D12](../docs/02-workflow-spec.md#d12-cloud-device-testing) (run ID: < >, verdict: <pass or fail>); otherwise the D12.2 substitution evidence (local tests + rendering)
 - [ ] This checklist
 
 ### Per-Change Acceptance (executed on a real device)
@@ -42,5 +42,5 @@
 
 ## Completion Criteria
 
-- Verdict — pass: all items checked → merge to the main line, update project documents, remove superseded packages and stale previews.
-- Verdict — fail: the failing item is recorded with symptom and location, returned for correction, and re-verified after the fix. A release with any unchecked acceptance item must not merge.
+- Verdict — pass: all items checked → the formal release proceeds; project documents are updated, superseded packages and stale previews removed. (The merge itself follows D15.4/D15.5 and is not gated by this verdict except for high-risk changes.)
+- Verdict — fail: the failing item is recorded with symptom and location, returned for correction, and re-verified after the fix. A release with any unchecked acceptance item must not ship.

@@ -30,6 +30,7 @@ Acquisition paths are console or settings-page procedures, stated as of writing;
 | Notification channel | Provider console token | Provider console → token page → issue token | Credential Vault | 300 messages per day free | N/A (no provider is named for this capability) |
 | Content production (e.g., NotebookLM) | OAuth client credentials and user token, personal account | Google Cloud Console → APIs & Services → Credentials → Create OAuth client (Desktop app); enable the Gemini Notebook API; authorization is completed once in the browser | Build-Machine-Only (client secret file and token cache) | API in public preview, free for personal accounts during the preview; the API creates and lists notebooks and adds web or text sources; question answering and generated outputs are not exposed by the API and remain web-interface functions | [Gemini Notebook API Documentation](https://developers.google.com/notebook/docs) |
 | Metered compute (e.g., Modal) | Workspace API token | Workspace Settings → API Tokens → Create token; written into the tool's local configuration file on the Build Machine | Build-Machine-Only | USD 30 of free credit per month, resetting monthly, no carry-over | [Modal Docs: Getting started with Modal](https://modal.com/docs/guide/getting-started) |
+| Metered model seats (e.g., Haoyong API) | API key | Provider console → API token page → create key; keys are grouped per seat (coding, review, consultation) and referenced from the client configuration by file, never written into it | Build-Machine-Only | None (pay-per-use, per-token billing); seats are closed by default and opened only under the dual-track rules (see [07](../docs/07-dual-track-workflow.md)) | [Haoyong API](https://hhyapi.cc) |
 
 ## P2 Acquisition Rules
 
@@ -52,7 +53,7 @@ Rationale, stated as rules of placement:
 
 - P4.1 Credentials are stored at the point of use. Builds, signing, and long-running jobs execute on the Build Machine; their credentials reside there and nowhere else.
 - P4.2 The Manager Environment is a temporary sandbox with constrained storage and compute. It holds no build capability; therefore it holds no build credentials.
-- P4.3 A signing key that leaves the Build Machine enlarges the leak surface with no operational benefit. Export is prohibited regardless of destination (see [D11.4](02-workflow-spec.md#d11-no-go-list)).
+- P4.3 A signing key that leaves the Build Machine enlarges the leak surface with no operational benefit. Export is prohibited regardless of destination (see [D16.2](02-workflow-spec.md#d16-no-go-list)).
 - P4.4 Separation limits blast radius: compromise of the coordination domain exposes no signing material; compromise of the Build Machine exposes no coordination tokens beyond the tools running there.
 
 ## P5 Handling Prohibitions

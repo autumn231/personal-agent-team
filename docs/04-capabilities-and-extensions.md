@@ -20,7 +20,7 @@ This document records two disjoint sets: capabilities proven in practice (C1–C
 ### C2 Parallel Maintenance of Multiple Projects
 
 - C2.1 The Manager schedules tasks, quota, and acceptance cadence across projects centrally; one project advances while others wait, without Boss context-switching.
-- C2.2 Each project keeps separate Task Packages and Acceptance Checklists. The quota pool is shared; the Quota Circuit Breaker (D5) prevents a single project from exhausting the pool.
+- C2.2 Each project keeps separate Task Packages and Acceptance Checklists. The quota pool is shared; the Quota Circuit Breaker (D4) prevents a single project from exhausting the pool.
 
 ### C3 Orchestration of Remote Compute Jobs
 
@@ -57,7 +57,7 @@ Long-running jobs (e.g., GPU training, inference) run under four rule groups:
 
 ### C9 Paid-Tier Expansion
 
-- Status: reserved. Each Collaborator has a predefined upgrade point (metered compute, a higher device-testing tier, CI minute packs, a larger Build Machine). Upgrade requires both conditions: (a) the free tier falls short in 2 consecutive weeks; (b) the bottleneck is confirmed at that Collaborator. Advance payment and payment methods kept on file are prohibited (see [D11.3](02-workflow-spec.md#d11-no-go-list)).
+- Status: reserved. Each Collaborator has a predefined upgrade point (metered compute, a higher device-testing tier, CI minute packs, a larger Build Machine). Upgrade requires both conditions: (a) the free tier falls short in 2 consecutive weeks; (b) the bottleneck is confirmed at that Collaborator. Advance payment and payment methods kept on file are prohibited (see [D16.1](02-workflow-spec.md#d16-no-go-list)).
 
 ### C10 Deeper Automation
 

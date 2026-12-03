@@ -56,7 +56,7 @@ Each lesson follows a fixed format: **Phenomenon** (with the recognizable featur
 
 - **Phenomenon.** A hand-drawn mockup presented as a UI preview is visually indistinguishable from a real render at review distance. Approval and rejection decisions are then made against an artifact that shares no code with the product, and discrepancies (misalignment, layering errors) surface only after packaging, where rework is most expensive.
 - **Determination.** A preview is valid only if its provenance is a screenshot test executing the actual component code. Provenance is established by the generating test, not by the image.
-- **Rule.** Previews MUST be produced by real-code rendering (see [D9.2](02-workflow-spec.md#d9-render-acceptance) and [AND1](03-android-profile.md#and1-render-acceptance)). Hand-drawn images MUST NOT enter the review path.
+- **Rule.** Previews MUST be produced by real-code rendering (see [D8.2](02-workflow-spec.md#d8-rendering) and [AND1](03-android-profile.md#and1-render-acceptance)). Hand-drawn images MUST NOT enter the review path.
 
 ## Cross-References
 

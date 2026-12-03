@@ -3,7 +3,7 @@
 #
 # Purpose:
 #   Lightweight quota bookkeeping (spec D4): no per-call ledger; one snapshot
-#   after each use, appended to a JSONL file. Circuit-breaker decisions (D5)
+#   after each use, appended to a JSONL file. Circuit-breaker decisions (D4)
 #   are made from these readings.
 #
 # Decoupled by design:

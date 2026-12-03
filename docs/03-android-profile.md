@@ -8,18 +8,18 @@ status: proven
 
 ## Scope
 
-This document implements the general layer ([02 · Development Workflow Spec](02-workflow-spec.md)) for Android: principally [D6](02-workflow-spec.md#d6-tiered-verification) (Tiered Verification), [D9](02-workflow-spec.md#d9-render-acceptance) (Render Acceptance), and [D10](02-workflow-spec.md#d10-changelog-and-delivery) (Changelog and Delivery). Replacing the stack replaces this profile only. Terms follow the [Glossary](00-glossary.md).
+This document implements the general layer ([02 · Development Workflow Spec](02-workflow-spec.md)) for Android: principally [D6](02-workflow-spec.md#d6-tiered-verification) (Tiered Verification), [D8](02-workflow-spec.md#d8-rendering) (Rendering), [D12](02-workflow-spec.md#d12-cloud-device-testing) (Cloud Device Testing), and [D14](02-workflow-spec.md#d14-versions-and-changelog) / [D15](02-workflow-spec.md#d15-delivery) (Versions, Changelog, and Delivery). Replacing the stack replaces this profile only. Terms follow the [Glossary](00-glossary.md).
 
 ## AND1 Render Acceptance
 
 - AND1.1 UI changes MUST be rendered off-screen from the real shipping components by screenshot tests and reviewed as images before packaging. The reference implementation is a Robolectric-based screenshot testing framework (e.g., Roborazzi).
-- AND1.2 The rendered object MUST be the component that ships. Mockups and replicas are prohibited (see [D9.2](02-workflow-spec.md#d9-render-acceptance)).
+- AND1.2 The rendered object MUST be the component that ships. Mockups and replicas are prohibited (see [D8.2](02-workflow-spec.md#d8-rendering)).
 - AND1.3 Each preview set MUST include: the complete screen structure including persistent fixed elements; the true initial state; light and dark themes. Toggleable visual effects (translucency, blur) MUST be rendered in the state the device runs by default.
 - AND1.4 Review uses the actually usable viewport: the device viewport minus system bars and edge-to-edge safe areas. The Manager checks alignment, layering and occlusion errors, and spacing against settled parameter values, in that order, before Boss review.
 - AND1.5 Baseline images are recorded on the Build Machine and kept under version control. Each release runs verify-and-compare and produces side-by-side diffs; review examines diffs, not full screens.
-- AND1.6 Order constraint: Render Acceptance passes → Boss approval → release packaging. Packaging before Render Acceptance is prohibited.
+- AND1.6 Order constraint: render review under the graded confirmation of [D8.4](02-workflow-spec.md#d8-rendering) precedes packaging; at the medium and large grades, Boss approval precedes packaging.
 - AND1.7 Framework selection criteria, in priority order: (a) compatibility with the unit-test runtime; (b) rendering fidelity for translucency and blur effects. A framework failing criterion (b) produces previews that disagree with device output and MUST NOT be adopted.
-- AND1.8 The division of judgment between rendering and device is defined in [D9.5](02-workflow-spec.md#d9-render-acceptance) and is not restated here.
+- AND1.8 The division of judgment between rendering and device is defined in [D8.6](02-workflow-spec.md#d8-rendering) and is not restated here.
 
 ## AND2 Build Cache Configuration
 
@@ -35,13 +35,13 @@ This document implements the general layer ([02 · Development Workflow Spec](02
 - AND3.2 Heavy Jobs MUST be serialized by the [Mutual-Exclusion Lock](00-glossary.md#infrastructure-and-rules): exactly one Heavy Job runs at a time. The lock wraps the leaf-level heavy command only; nested lock invocation deadlocks (see [L7](06-field-lessons.md#l7-nested-lock-deadlock)). Skeleton: [scripts/heavy-lock.sh](../scripts/heavy-lock.sh).
 - AND3.3 Hosted small machines MAY sleep when idle or cap session length. While the pipeline runs, the machine is kept awake by periodic activity; long tasks MUST checkpoint per batch so an interruption resumes from the last checkpoint.
 - AND3.4 At each batch close: stop daemons, remove temporary files, retain caches (per AND2.4).
-- AND3.5 Signing and release material resides on the Build Machine only (see [D11.4](02-workflow-spec.md#d11-no-go-list)).
+- AND3.5 Signing and release material resides on the Build Machine only (see [D16.2](02-workflow-spec.md#d16-no-go-list)).
 
 ## AND4 Pre-Release Smoke Round
 
-- AND4.1 Every release MUST pass one fixed [Smoke Round](00-glossary.md#quota-and-verification) on a Cloud Device Testing service (e.g., Firebase Test Lab) before release. Call template: [scripts/testlab-smoke.sh](../scripts/testlab-smoke.sh).
+- AND4.1 A [Smoke Round](00-glossary.md#quota-and-verification) on a Cloud Device Testing service (e.g., Firebase Test Lab) is mandatory before a major release and for changes touching the native layer, permissions, or vendor-ROM behavior; all other changes follow the substitution rules of [D12](02-workflow-spec.md#d12-cloud-device-testing). Call template: [scripts/testlab-smoke.sh](../scripts/testlab-smoke.sh).
 - AND4.2 The device configuration is fixed for all releases: one mainstream model, the target OS version, portrait orientation, the target locale. Fixed configuration keeps results comparable across releases.
-- AND4.3 Free-tier physical-device runs are limited to 5 per day as of writing; consult the official quota. One Smoke Round per release is mandatory; the remaining runs are reserved for retests. Consuming the daily allocation for debugging is prohibited.
+- AND4.3 Free-tier physical-device runs are limited to 5 per day as of writing; consult the official quota. Mandatory rounds follow D12.1; the remaining runs are reserved for retests. Consuming the daily allocation for debugging is prohibited.
 - AND4.4 In addition to the platform's automatic crawl test, key screens SHOULD carry directed test scripts. The run ID, the verdict, and failure screenshot locations MUST be recorded in the Smoke Round result included in the Delivery Set.
 - AND4.5 A failed Smoke Round blocks the release. The Smoke Round supplements, and does not replace, Tiered Verification (D6).
 
@@ -49,8 +49,8 @@ This document implements the general layer ([02 · Development Workflow Spec](02
 
 - AND5.1 Version numbers MUST be monotonically increasing and derived from repository history (e.g., commit count), so every build is unique and traceable. If the scheme changes, alignment is performed once, manually, in that release.
 - AND5.2 Small fixes take patch numbers. Major or minor version increments for minor changes are prohibited.
-- AND5.3 Changelog content follows [D10.2](02-workflow-spec.md#d10-changelog-and-delivery). README release entries MUST be generated from the same source as the Changelog.
-- AND5.4 Merge order: Delivery Set complete → Boss acceptance on a real device passes → merge to the main line → documentation update. After merge, superseded packages and stale previews are removed; the current release and necessary archives are retained.
+- AND5.3 Changelog content follows [D14](02-workflow-spec.md#d14-versions-and-changelog). README release entries MUST be generated from the same source as the Changelog.
+- AND5.4 Merge order: Delivery Set complete → Manager testing and render acceptance pass → merge to the main line with a pre-release tag → Boss real-device acceptance gates the formal release ([D15.4](02-workflow-spec.md#d15-delivery)); high-risk changes merge only after Boss acceptance (D15.5). Project documentation updates accompany the merge. After release, superseded packages and stale previews are removed; the current release and necessary archives are retained.
 - AND5.5 The distribution channel is a project decision, subject to two constraints: exactly one canonical channel, and removal of superseded versions from that channel. Publication to a public app store is out of scope for this profile.
 
 ## Cross-References

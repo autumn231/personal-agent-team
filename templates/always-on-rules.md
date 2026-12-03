@@ -28,7 +28,7 @@
 - The Executor is autonomous on implementation; Task Packages constrain outcomes only.
 
 ## Quota
-- Read official usage before starting and between batches; on a tripped breaker, stop and write a Status Summary (thresholds: docs/02-workflow-spec.md, D5).
+- Read official usage at the check points (before starting work, at Session switches, at job wrap-up); on a tripped breaker, stop and write a Status Summary (thresholds: docs/02-workflow-spec.md, D4).
 
 ## Acceptance
 - UI changes pass Render Acceptance before packaging.
@@ -49,7 +49,7 @@
 | Step-by-step procedures | On-Demand Rules | Not a red line; read when needed |
 | A settled design decision | Always-on Rules | Violation causes rework; must be visible in every Session |
 | Tool installation and troubleshooting notes | On-Demand Rules | Large; rarely used |
-| Quota threshold values | Pointer only in Always-on Rules | Values change; the single source of truth is [D5](../docs/02-workflow-spec.md#d5-quota-circuit-breakers) |
+| Quota threshold values | Pointer only in Always-on Rules | Values change; the single source of truth is [D4](../docs/02-workflow-spec.md#d4-quota-discipline) |
 
 ## Completion Criteria
 

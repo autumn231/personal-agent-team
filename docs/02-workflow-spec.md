@@ -1,6 +1,6 @@
 ---
 id: workflow-spec
-scope: Stack-independent workflow rules for the pipeline (general layer)
+scope: Stack-independent workflow rules for the pipeline (general layer), plus the Android layer clauses
 status: proven
 ---
 
@@ -8,62 +8,61 @@ status: proven
 
 ## Scope
 
-This document defines the general layer: rules that apply to every stack. A stack profile (e.g., [03 · Android Profile](03-android-profile.md)) implements these rules in concrete tooling; replacing the stack replaces the profile only. Clauses carry D-numbers so that Task Packages and reviews cite clauses directly. Terms follow the [Glossary](00-glossary.md).
+This document defines the workflow rules in two layers: a general layer that applies to every stack, and an Android layer that implements the general rules in Android tooling. Replacing the stack replaces the Android layer only. Clauses carry D-numbers (D0–D16) so that Task Packages and reviews cite clauses directly; numbering is stable and merged clauses leave a placeholder rather than renumbering. This spec governs how a single batch of work is executed. Seats and cost modes — which model sits where, and when metered seats open — are defined separately in [07 · Dual-Track Workflow](07-dual-track-workflow.md). Terms follow the [Glossary](00-glossary.md).
 
-## D0 Decisions First
+This revision (2026-12-03) is the post-audit simplified edition: it folds in two full workflow audits (thirteen optimizations and thirteen small-team simplifications), three adoptions from an external fresh-context review methodology, a seven-item spec slimming, and the dual-track seat model. See [CHANGELOG.md](../CHANGELOG.md).
 
-- D0.1 For any item requiring a decision, the Manager MUST complete all exploration and research before presenting the item to the Boss.
-- D0.2 The Manager presents decision items to the Boss one at a time. Partially researched options MUST NOT be presented.
-- D0.3 Amendments to this spec follow the same procedure: research first, then confirmation clause by clause.
+---
+
+## General Layer
+
+## D0 Meta-Rule
+
+Decisions are divided into two classes, handled by two different procedures.
+
+- D0.1 **Class A — product direction, spending, irreversible changes.** The Manager MUST complete all exploration and research before presenting an item, and MUST present items to the Boss one at a time. Presenting partially researched options, or dribbling decisions out one fragment at a time, is prohibited.
+- D0.2 **Class B — purely technical implementation choices.** The Manager packages the choice as a default-execution plan, executes it, and reports it after the fact. Class B work runs on an isolated branch; if the direction proves wrong, the branch is discarded or reverted wholesale.
+- D0.3 When the class of an item is ambiguous, it MUST be treated as Class A.
+- D0.4 Amendments to this spec follow the same split: Class A content goes through D0.1; purely technical amendments go through D0.2.
 
 ## D1 Model Tiering
 
-- D1.1 Executor work is graded into three [Model Tiers](00-glossary.md#quota-and-verification). Assignment rule: the lowest tier that can pass verification; escalation requires recorded evidence of failure at the lower tier.
-
-| Tier | Work Class | Assignment Rule |
-|---|---|---|
-| Tier-Low | Mechanical, fully specified batch work: bulk cleanup, mass replacement, formatting | On verification failure, retry once at Tier-Low before escalating |
-| Tier-Mid | Default tier for routine development | Default assignment when no other tier is justified |
-| Tier-High | Architecture, hard problems, work that failed after retries | The escalation reason MUST be recorded in the Task Package |
-
-- D1.2 A tier above Tier-High, where the platform offers one, MUST NOT be used for routine work; use requires an explicit instruction from the Boss.
-- Rationale: the Executor budget is a fixed subscription pool, not per-use billing. Quota not consumed remains available for subsequent work.
+- D1.1 The default assignment is [Tier-Mid](00-glossary.md#quota-and-verification). Work is not pre-graded into finer tiers batch by batch.
+- D1.2 **Gentlemen's agreement on escalation.** When the Executor cannot get through a problem at the default tier, it MAY escalate itself to Tier-High and MUST note the escalation in its report. No prior failure-evidence filing is required.
+- D1.3 Tiers above Tier-High, and specialty model pools, MUST NOT be used for routine work; use requires an explicit instruction from the Boss.
+- D1.4 Repository reading and exploration SHOULD run on Tier-Low sub-agents where the platform supports them, reserving the main Session's context for implementation.
+- D1.5 One model family bundled inside the Executor's own subscription is not used, because its bundled quota is too small to be useful. This restriction applies only inside the Executor; the same family MAY be called through metered API seats (see [07](07-dual-track-workflow.md)).
 
 ## D2 One Session per Job
 
 - D2.1 All batches of one job MUST be fed, round by round, into a single continuous [Session](00-glossary.md#work-units-and-artifacts). A new Session starts when a new job starts. Cold-starting a Session per batch is prohibited: re-briefing consumes quota and discards settled decisions.
-- D2.2 When a Session is replaced, the Manager writes a [Session Handoff](00-glossary.md#work-units-and-artifacts) as the opening brief of the successor Session.
-- D2.3 Session replacement or compression into a Session Handoff is REQUIRED when any of the following conditions holds:
-  - (a) the Session spans 2 or more unrelated modules;
-  - (b) the same batch has been returned for rework 3 times;
-  - (c) the Executor repeats an already-rejected approach;
-  - (d) the Executor omits a decision recorded earlier in the Session.
-- D2.4 Replacement cuts at a module boundary or at the second rework, proactively. Waiting for visible output degradation before cutting is non-conforming.
+- D2.2 **Proactive splitting.** The Manager closes a Session and opens a successor at 3–4 batches, or when half the context window is consumed — proactively, before any degradation signal. Rationale: past that point the Executor measurably forgets early No-Go Zones, reuses stale symbols, and loops on the same error.
+- D2.3 When a Session is replaced, the Manager writes a [Session Handoff](00-glossary.md#work-units-and-artifacts) as the opening brief of the successor Session, with four mandatory fields:
+  1. Batches completed.
+  2. Key decisions.
+  3. Open questions.
+  4. **Negative samples**: approaches proven not to work, environment traps, and implicit trade-offs. This field MUST NOT be omitted; it is the easiest information to lose in a handoff and the most expensive to rediscover.
 
 ## D3 Task Package Contract
 
-- D3.1 Every assignment to the Executor is a [Task Package](00-glossary.md#work-units-and-artifacts) with six mandatory parts; no part MAY be omitted:
-  1. Goal and acceptance criteria, with outcome-level red lines stated explicitly.
-  2. Definition points: target files and symbols, with definition locations.
-  3. Reference points: every usage the Manager located by prior code search, marked as a floor, not the complete set.
-  4. Affected tests and the verification level for the batch (see D6).
-  5. No-Go Zones: files and behaviors that MUST NOT change, and settled decisions that MUST NOT be re-opened.
-  6. Commit requirements: standalone commits, message conventions, and a test-count reconciliation.
-- D3.2 Out-of-map references are graded before action:
-  - Read-only evidence (inspection confirming no impact): the Executor MAY check directly and MUST note the check in the report.
-  - Any reference requiring a coupled change: the Executor MUST halt, report, and wait for the Manager to update the Task Package.
-- D3.3 The Executor MUST halt and raise an [Objection](00-glossary.md#work-units-and-artifacts) under the three conditions defined in [A4.4](01-team-architecture.md#a4-executor).
-- D3.4 A Task Package constrains outcomes, not the implementation path. If the Executor identifies a better implementation path, the Executor takes that path and states the substitution in the report.
+- D3.1 **Pre-step: spec review before packaging (architecture-level work only).** Before a Task Package is written for an architecture-level or large change, the Manager drafts a specification and has it cold-reviewed for blind spots by a fresh-context reviewer agent (the reference implementation is the reviewer pack of the EGM methodology). A human decides on the findings; only then is the work packaged. Large specifications are written in one pass under D0 and reviewed whole at the end; section-by-section confirmation is reserved for lite revisions.
+- D3.2 **Two package tiers.**
+  - **Lite tier** (routine small and medium changes) carries exactly three parts: (1) the goal and acceptance criteria; (2) the No-Go Zones; (3) the exact verification commands or reproduction inputs.
+  - **Full tier** carries six parts: (1) goal and acceptance criteria, with outcome-level red lines stated explicitly; (2) definition points — target files and symbols with definition locations; (3) reference points (see D3.4); (4) affected tests and the verification level for the batch (see D6); (5) No-Go Zones — files and behaviors that MUST NOT change, and settled decisions (including Boss-selected designs) that MUST NOT be re-opened; (6) commit requirements.
+- D3.3 The Full tier is mandatory for three classes of work: cross-module changes, changes to a public contract, and new features. These MUST NOT be packaged as Lite.
+- D3.4 **Reference points (reversed rule).** By default the Executor sweeps the whole repository itself and closes the symbol-change loop on its own. It halts and reports only when it hits a No-Go Zone or must change a public contract. In a Full-tier package, the Manager's pre-searched reference list is supplied as a floor — a minimum reference set — not as a ceiling on what the Executor may inspect or change.
+- D3.5 **Commit requirements.** Commits are standalone, with conventional message prefixes. Test counts are reported automatically by script; the Manager is alerted only when the test count decreases net. Manual test-count reconciliation is abolished.
+- D3.6 **Root-cause tags.** Every Task Package carries a root-cause tag, so that repeated failures are counted per root cause rather than per attempt. The tag feeds the rescue triggers of the surge track (see [07](07-dual-track-workflow.md)).
+- D3.7 A Task Package constrains outcomes, not the implementation path. If the Executor identifies a better implementation path, the Executor takes that path and states the substitution in the report. The Executor MUST halt and raise an [Objection](00-glossary.md#work-units-and-artifacts) under the conditions defined in [A4.4](01-team-architecture.md#a4-executor).
 
-## D4 Quota Bookkeeping
+## D4 Quota Discipline
 
-- D4.1 Bookkeeping is snapshot-based. After each working Session with the Executor, the Manager pulls the official usage figures and stores one snapshot (see [scripts/usage-snapshot-hook.sh](../scripts/usage-snapshot-hook.sh)).
-- D4.2 Per-call ledgers, pre-estimates, and variance reconciliation MUST NOT be maintained; the administrative cost exceeds the quota protected.
-- D4.3 [Quota Circuit Breaker](00-glossary.md#quota-and-verification) decisions (D5) MUST rest on snapshot readings, not on estimates.
+This clause merges bookkeeping and circuit breakers (formerly D4 and D5) into a single quota discipline.
 
-## D5 Quota Circuit Breakers
-
-- D5.1 The Manager reads usage from the official source before starting work and between batches. All thresholds below apply to official readings only.
+- D4.1 **Bookkeeping.** Bookkeeping is snapshot-based. After each working Session with the Executor, the Manager pulls the official usage figures once and stores one snapshot; pulling the figures and publishing the snapshot to the usage page are a single closing action (see [scripts/usage-snapshot-hook.sh](../scripts/usage-snapshot-hook.sh)). Per-call ledgers, pre-estimates, and variance reconciliation MUST NOT be maintained; the administrative cost exceeds the quota protected.
+- D4.2 **Check cadence.** Mandatory usage reads occur at exactly three points: before starting work, at every Session switch, and at job wrap-up — roughly once every 3–4 batches. Each read is judged against the thresholds of D4.4 at read time and recorded.
+- D4.3 Per-batch reads resume only under an exception: remaining quota below 40% at the start of work; escalation to Tier-High or above; or the surge track being active (see [07](07-dual-track-workflow.md)). A passive script alarm fires only when a pool drops below 25%.
+- D4.4 **[Quota Circuit Breaker](00-glossary.md#quota-and-verification) thresholds.** All thresholds apply to official readings only.
 
 | Pool | Remaining | Required Action |
 |---|---|---|
@@ -73,9 +72,11 @@ This document defines the general layer: rules that apply to every stack. A stac
 | Cycle Pool | ≥ 30% | Schedule work normally |
 | Cycle Pool | < 30% AND refresh more than 2 days away | Small jobs only; queue large jobs until after the refresh |
 
-- D5.2 Quota, balances, and status MUST be pulled from the official source and MUST NOT be estimated. If a figure cannot be read, the Manager states the failure explicitly.
-- Rationale: reconstruction from a local ledger diverges from platform billing rules (e.g., failed-session billing, see [L2](06-field-lessons.md#l2-failed-session-billing)); decisions based on reconstructed figures are unreliable.
-- D5.3 Operational checks are in [checklists/quota-circuit-breaker.md](../checklists/quota-circuit-breaker.md). Thresholds are defined in this clause only.
+- D4.5 Quota, balances, and status MUST be pulled from the official source and MUST NOT be estimated or reconstructed from a local ledger — reconstruction diverges from platform billing rules (e.g., failed-session billing, see [L2](06-field-lessons.md#l2-failed-session-billing)). If a figure cannot be read, the Manager states the failure explicitly. Operational checks are in [checklists/quota-circuit-breaker.md](../checklists/quota-circuit-breaker.md).
+
+## D5 Merged into D4
+
+Quota circuit breakers were merged into [D4 Quota Discipline](#d4-quota-discipline) in the 2026-12-03 revision. The number is retained as a placeholder and MUST NOT be reused.
 
 ## D6 Tiered Verification
 
@@ -88,9 +89,11 @@ This document defines the general layer: rules that apply to every stack. A stac
 | Job wrap-up | One full-suite run |
 | Before release | One full-suite run |
 
-- D6.2 The verification standard does not drop; only the timing of full runs is restricted.
-- D6.3 Rework feedback consists of a trimmed failure summary plus the path to the full log. The full log MUST NOT be fed into the Session context.
-- D6.4 Output truncation at the source: commands with heavy output (build stacks, full test output, large diffs) MUST redirect to a temporary log file or be tail-truncated by default. The Executor reads the failure summary and the report path; line-level log inspection occurs only when a specific detail is required.
+- D6.2 The verification standard does not drop; only the timing of full runs is restricted. Full runs at job wrap-up and before release are the gate for merging to the main line.
+- D6.3 **Deterministic checks first.** Lint, type checks, and tests run before any model review; models review semantic questions only. Review input is the diff plus the change intent — never the whole repository.
+- D6.4 **Rework feedback is root-cause anchored.** A rework summary is capped at 8 KB and is composed stack-top first: the top 15–30 lines at the root cause, the exact single-test command that reproduces the failure, and an expected-versus-actual diff. UI and render failures attach the screenshot path or a view-tree dump. The full log is referenced by path and MUST NOT be pasted into the Session context.
+- D6.5 **Whole-job style sweep.** At job wrap-up, one whole-job cold review is dedicated to semantic style drift: naming splits, duplicated helpers, inconsistent state-handling patterns. Style subsets that a machine can check (formatting, import order, naming case) MUST be delegated to static tooling (e.g., detekt, ktlint) and MUST NOT consume review rounds.
+- D6.6 **Cold review is on demand.** There is no fixed cold-review trigger list. The Manager calls a cold review while reviewing diffs when the change warrants it; cold review is proactively triggered only for core state machines, concurrency, and data migrations.
 
 ## D7 Always-on Rules Budget
 
@@ -98,40 +101,106 @@ This document defines the general layer: rules that apply to every stack. A stac
 - D7.2 Content allocation:
   - Red lines (safety No-Go Zones, settled decisions, behavioral floors) reside in the Always-on Rules.
   - Detail rules reside in [On-Demand Rules](00-glossary.md#infrastructure-and-rules), read only when relevant.
-- D7.3 Every rules review starts with deletion. Stale and oversized content MUST be removed before any addition is considered (see [checklists/rules-pruning.md](../checklists/rules-pruning.md)).
+- D7.3 Every review of the Always-on Rules or of this spec starts with deletion: stale rules and oversized files are hunted and removed before any addition is considered (see [checklists/rules-pruning.md](../checklists/rules-pruning.md)). Pruning precedes adding, always.
 
-## D8 Failure Stop-Loss
+## D14 Versions and Changelog
 
-- D8.1 The same command, or the same fix approach, MUST be retried at most 2 times. After 2 failures, the Executor stops, reads the actual error text, and changes approach.
-- D8.2 The failure MUST be classified before further action: environment, resources, or code. Additional retries MUST NOT substitute for diagnosis.
-- D8.3 No established gate (tests, locks, acceptance) MAY be bypassed to force a run through.
+- D14.1 Version numbers derive from repository history (e.g., commit count), are monotonically increasing, and make every build unique and traceable. If the numbering scheme changes, alignment is performed once, manually, in that release.
+- D14.2 The [Changelog](00-glossary.md#work-units-and-artifacts) is auto-drafted from the commit history as its base text. The Manager hand-polishes only major releases; for small releases the draft ships after a Manager read-through. No standardized changelog format is imposed.
+- D14.3 Changelog content states concrete changes in plain language: which places changed, and the observable effect. Generic filler text is prohibited.
+- D14.4 README release entries MUST be generated from the same source as the Changelog.
+- D14.5 **Drift report.** Before a release, documentation-versus-code drift is checked once; the check is part of the pre-release gate in D15.
+- D14.6 This clause applies to all projects. (An earlier single-project pilot limitation on the auto-draft and plain-language rules was removed on 2026-12-03.)
 
-## D9 Render Acceptance
+## D15 Delivery
 
-- D9.1 UI changes MUST pass Render Acceptance before packaging.
-- D9.2 Previews MUST be rendered from real code: screenshot tests that render the actual shipping components off-screen. Hand-drawn mockups and imagined screenshots are not previews and MUST NOT be presented as previews.
-- D9.3 Previews MUST show the complete screen structure, the true initial state, and both light and dark themes.
-- D9.4 The Manager self-checks previews (alignment, layering, parameter values against settled decisions) before submission to the Boss. Packaging starts only after Boss approval.
-- D9.5 Division of judgment: off-screen rendering judges layout and theme; the real device judges motion and native behavior. Passing Render Acceptance does not exempt a change from device acceptance.
-- Rationale: off-screen rendering differs from hardware output in font detail, blur rendering, and system insets; each medium is authoritative only for its assigned properties.
+- D15.1 **Standing set, every release:** (a) the release package, delivered as a chat attachment carrying its full file name and extension; (b) a push through the notification channel. The push is sent for every release without exception. (A file-bridge delivery channel was retired and MUST NOT be reinstated.)
+- D15.2 **Tiered by release size.**
+  - **Small release** (patch or minor fix): the package, the push, and a three-line note in chat stating what changed and how it was verified. No separate changelog document or Acceptance Checklist is produced.
+  - **Large release:** the Changelog (D14) and the [Acceptance Checklist](00-glossary.md#work-units-and-artifacts) are merged into a single delivery document. Push delivery status is verified against the channel's status interface for large releases only.
+- D15.3 **Pre-release check.** The drift report (D14.5) MUST pass before delivery.
+- D15.4 **Merge and release are decoupled.** Once Manager testing and Render Acceptance pass, the change merges to the main line and a pre-release tag is cut. Boss real-device acceptance gates only the formal release and external distribution — not the merge.
+- D15.5 **Exception.** High-risk changes — native layer, permissions, data migrations — merge only after Boss real-device acceptance.
+- D15.6 Superseded packages are removed, not accumulated; the current release and necessary archives are retained.
 
-## D10 Changelog and Delivery
+## D16 No-Go List
 
-- D10.1 Version numbers derive from repository history and MUST be monotonically increasing.
-- D10.2 The [Changelog](00-glossary.md#work-units-and-artifacts) states concrete changes in plain language: the location of each change and the observable effect. Auto-generated drafts are reference material only and MUST be rewritten against the actual diff. Generic filler text is prohibited.
-- D10.3 Every release ships with an [Acceptance Checklist](00-glossary.md#work-units-and-artifacts) covering the release's changes item by item plus the standing regression items.
-- D10.4 Merge to the main line and project documentation updates occur only after Boss acceptance passes.
-- D10.5 The [Delivery Set](00-glossary.md#work-units-and-artifacts) is stored in one location; superseded versions are removed, not accumulated.
+The No-Go List is divided into two classes with different exception procedures.
 
-## D11 No-Go List
+**Hard red lines.** An exception requires the Class A procedure of D0: a separate request and explicit Boss approval.
 
-The following are prohibited by default. Exceptions require the D0 procedure: a separate request and explicit Boss approval.
+- D16.1 Upgrading a free-tier service to a paid tier, or linking a billing account to any account or cloud project — including the cloud project that hosts free-tier Cloud Device Testing (linking billing changes its plan and can activate trial credit the operator intends to avoid).
+- D16.2 Signing and release material leaving the Build Machine: no export, no commit to a repository, no inclusion in backups.
+- D16.3 Exceeding a surge-track cost cap (see [07](07-dual-track-workflow.md)).
 
-- D11.1 Bespoke agent configurations for routine work; the Executor runs in its default form.
-- D11.2 Swarm-style parallel agents writing the same batch of code.
-- D11.3 Upgrading a free-tier service to a paid tier, or attaching a payment method, without approval.
-- D11.4 Signing and release material leaving the Build Machine: no export, no commit to a repository, no inclusion in backups.
-- D11.5 UI previews produced by an environment that cannot render the target UI faithfully.
+**Engineering preferences.** The Manager MAY break one of these once, stating the reason in the report. The exception is single-use, MUST NOT be written into standing configuration, and stops immediately if it does not work.
+
+- D16.4 Coding runs through the Executor's default agent form only; bespoke agent configurations are not built for routine work. (The fresh-context spec review of D3.1 MAY use a reviewer agent; that is not an exception to this clause, which governs coding.)
+- D16.5 No swarm-style parallel agents writing code in routine work.
+- D16.6 No rendering in an environment that cannot render the target UI faithfully, and no reinstatement of retired device-testing routes.
+
+---
+
+## Android Layer
+
+## D8 Rendering
+
+This clause merges render tooling and render acceptance (formerly D8 and D9).
+
+- D8.1 **Tooling.** Previews are produced by screenshot tests that render the actual shipping components off-screen; the reference implementation is Roborazzi on Robolectric. Baseline images are recorded on the Build Machine and kept under version control; each version runs verify-and-compare and produces side-by-side diffs, and review examines the diffs. A framework that is incompatible with the unit-test runtime, or whose translucency and blur fidelity is poor, MUST NOT be adopted.
+- D8.2 **Red line.** UI changes MUST pass render review before packaging, and previews MUST be rendered from real code. Hand-drawn mockups and imagined screenshots are not previews and MUST NOT be presented as previews.
+- D8.3 Previews MUST show the complete real screen structure — including persistent elements such as the bottom navigation — in the true initial state, with toggleable visual effects in the state the device runs by default. Preview files are named page–theme–state.
+- D8.4 **Graded confirmation.**
+  - **Micro** (copy, spacing, a small single-page change): render the affected page only, one image. The Manager self-checks (banner misalignment, bleed-through between layers, settled parameter values) and, on pass, packages directly without waiting for Boss approval. Running the build in parallel with rendering is permitted only at this grade.
+  - **Medium:** render both themes. The Manager reviews first, then submits to the Boss for confirmation.
+  - **Large or new screen:** render the full structure in both themes and send to the Boss through the notification channel. Packaging starts only after Boss approval.
+- D8.5 **Executor screenshot self-check.** For UI batches, the render images are fed to the Executor for one self-review round; the Manager re-checks only what the Executor did not fix. The Boss confirmation step of D8.4 is unchanged.
+- D8.6 Division of judgment: off-screen rendering judges layout and theme; the real device judges motion and native behavior. Passing render review does not exempt a change from device acceptance.
+
+## D9 Merged into D8
+
+Render Acceptance was merged into [D8 Rendering](#d8-rendering) in the 2026-12-03 revision. The number is retained as a placeholder and MUST NOT be reused.
+
+## D10 Build-Machine Builds
+
+This clause merges build caching and build orchestration (formerly D10 and D11).
+
+- D10.1 **Dual cache.** Two Gradle caches are mandatory on the Build Machine: the configuration cache (skips repeated configuration-phase work) and the local build cache (reuses task outputs for identical inputs). Both reside on the Build Machine's cache volume, which routine cleanup MUST NOT clear. Configuration-cache rollout order: report mode first, enforced mode after a clean report. A module incompatible with the configuration cache is exempted individually; the cache is never disabled globally for one module. Configuration: [scripts/gradle-dual-cache.md](../scripts/gradle-dual-cache.md).
+- D10.2 **Keepalive.** Hosted Build Machines sleep when idle. While the pipeline runs, the machine MUST be kept awake by periodic activity (at least every 10 minutes).
+- D10.3 **Serialization.** Heavy Jobs queue first-in-first-out under the [Mutual-Exclusion Lock](00-glossary.md#infrastructure-and-rules) (see [scripts/heavy-lock.sh](../scripts/heavy-lock.sh)): rendering, builds, and heavy Executor work share one queue.
+- D10.4 **Checkpoints.** Long jobs MUST carry per-batch checkpoints; a job cut off by host cooling resumes from the last checkpoint, not from zero.
+- D10.5 At the end of a job, daemons MUST be stopped and temporary files removed. Dependency caches are exempt from cleanup (see also [AND2](../docs/03-android-profile.md#and2-build-cache-configuration) and [AND3](../docs/03-android-profile.md#and3-remote-build-machine-operation)).
+
+## D11 Merged into D10
+
+Build orchestration was merged into [D10 Build-Machine Builds](#d10-build-machine-builds) in the 2026-12-03 revision. The number is retained as a placeholder and MUST NOT be reused.
+
+## D12 Cloud Device Testing
+
+- D12.1 **Mandatory in exactly two cases:** (a) one full round before a major release; (b) changes touching the native layer, permissions, or vendor-ROM behavior.
+- D12.2 **Substitution for everything else.** Medium changes to pure business logic or UI are covered by local unit tests, Roborazzi rendering (D8), and Boss real-device acceptance instead. Low-risk patches run on virtual devices only, or skip device testing.
+- D12.3 **Standard configuration.** One fixed configuration for all rounds: a current flagship device profile on the target Android version, portrait orientation, the target locale. Fixed configuration keeps results comparable across releases. Of the free tier's physical-device runs per day (5 as of writing), at least 2 MUST be held in reserve for retests; consuming the daily allocation for debugging is prohibited.
+- D12.4 Directed test scripts for key screens SHOULD accompany the platform's automatic crawl test. The run ID, the verdict, and failure screenshot locations MUST be recorded in the delivery report.
+- D12.5 **Shutdown and replacement.** The reference service (Firebase Test Lab) has an announced shutdown date of 2027-09-30. A replacement MUST be evaluated before mid-2027. Candidate replacement tooling is recorded on the pending-test list (Appendix A) and MUST NOT be enabled meanwhile; enabling a candidate MUST NOT link billing to the free-tier cloud project (D16.1).
+
+## D13 CI Split (Pending Field Test)
+
+- D13.1 **Prerequisite.** A field test MUST first establish that off-screen rendering (D8) and the full test suite run correctly on the CI provider's Linux runners.
+- D13.2 If the field test passes, full-suite runs and bulk rendering move to CI (free tier: 2,000 minutes per month as of writing), and the Build Machine retains the Executor, signed builds, and baseline recording.
+- D13.3 If the field test fails, this clause lapses automatically. A hosted workspace environment remains a fallback development machine (builds permitted, rendering prohibited) and is unaffected by this clause.
+
+---
+
+## Appendix A: Pending Field Tests
+
+Items below are recorded here, outside the normative text, per the slimming decision of 2026-12-03. An item leaves this list only by being verified (and, where relevant, enabled) or by being struck.
+
+- Availability of the Session-compaction command on the current Executor version (D2).
+- The quality floor of the fast tier (Tier-Low) on deletion-class work (D1).
+- CI rendering feasibility — the D13 prerequisite; D13 stays disabled until it passes.
+- A current size measurement of the Always-on Rules (D7 prerequisite for the next pruning pass).
+- Headless availability of the fresh-context reviewer pack, and the quota cost of the Lite package tier (D3).
+- Candidate Cloud Device Testing replacements for the D12.5 shutdown, to be evaluated before mid-2027.
 
 ## Cross-References
 
@@ -139,3 +208,4 @@ The following are prohibited by default. Exceptions require the D0 procedure: a 
 - [01 · Team Architecture](01-team-architecture.md)
 - [03 · Android Profile](03-android-profile.md) (implementation layer for this spec)
 - [06 · Field Lessons](06-field-lessons.md)
+- [07 · Dual-Track Workflow](07-dual-track-workflow.md) (seats and cost modes)
