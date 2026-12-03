@@ -229,3 +229,4 @@ Items below are recorded here, outside the normative text, per the slimming deci
 - [03 · Android Profile](03-android-profile.md) (implementation layer for this spec)
 - [06 · Field Lessons](06-field-lessons.md)
 - [07 · Dual-Track Workflow](07-dual-track-workflow.md) (seats and cost modes)
+- [Cross-Reference Index](../index.md) (generated; every clause ID with its definition and citations)

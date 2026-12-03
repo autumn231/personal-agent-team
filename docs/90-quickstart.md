@@ -15,7 +15,7 @@ Create the workspace layout and copy in the templates:
 
 | Path | Contents |
 |---|---|
-| `docs/` | Your copy of the spec documents (00–08 of this repository), pruned to what your stack needs |
+| `docs/` | Your copy of the spec documents (00–08 plus this quickstart, 90, of this repository), pruned to what your stack needs |
 | `templates/` | [task-package.md](../templates/task-package.md), [session-handoff.md](../templates/session-handoff.md), [verification-record.md](../templates/verification-record.md), [release-checklist.md](../templates/release-checklist.md), [always-on-rules.md](../templates/always-on-rules.md) |
 | `checklists/` | [quota-circuit-breaker.md](../checklists/quota-circuit-breaker.md), [release-gate.md](../checklists/release-gate.md), [rules-pruning.md](../checklists/rules-pruning.md) |
 | `scripts/` | [check-references.py](../scripts/check-references.py), [validate-dispatch.py](../scripts/validate-dispatch.py), plus your quota snapshot hook (reference: [usage-snapshot-hook.sh](../scripts/usage-snapshot-hook.sh)) |
@@ -26,7 +26,7 @@ Fill in the Always-on Rules template first, under its 2,000-token budget: red li
 
 Adopt exactly three clauses first. They are the load-bearing set: one governs how work is handed over, one governs the resource it burns, one governs how it is accepted.
 
-1. **[D3](02-workflow-spec.md#d3-task-package-contract) — Task Packages.** No work changes hands as a chat message. Every assignment is a Task Package (Lite or Full) with a goal, No-Go Zones, and exact verification commands — because an unpackaged assignment cannot be verified, only discussed. Minimum practice: copy the template, fill the front matter, run `validate-dispatch.py` before dispatch.
+1. **[D3](02-workflow-spec.md#d3-task-package-contract) — Task Packages.** No work changes hands as a chat message. Every assignment is a Task Package (Lite or Full) with a goal, No-Go Zones, and exact verification commands — because an unpackaged assignment cannot be verified, only discussed. Minimum practice: copy the template, fill the front matter, run `validate-dispatch.py` before dispatch (`python3 scripts/validate-dispatch.py <path-to-file.md>`).
 2. **[D4](02-workflow-spec.md#d4-quota-discipline) — Quota Discipline.** Quota is read from the official source at three points only (start, Session switch, wrap-up) and never estimated — because every other rule in the system silently assumes the resource readings are true. Minimum practice: wire the snapshot hook, set the circuit-breaker thresholds, run the quota checklist at the three points.
 3. **[D15](02-workflow-spec.md#d15-delivery) — Delivery.** A batch is done when its Delivery Set exists, not when the code compiles: the artifact, the changelog, and the acceptance checklist — because without a defined delivery, the first cycle has no acceptance standard and "done" means whatever the Executor says it means. Minimum practice: small releases ship the three-line note; large releases use the release checklist template.
 

@@ -12,7 +12,7 @@ root_cause_tag: <tag>
 
 # Task Package Template
 
-> Usage: The Manager copies the body below the rule and completes it when assigning work. The YAML front matter is the machine-checkable form of [D3](../docs/02-workflow-spec.md#d3-task-package-contract); validate a completed package with [scripts/validate-dispatch.py](../scripts/validate-dispatch.py) before dispatch. Two tiers exist (see [D3](../docs/02-workflow-spec.md#d3-task-package-contract)): the **Lite tier** completes sections 1, 5, and the verification commands of section 4 only; the **Full tier** completes sections 1–6, and is mandatory for cross-module work, public-contract changes, and new features. Section 7 defines the format of the Executor's return report and is completed by the Executor. The Executor is autonomous on implementation; red lines constrain outcomes only.
+> Usage: The Manager copies the body below the rule and completes it when assigning work. The YAML front matter is the machine-checkable form of [D3](../docs/02-workflow-spec.md#d3-task-package-contract); validate a completed package with [scripts/validate-dispatch.py](../scripts/validate-dispatch.py) before dispatch (example: `python3 scripts/validate-dispatch.py <path-to-file.md>`). Two tiers exist (see [D3](../docs/02-workflow-spec.md#d3-task-package-contract)): the **Lite tier** completes sections 1, 5, and the verification commands of section 4 only; the **Full tier** completes sections 1–6, and is mandatory for cross-module work, public-contract changes, and new features. Section 7 defines the format of the Executor's return report and is completed by the Executor. The Executor is autonomous on implementation; red lines constrain outcomes only.
 
 ---
 
