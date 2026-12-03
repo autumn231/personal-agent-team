@@ -43,14 +43,19 @@ Each Collaborator has one defined function and one defined free-tier limit. The 
 
 | Function | Capability | Example Providers | Free-Tier Limit | Action on Exhaustion |
 |---|---|---|---|---|
-| Build hosting | Hosts the Executor and all builds; custodies signing material | A self-owned idle machine; a small cloud instance | N/A (owned hardware) or one small instance | Queue Heavy Jobs serially under the Mutual-Exclusion Lock |
+| Build hosting | Hosts the Executor and all builds; custodies signing material; long-term online, sleeps when idle | A self-owned idle machine; a rented cloud development machine (e.g., InstaBox) | N/A (owned hardware) or one rented instance | Queue Heavy Jobs serially under the Mutual-Exclusion Lock |
 | Coordination | Manager Environment for coordination, documents, light scripting | The sandbox bundled with the AI assistant | Included with the subscription | Keep light work only; builds and training run on the Build Machine |
 | Training and stress compute | GPU/TPU training, bulk stress tests, short heavy jobs | Notebook GPU platforms (e.g., Kaggle) | 30 GPU-hours and 20 TPU-hours per week | Schedule within the weekly window; split long jobs |
+| Training compute (reserved) | GPU notebook sessions held as a fallback access point | Notebook GPU platforms (e.g., Google Colab) | Free tier available | Suspended: free-tier stability is insufficient for scheduled work; the access point is retained, not used |
 | Overflow compute | Overflow when free-tier compute capacity is exhausted | Serverless GPU platforms | USD 30 of free credit per month | State purpose and expected cost; spend only after Boss approval |
 | Code hosting | Version control, collaboration, CI | GitHub | 2,000 CI minutes per month | Reserve CI minutes for full test suites and bulk rendering |
 | Device verification | Pre-release Smoke Rounds on physical hardware | Cloud Device Testing (e.g., Firebase Test Lab) | 5 physical-device and 10 virtual-device runs per day | One fixed Smoke Round per release; hold the remainder for retests |
 | Deployment | Publishing of web projects | Edge hosting platforms (e.g., EdgeOne Pages) | Sufficient for small projects | Evaluate a paid tier only after traffic or build counts exceed the free tier |
+| Platform services and documentation | Official documentation retrieval and platform resource management through the provider API | Developer platforms (e.g., Cloudflare) | Included with the account | API write operations follow the standard approval path for external changes |
+| Web retrieval | Web search, page fetch, and typed web decisions through the provider's hosted MCP server | Web-retrieval MCP services (e.g., Parallel) | Anonymous tier; no account | Functions gated behind sign-in (e.g., deep research) are not onboarded |
+| Network egress | Proxy egress through a distributed provider network | Egress networks (e.g., URNetwork) | 30 GiB of traffic per day on the free tier, as of writing | Defer non-essential proxied traffic until the daily reset |
 | Notification | Delivery and decision notices to the Boss | Instant-messaging push services | 300 messages per day | Send deliveries and decision points only |
+| Content production | Source-grounded notebooks for research material and drafting support | Notebook services (e.g., NotebookLM) | Free during the API public preview | The API surface is partial (see P1 in the Platform Access document); functions outside the API are performed in the web interface or not at all |
 | Backup | Scheduled mirroring of the workspace | Cloud-drive mirror sync | Sufficient for documents and configuration | Silent on success; alarm on failure; secrets MUST NOT enter the backup |
 
 ## A6 Collaborator Onboarding Rules
@@ -72,6 +77,22 @@ One release, end to end:
 ## A8 Boundary Rationale
 
 Rationale: each handoff is an independent check. The Executor's tests, the Manager's review, and the Boss's acceptance examine the same code from three positions. Collapsing the three roles into one agent removes all independent checks; the coordination cost saved reappears as rework.
+
+## A9 Environment Topology
+
+The pipeline runs on exactly two environments. The [Build Machine](00-glossary.md#infrastructure-and-rules) hosts all heavy work; the [Manager Environment](00-glossary.md#infrastructure-and-rules) hosts coordination only.
+
+| Environment | Properties | Runs Here | Must Not Run |
+|---|---|---|---|
+| Manager Environment | A temporary sandbox with constrained CPU, memory, and storage; no build toolchain is installed | The Manager: coordination, Task Package authoring, review, scheduling, and reporting | Builds, training runs, and custody of signing material |
+| Build Machine | The reference deployment is one rented cloud development machine (e.g., InstaBox) with 4 vCPUs and 8 GB of RAM, as of writing; it has a persistent home directory, the toolchain (JDK, SDK) and the Executor are installed, and it sleeps when idle and wakes on demand | Builds, signing, Executor Sessions, and relays for long compute jobs | Coordination duties of the Manager Environment; custody of coordination-class credentials beyond the tools running there |
+
+- A9.1 The Manager reaches the Build Machine over SSH through a thin wrapper script that exposes three actions: execute, upload, and download. Every Heavy Job is dispatched through this channel.
+- A9.2 Heavy Jobs on the Build Machine are globally serialized under the [Mutual-Exclusion Lock](00-glossary.md#infrastructure-and-rules) (see [scripts/heavy-lock.sh](../scripts/heavy-lock.sh)): at most one Heavy Job runs at any time.
+- A9.3 Daemon memory on the Build Machine MUST be capped. Build caches MUST reside on the data volume, separate from the system disk.
+- A9.4 At the end of a job, daemons MUST be stopped and temporary files removed. Dependency caches are exempt from cleanup.
+- A9.5 Placement is mandatory: builds, signing, Executor coding Sessions, and long compute jobs MUST run on the Build Machine. The Manager Environment MUST NOT execute builds or training and MUST NOT hold signing material (see [P3](05-platform-access-and-credentials.md#p3-storage-domains) and [P4](05-platform-access-and-credentials.md#p4-storage-rationale)).
+- A9.6 Final acceptance by the Boss takes place on the Boss's own device, outside both environments.
 
 ## Cross-References
 

@@ -17,7 +17,7 @@ This glossary is the single source of truth for playbook terminology. Each core 
 | Boss | The human who sets direction, approves decisions, and performs final acceptance. |
 | Manager | The coordinating agent (e.g., Muse). The Manager decomposes work into Task Packages, reviews output, runs verification, and schedules quota. The Manager MUST NOT write code in the Executor's place. |
 | Executor | The coding agent (e.g., Antigravity). The Executor implements Task Packages, runs builds, and reports results with evidence. |
-| Collaborator | An external platform or service that supplies a defined capability (compute, hosting, testing, notification, backup) under a defined free-tier limit. |
+| Collaborator | An external platform or service that supplies a defined capability (compute, hosting, testing, notification, backup, content production) under a defined free-tier limit. |
 
 ## Work Units and Artifacts
 
