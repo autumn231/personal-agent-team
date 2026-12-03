@@ -26,7 +26,7 @@ This document records two disjoint sets: capabilities proven in practice (C1–C
 
 Long-running jobs (e.g., GPU training, inference) run under four rule groups:
 
-- C3.1 Queueing: Heavy Jobs are serialized by the Mutual-Exclusion Lock; jobs are scheduled against the Cycle Pool (e.g., a notebook GPU platform grants 30 GPU-hours per week as of writing; consult the official quota page).
+- C3.1 Queueing: Heavy Jobs are serialized by the Mutual-Exclusion Lock; jobs are scheduled against the Cycle Pool (e.g., a notebook GPU platform grants a weekly GPU-hour allowance — figures: see [08 Dependencies](08-dependencies.md); consult the official quota page).
 - C3.2 Billing: quota is read from the official source before scheduling; the billing treatment of failed sessions is established before the run and budgeted at worst case (see [L2](06-field-lessons.md#l2-failed-session-billing)); duration guardrails are written into the job definition.
 - C3.3 Checkpoints: long jobs persist state in stages; an interruption resumes from the last checkpoint, not from zero.
 - C3.4 Acceptance: outputs are checked item by item against the criteria fixed before the run. A job's self-report is not acceptance evidence (see [L4](06-field-lessons.md#l4-acceptance-is-not-execution)).

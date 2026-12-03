@@ -15,7 +15,7 @@
 - [ ] Cycle Pool remainder read from the official source; value, timestamp, and refresh date recorded: <value %, time, refresh date>
 - [ ] Each reading compared against the thresholds in [D4.4](../docs/02-workflow-spec.md#d4-quota-discipline); the applicable row identified for each pool
 - [ ] The action mandated by the applicable D4.4 row executed (start normally / finish running batch only / stop with Status Summary / small jobs only)
-- [ ] Cloud Device Testing runs consumed today counted; retest reserve for the next release intact (allocation in [P1](../docs/05-platform-access-and-credentials.md#p1-access-inventory))
+- [ ] Cloud Device Testing runs consumed today counted; retest reserve for the next release intact (allocation in [08 Dependencies](../docs/08-dependencies.md))
 - [ ] CI minutes consumed this month counted; remaining minutes sufficient for the next full verification
 
 ## Escalation / Failure Action

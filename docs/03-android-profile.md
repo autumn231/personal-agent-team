@@ -41,7 +41,7 @@ This document implements the general layer ([02 · Development Workflow Spec](02
 
 - AND4.1 A [Smoke Round](00-glossary.md#quota-and-verification) on a Cloud Device Testing service (e.g., Firebase Test Lab) is mandatory before a major release and for changes touching the native layer, permissions, or vendor-ROM behavior; all other changes follow the substitution rules of [D12](02-workflow-spec.md#d12-cloud-device-testing). Call template: [scripts/testlab-smoke.sh](../scripts/testlab-smoke.sh).
 - AND4.2 The device configuration is fixed for all releases: one mainstream model, the target OS version, portrait orientation, the target locale. Fixed configuration keeps results comparable across releases.
-- AND4.3 Free-tier physical-device runs are limited to 5 per day as of writing; consult the official quota. Mandatory rounds follow D12.1; the remaining runs are reserved for retests. Consuming the daily allocation for debugging is prohibited.
+- AND4.3 Free-tier physical-device runs are limited by a daily allowance (figures: see [08 Dependencies](08-dependencies.md)); consult the official quota. Mandatory rounds follow D12.1; the remaining runs are reserved for retests. Consuming the daily allocation for debugging is prohibited.
 - AND4.4 In addition to the platform's automatic crawl test, key screens SHOULD carry directed test scripts. The run ID, the verdict, and failure screenshot locations MUST be recorded in the Smoke Round result included in the Delivery Set.
 - AND4.5 A failed Smoke Round blocks the release. The Smoke Round supplements, and does not replace, Tiered Verification (D6).
 

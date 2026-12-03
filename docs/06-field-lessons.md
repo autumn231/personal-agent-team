@@ -19,7 +19,7 @@ Each lesson follows a fixed format: **Phenomenon** (with the recognizable featur
 
 ## L2 Failed-Session Billing
 
-- **Phenomenon.** On notebook-style compute platforms, a failed session is billed for its full elapsed duration, identical to a successful session; queue time is not billed. A failed long run therefore consumes the same weekly quota (30 GPU-hours per week as of writing) as a successful one.
+- **Phenomenon.** On notebook-style compute platforms, a failed session is billed for its full elapsed duration, identical to a successful session; queue time is not billed. A failed long run therefore consumes the same weekly quota as a successful one.
 - **Determination.** The platform's official usage page after the run is the only reliable account; pre-run estimates do not predict the charge of a failed run.
 - **Rule.** Before a long run: budget the full session duration at worst case, run a small trial first, and set checkpoints so a failure does not forfeit the entire session (see [C3.2](04-capabilities-and-extensions.md#c3-orchestration-of-remote-compute-jobs)).
 - **Codified in:** D4.5
@@ -65,6 +65,13 @@ Each lesson follows a fixed format: **Phenomenon** (with the recognizable featur
 - **Determination.** A preview is valid only if its provenance is a screenshot test executing the actual component code. Provenance is established by the generating test, not by the image.
 - **Rule.** Previews MUST be produced by real-code rendering (see [D8.2](02-workflow-spec.md#d8-rendering) and [AND1](03-android-profile.md#and1-render-acceptance)). Hand-drawn images MUST NOT enter the review path.
 - **Codified in:** D8.2
+
+## L9 Silent Hang Before the First Request
+
+- **Phenomenon.** Agent CLIs launched through a non-TTY wrapper (e.g., an SSH wrapper) can read standard input until EOF before doing anything else. When the wrapper holds stdin open indefinitely, the process blocks before issuing its first request: zero output, zero network traffic, zero CPU — indistinguishable from a remote gateway hang. Observed case: the hang was first attributed to the provider's gateway and escalated as a compatibility report, before packet capture showed the client had never sent a single packet.
+- **Determination.** When a launched process hangs with zero output, inspect at the network layer (packet capture or the connection table). If no packet ever left the machine, the request was never sent and the fault lies in the launch conditions, not in the link or the provider.
+- **Rule.** Agent CLIs launched through a non-TTY wrapper MUST be started with stdin closed (e.g., `</dev/null`). A zero-output hang is investigated at the launch conditions first; the link and the provider are suspected only after local causes are excluded.
+- **Codified in:** —
 
 ## Cross-References
 
