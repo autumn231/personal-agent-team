@@ -94,6 +94,7 @@ Quota circuit breakers were merged into [D4 Quota Discipline](#d4-quota-discipli
 - D6.4 **Rework feedback is root-cause anchored.** A rework summary is capped at 8 KB and is composed stack-top first: the top 15–30 lines at the root cause, the exact single-test command that reproduces the failure, and an expected-versus-actual diff. UI and render failures attach the screenshot path or a view-tree dump. The full log is referenced by path and MUST NOT be pasted into the Session context.
 - D6.5 **Whole-job style sweep.** At job wrap-up, one whole-job cold review is dedicated to semantic style drift: naming splits, duplicated helpers, inconsistent state-handling patterns. Style subsets that a machine can check (formatting, import order, naming case) MUST be delegated to static tooling (e.g., detekt, ktlint) and MUST NOT consume review rounds.
 - D6.6 **Cold review is on demand.** There is no fixed cold-review trigger list. The Manager calls a cold review while reviewing diffs when the change warrants it; cold review is proactively triggered only for core state machines, concurrency, and data migrations.
+- D6.7 **Verification record.** Every verification under this clause is written up as a verification record — commands verbatim, exit codes, execution timestamps, test counts before and after, diff SHA, key log paths — using [templates/verification-record.md](../templates/verification-record.md); the Manager's acceptance MUST cite the record (see [A3.2](01-team-architecture.md#a3-manager)).
 
 ## D7 Always-on Rules Budget
 

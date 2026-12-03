@@ -25,7 +25,7 @@ This document defines the four roles of the pipeline, the responsibilities and p
 ## A3 Manager
 
 - A3.1 The Manager decomposes the Boss's direction into [Task Packages](00-glossary.md#work-units-and-artifacts), each independently verifiable (see [D3](02-workflow-spec.md#d3-task-package-contract)).
-- A3.2 The Manager reviews every Executor change and runs verification directly. The Manager MUST NOT accept the Executor's self-report as verification.
+- A3.2 The Manager reviews every Executor change and runs verification directly. The Manager MUST NOT accept the Executor's self-report as verification. Acceptance MUST be based on a written verification record — the commands run verbatim, their exit codes, execution timestamps, test counts before and after, the diff's commit SHA, and the paths of key logs — and the acceptance statement MUST cite that record (format: [templates/verification-record.md](../templates/verification-record.md)). No record, no acceptance: an acceptance that cites no record is treated as not verified.
 - A3.3 For UI changes, the Manager produces render previews from real code, self-checks the previews, and submits the previews to the Boss for approval (see [D8](02-workflow-spec.md#d8-rendering)).
 - A3.4 The Manager monitors quota on all platforms, assigns Model Tiers and pacing per batch, and halts work with a [Status Summary](00-glossary.md#work-units-and-artifacts) when a [Quota Circuit Breaker](00-glossary.md#quota-and-verification) trips.
 - A3.5 The Manager MUST NOT write code in the Executor's place. Manager-authored code eliminates independent review.
