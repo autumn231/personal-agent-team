@@ -1,0 +1,66 @@
+---
+id: glossary
+scope: Terminology for the entire playbook
+status: proven
+---
+
+# Glossary
+
+## Scope
+
+This glossary is the single source of truth for playbook terminology. Each core concept has exactly one standard English term. Normative documents MUST use the standard term in full throughout; only generic industry abbreviations (CI, UI, API, GPU) MAY be shortened. Documents link to the relevant anchor at first use instead of redefining the term.
+
+## Roles
+
+| Term | Definition |
+|---|---|
+| Boss | The human who sets direction, approves decisions, and performs final acceptance. |
+| Manager | The coordinating agent (e.g., Muse). The Manager decomposes work into Task Packages, reviews output, runs verification, and schedules quota. The Manager MUST NOT write code in the Executor's place. |
+| Executor | The coding agent (e.g., Antigravity). The Executor implements Task Packages, runs builds, and reports results with evidence. |
+| Collaborator | An external platform or service that supplies a defined capability (compute, hosting, testing, notification, backup) under a defined free-tier limit. |
+
+## Work Units and Artifacts
+
+| Term | Definition |
+|---|---|
+| Task Package | The sole unit of assignment from Manager to Executor. A Task Package contains six mandatory parts; see [D3](02-workflow-spec.md#d3-task-package-contract). |
+| Session | One continuous working conversation between the Manager and the Executor for one job. |
+| Session Handoff | The structured summary that transfers state from a closing Session to its successor; see [templates/session-handoff.md](../templates/session-handoff.md). |
+| Status Summary | The written record produced when work stops at a Quota Circuit Breaker or at a Session boundary: completed work, key decisions, open questions. |
+| Objection | A formal halt raised by the Executor when a Task Package is ambiguous, risks breaking existing behavior, or admits a significantly simpler approach. |
+| No-Go Zone | A file, behavior, or settled decision that a Task Package or the spec prohibits changing. |
+| Delivery Set | The four items shipped together at release: release package, Changelog, Smoke Round result, and Acceptance Checklist. |
+| Changelog | The per-release record of concrete changes, written in plain language against the actual diff. |
+| Acceptance Checklist | The itemized list the Boss executes on a real device to accept or reject a release. |
+
+## Quota and Verification
+
+| Term | Definition |
+|---|---|
+| Quota Circuit Breaker | A predefined quota threshold that mandates a specific action (restrict, stop, summarize) when crossed; see [D5](02-workflow-spec.md#d5-quota-circuit-breakers). |
+| Short Window | A quota window that refreshes within hours (e.g., a five-hour window). |
+| Cycle Pool | A quota pool that refreshes on a fixed cycle (e.g., weekly). |
+| Model Tier | One of three Executor capability grades: Tier-Low, Tier-Mid, Tier-High; see [D1](02-workflow-spec.md#d1-model-tiering). |
+| Tiered Verification | The rule that test scope scales with work stage: affected tests during development, the full suite at job wrap-up and before release; see [D6](02-workflow-spec.md#d6-tiered-verification). |
+| Render Acceptance | Approval of a UI change based on previews rendered from real code before packaging; see [D9](02-workflow-spec.md#d9-render-acceptance). |
+| Smoke Round | One fixed round of automated testing on a Cloud Device Testing service before each release. |
+| Cloud Device Testing | Automated testing on physical or virtual devices operated by an external platform (e.g., Firebase Test Lab). |
+
+## Infrastructure and Rules
+
+| Term | Definition |
+|---|---|
+| Build Machine | The single remotely accessible machine that hosts the Executor, all builds, and all signing material. |
+| Manager Environment | The sandboxed environment bundled with the Manager, used for coordination and light work only. Builds and training MUST NOT run in the Manager Environment. |
+| Heavy Job | A CPU- or memory-intensive operation (build, rendering, long Executor task, training run) subject to the Mutual-Exclusion Lock. |
+| Mutual-Exclusion Lock | The blocking lock that serializes Heavy Jobs on the Build Machine; see [scripts/heavy-lock.sh](../scripts/heavy-lock.sh). |
+| Always-on Rules | The rule set loaded into every Session, capped at 2,000 tokens; see [D7](02-workflow-spec.md#d7-always-on-rules-budget). |
+| On-Demand Rules | Rule files read only when relevant to the current task; detail rules MUST reside here, not in the Always-on Rules. |
+| Credential Vault | The Manager-side secure store holding coordination-class credentials only; see [P3](05-platform-access-and-credentials.md#p3-storage-domains). |
+| Build-Machine-Only Credential | A credential or key file that MUST be stored on the Build Machine and MUST NOT be copied to any other domain; see [P3](05-platform-access-and-credentials.md#p3-storage-domains). |
+
+## Cross-References
+
+- [01 · Team Architecture](01-team-architecture.md)
+- [02 · Development Workflow Spec](02-workflow-spec.md)
+- [05 · Platform Access and Credentials](05-platform-access-and-credentials.md)

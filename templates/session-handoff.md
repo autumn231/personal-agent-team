@@ -1,0 +1,51 @@
+# Session Handoff Template
+
+> Usage: The Manager completes this summary when a Session is replaced or a large job pauses, and places it as the opening brief of the successor Session (see [D2](../docs/02-workflow-spec.md#d2-one-session-per-job)). The successor Session must be able to continue without reading the predecessor's history.
+
+---
+
+## Purpose and Trigger
+
+- Purpose: transfer complete working state across a Session boundary.
+- Trigger: any condition in [D2.3](../docs/02-workflow-spec.md#d2-one-session-per-job) holds, or a Quota Circuit Breaker stops work.
+
+## Required Sections
+
+### Job Identity
+
+- Goal: <one sentence>
+- Current stage: <in progress / awaiting acceptance / wrapped up, awaiting release>
+
+### Completed Work
+
+- <Batch 1: work performed, verdict>
+- <Batch 2: work performed, verdict>
+
+### Settled Decisions (must not be re-opened)
+
+- <Decision 1, with a one-line reason>
+- <Decision 2, with a one-line reason>
+
+### Open Questions
+
+- <Question 1: blocked on what, awaiting whom>
+- <Question 2>
+
+### Current State
+
+- Code baseline (Git anchor): <current branch / latest commit hash / working tree clean: yes or no>
+- Tests: <total count / latest full-suite result>
+- Quota: <latest snapshot reading and timestamp>
+- Build and release: <latest version number and status>
+
+### Next Steps
+
+- First action: verify the code baseline (branch, latest commit, working-tree state) against this summary. On mismatch: report first; do not start work.
+- <First work item to pick up>
+- <Notes and No-Go Zone reminders>
+
+## Completion Criteria
+
+- The Git anchor (branch, commit hash, working-tree state) is recorded.
+- Every settled decision carries a one-line reason.
+- The first next step is executable without further context.
