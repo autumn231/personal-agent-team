@@ -6,181 +6,181 @@ Every clause ID in the corpus: where it is defined, and which files cite it.
 
 | Clause | Defined in | Cited by |
 |---|---|---|
-| D0 | [docs/02-workflow-spec.md#d0-meta-rule](docs/02-workflow-spec.md#d0-meta-rule) | CHANGELOG.md, README.en.md, README.md, docs/01-team-architecture.md, docs/90-quickstart.md |
-| D0.1 | [docs/02-workflow-spec.md#d0-meta-rule](docs/02-workflow-spec.md#d0-meta-rule) | — |
-| D0.2 | [docs/02-workflow-spec.md#d0-meta-rule](docs/02-workflow-spec.md#d0-meta-rule) | — |
-| D0.3 | [docs/02-workflow-spec.md#d0-meta-rule](docs/02-workflow-spec.md#d0-meta-rule) | — |
-| D0.4 | [docs/02-workflow-spec.md#d0-meta-rule](docs/02-workflow-spec.md#d0-meta-rule) | — |
-| D1 | [docs/02-workflow-spec.md#d1-model-tiering](docs/02-workflow-spec.md#d1-model-tiering) | CHANGELOG.md, README.en.md, README.md, docs/00-glossary.md, docs/07-dual-track-workflow.md |
-| D1.1 | [docs/02-workflow-spec.md#d1-model-tiering](docs/02-workflow-spec.md#d1-model-tiering) | — |
-| D1.2 | [docs/02-workflow-spec.md#d1-model-tiering](docs/02-workflow-spec.md#d1-model-tiering) | — |
-| D1.3 | [docs/02-workflow-spec.md#d1-model-tiering](docs/02-workflow-spec.md#d1-model-tiering) | — |
-| D1.4 | [docs/02-workflow-spec.md#d1-model-tiering](docs/02-workflow-spec.md#d1-model-tiering) | — |
-| D1.5 | [docs/02-workflow-spec.md#d1-model-tiering](docs/02-workflow-spec.md#d1-model-tiering) | docs/07-dual-track-workflow.md |
-| D2 | [docs/02-workflow-spec.md#d2-one-session-per-job](docs/02-workflow-spec.md#d2-one-session-per-job) | docs/07-dual-track-workflow.md, docs/90-quickstart.md, templates/session-handoff.md |
-| D2.1 | [docs/02-workflow-spec.md#d2-one-session-per-job](docs/02-workflow-spec.md#d2-one-session-per-job) | — |
-| D2.2 | [docs/02-workflow-spec.md#d2-one-session-per-job](docs/02-workflow-spec.md#d2-one-session-per-job) | CHANGELOG.md, templates/session-handoff.md |
-| D2.3 | [docs/02-workflow-spec.md#d2-one-session-per-job](docs/02-workflow-spec.md#d2-one-session-per-job) | CHANGELOG.md, templates/session-handoff.md |
-| D3 | [docs/02-workflow-spec.md#d3-task-package-contract](docs/02-workflow-spec.md#d3-task-package-contract) | README.en.md, README.md, docs/00-glossary.md, docs/01-team-architecture.md, docs/07-dual-track-workflow.md, docs/90-quickstart.md, templates/task-package.md |
-| D3.1 | [docs/02-workflow-spec.md#d3-task-package-contract](docs/02-workflow-spec.md#d3-task-package-contract) | CHANGELOG.md, docs/07-dual-track-workflow.md |
-| D3.2 | [docs/02-workflow-spec.md#d3-task-package-contract](docs/02-workflow-spec.md#d3-task-package-contract) | CHANGELOG.md |
-| D3.3 | [docs/02-workflow-spec.md#d3-task-package-contract](docs/02-workflow-spec.md#d3-task-package-contract) | — |
-| D3.4 | [docs/02-workflow-spec.md#d3-task-package-contract](docs/02-workflow-spec.md#d3-task-package-contract) | CHANGELOG.md, templates/task-package.md |
-| D3.5 | [docs/02-workflow-spec.md#d3-task-package-contract](docs/02-workflow-spec.md#d3-task-package-contract) | templates/task-package.md |
-| D3.6 | [docs/02-workflow-spec.md#d3-task-package-contract](docs/02-workflow-spec.md#d3-task-package-contract) | docs/07-dual-track-workflow.md |
-| D3.7 | [docs/02-workflow-spec.md#d3-task-package-contract](docs/02-workflow-spec.md#d3-task-package-contract) | — |
-| D4 | [docs/02-workflow-spec.md#d4-quota-discipline](docs/02-workflow-spec.md#d4-quota-discipline) | CHANGELOG.md, README.en.md, README.md, checklists/quota-circuit-breaker.md, docs/00-glossary.md, docs/04-capabilities-and-extensions.md, docs/05-platform-access-and-credentials.md, docs/90-quickstart.md, templates/always-on-rules.md |
-| D4.1 | [docs/02-workflow-spec.md#d4-quota-discipline](docs/02-workflow-spec.md#d4-quota-discipline) | — |
-| D4.2 | [docs/02-workflow-spec.md#d4-quota-discipline](docs/02-workflow-spec.md#d4-quota-discipline) | CHANGELOG.md, checklists/quota-circuit-breaker.md |
-| D4.3 | [docs/02-workflow-spec.md#d4-quota-discipline](docs/02-workflow-spec.md#d4-quota-discipline) | checklists/quota-circuit-breaker.md |
-| D4.4 | [docs/02-workflow-spec.md#d4-quota-discipline](docs/02-workflow-spec.md#d4-quota-discipline) | checklists/quota-circuit-breaker.md |
-| D4.5 | [docs/02-workflow-spec.md#d4-quota-discipline](docs/02-workflow-spec.md#d4-quota-discipline) | checklists/quota-circuit-breaker.md, docs/06-field-lessons.md, docs/07-dual-track-workflow.md, docs/08-dependencies.md |
-| D5 | [CHANGELOG.md#merged](CHANGELOG.md#merged) | docs/02-workflow-spec.md |
-| D6 | [docs/02-workflow-spec.md#d6-tiered-verification](docs/02-workflow-spec.md#d6-tiered-verification) | README.en.md, README.md, checklists/release-gate.md, docs/00-glossary.md, docs/03-android-profile.md, docs/07-dual-track-workflow.md, templates/task-package.md, templates/verification-record.md |
-| D6.1 | [docs/02-workflow-spec.md#d6-tiered-verification](docs/02-workflow-spec.md#d6-tiered-verification) | — |
-| D6.2 | [docs/02-workflow-spec.md#d6-tiered-verification](docs/02-workflow-spec.md#d6-tiered-verification) | — |
-| D6.3 | [docs/02-workflow-spec.md#d6-tiered-verification](docs/02-workflow-spec.md#d6-tiered-verification) | — |
-| D6.4 | [docs/02-workflow-spec.md#d6-tiered-verification](docs/02-workflow-spec.md#d6-tiered-verification) | — |
-| D6.5 | [docs/02-workflow-spec.md#d6-tiered-verification](docs/02-workflow-spec.md#d6-tiered-verification) | CHANGELOG.md |
-| D6.6 | [docs/02-workflow-spec.md#d6-tiered-verification](docs/02-workflow-spec.md#d6-tiered-verification) | CHANGELOG.md, docs/07-dual-track-workflow.md |
-| D6.7 | [docs/02-workflow-spec.md#d6-tiered-verification](docs/02-workflow-spec.md#d6-tiered-verification) | docs/90-quickstart.md |
-| D7 | [docs/02-workflow-spec.md#d7-always-on-rules-budget](docs/02-workflow-spec.md#d7-always-on-rules-budget) | checklists/rules-pruning.md, docs/00-glossary.md, templates/always-on-rules.md |
-| D7.1 | [docs/02-workflow-spec.md#d7-always-on-rules-budget](docs/02-workflow-spec.md#d7-always-on-rules-budget) | checklists/rules-pruning.md |
-| D7.2 | [docs/02-workflow-spec.md#d7-always-on-rules-budget](docs/02-workflow-spec.md#d7-always-on-rules-budget) | — |
-| D7.3 | [docs/02-workflow-spec.md#d7-always-on-rules-budget](docs/02-workflow-spec.md#d7-always-on-rules-budget) | — |
-| D7.4 | [docs/02-workflow-spec.md#d7-always-on-rules-budget](docs/02-workflow-spec.md#d7-always-on-rules-budget) | — |
-| D8 | [docs/02-workflow-spec.md#d8-rendering](docs/02-workflow-spec.md#d8-rendering) | CHANGELOG.md, README.en.md, README.md, docs/00-glossary.md, docs/01-team-architecture.md, docs/03-android-profile.md, docs/07-dual-track-workflow.md, docs/90-quickstart.md |
-| D8.1 | [docs/02-workflow-spec.md#d8-rendering](docs/02-workflow-spec.md#d8-rendering) | — |
-| D8.2 | [docs/02-workflow-spec.md#d8-rendering](docs/02-workflow-spec.md#d8-rendering) | docs/03-android-profile.md, docs/06-field-lessons.md |
-| D8.3 | [docs/02-workflow-spec.md#d8-rendering](docs/02-workflow-spec.md#d8-rendering) | — |
-| D8.4 | [docs/02-workflow-spec.md#d8-rendering](docs/02-workflow-spec.md#d8-rendering) | CHANGELOG.md, checklists/release-gate.md, docs/03-android-profile.md |
-| D8.5 | [docs/02-workflow-spec.md#d8-rendering](docs/02-workflow-spec.md#d8-rendering) | CHANGELOG.md |
-| D8.6 | [docs/02-workflow-spec.md#d8-rendering](docs/02-workflow-spec.md#d8-rendering) | docs/03-android-profile.md |
-| D9 | [CHANGELOG.md#merged](CHANGELOG.md#merged) | docs/02-workflow-spec.md |
-| D10 | [docs/02-workflow-spec.md#d10-build-machine-builds](docs/02-workflow-spec.md#d10-build-machine-builds) | CHANGELOG.md |
-| D10.1 | [docs/02-workflow-spec.md#d10-build-machine-builds](docs/02-workflow-spec.md#d10-build-machine-builds) | — |
-| D10.2 | [docs/02-workflow-spec.md#d10-build-machine-builds](docs/02-workflow-spec.md#d10-build-machine-builds) | — |
-| D10.3 | [docs/02-workflow-spec.md#d10-build-machine-builds](docs/02-workflow-spec.md#d10-build-machine-builds) | — |
-| D10.4 | [docs/02-workflow-spec.md#d10-build-machine-builds](docs/02-workflow-spec.md#d10-build-machine-builds) | — |
-| D10.5 | [docs/02-workflow-spec.md#d10-build-machine-builds](docs/02-workflow-spec.md#d10-build-machine-builds) | — |
-| D11 | [CHANGELOG.md#merged](CHANGELOG.md#merged) | docs/02-workflow-spec.md |
-| D12 | [docs/02-workflow-spec.md#d12-cloud-device-testing](docs/02-workflow-spec.md#d12-cloud-device-testing) | CHANGELOG.md, README.en.md, README.md, checklists/release-gate.md, docs/00-glossary.md, docs/01-team-architecture.md, docs/03-android-profile.md, docs/07-dual-track-workflow.md, docs/08-dependencies.md, docs/90-quickstart.md, templates/release-checklist.md |
-| D12.1 | [docs/02-workflow-spec.md#d12-cloud-device-testing](docs/02-workflow-spec.md#d12-cloud-device-testing) | docs/03-android-profile.md |
-| D12.2 | [docs/02-workflow-spec.md#d12-cloud-device-testing](docs/02-workflow-spec.md#d12-cloud-device-testing) | checklists/release-gate.md, templates/release-checklist.md |
-| D12.3 | [docs/02-workflow-spec.md#d12-cloud-device-testing](docs/02-workflow-spec.md#d12-cloud-device-testing) | — |
-| D12.4 | [docs/02-workflow-spec.md#d12-cloud-device-testing](docs/02-workflow-spec.md#d12-cloud-device-testing) | — |
-| D12.5 | [docs/02-workflow-spec.md#d12-cloud-device-testing](docs/02-workflow-spec.md#d12-cloud-device-testing) | — |
-| D13 | [docs/02-workflow-spec.md#d13-ci-split-pending-field-test](docs/02-workflow-spec.md#d13-ci-split-pending-field-test) | docs/08-dependencies.md |
-| D13.1 | [docs/02-workflow-spec.md#d13-ci-split-pending-field-test](docs/02-workflow-spec.md#d13-ci-split-pending-field-test) | — |
-| D13.2 | [docs/02-workflow-spec.md#d13-ci-split-pending-field-test](docs/02-workflow-spec.md#d13-ci-split-pending-field-test) | — |
-| D13.3 | [docs/02-workflow-spec.md#d13-ci-split-pending-field-test](docs/02-workflow-spec.md#d13-ci-split-pending-field-test) | docs/08-dependencies.md |
-| D14 | [docs/02-workflow-spec.md#d14-versions-and-changelog](docs/02-workflow-spec.md#d14-versions-and-changelog) | CHANGELOG.md, checklists/release-gate.md, docs/03-android-profile.md |
-| D14.1 | [docs/02-workflow-spec.md#d14-versions-and-changelog](docs/02-workflow-spec.md#d14-versions-and-changelog) | — |
-| D14.2 | [docs/02-workflow-spec.md#d14-versions-and-changelog](docs/02-workflow-spec.md#d14-versions-and-changelog) | — |
-| D14.3 | [docs/02-workflow-spec.md#d14-versions-and-changelog](docs/02-workflow-spec.md#d14-versions-and-changelog) | — |
-| D14.4 | [docs/02-workflow-spec.md#d14-versions-and-changelog](docs/02-workflow-spec.md#d14-versions-and-changelog) | — |
-| D14.5 | [docs/02-workflow-spec.md#d14-versions-and-changelog](docs/02-workflow-spec.md#d14-versions-and-changelog) | CHANGELOG.md |
-| D14.6 | [docs/02-workflow-spec.md#d14-versions-and-changelog](docs/02-workflow-spec.md#d14-versions-and-changelog) | — |
-| D15 | [docs/02-workflow-spec.md#d15-delivery](docs/02-workflow-spec.md#d15-delivery) | README.en.md, README.md, checklists/release-gate.md, docs/00-glossary.md, docs/01-team-architecture.md, docs/03-android-profile.md, docs/07-dual-track-workflow.md, docs/90-quickstart.md |
-| D15.1 | [docs/02-workflow-spec.md#d15-delivery](docs/02-workflow-spec.md#d15-delivery) | — |
-| D15.2 | [docs/02-workflow-spec.md#d15-delivery](docs/02-workflow-spec.md#d15-delivery) | CHANGELOG.md, templates/release-checklist.md |
-| D15.3 | [docs/02-workflow-spec.md#d15-delivery](docs/02-workflow-spec.md#d15-delivery) | — |
-| D15.4 | [docs/02-workflow-spec.md#d15-delivery](docs/02-workflow-spec.md#d15-delivery) | CHANGELOG.md, checklists/release-gate.md, docs/03-android-profile.md, templates/release-checklist.md |
-| D15.5 | [docs/02-workflow-spec.md#d15-delivery](docs/02-workflow-spec.md#d15-delivery) | CHANGELOG.md, docs/03-android-profile.md, templates/release-checklist.md |
-| D15.6 | [docs/02-workflow-spec.md#d15-delivery](docs/02-workflow-spec.md#d15-delivery) | — |
-| D16 | [docs/02-workflow-spec.md#d16-no-go-list](docs/02-workflow-spec.md#d16-no-go-list) | CHANGELOG.md |
-| D16.1 | [docs/02-workflow-spec.md#d16-no-go-list](docs/02-workflow-spec.md#d16-no-go-list) | docs/04-capabilities-and-extensions.md |
-| D16.2 | [docs/02-workflow-spec.md#d16-no-go-list](docs/02-workflow-spec.md#d16-no-go-list) | docs/03-android-profile.md, docs/05-platform-access-and-credentials.md |
-| D16.3 | [docs/02-workflow-spec.md#d16-no-go-list](docs/02-workflow-spec.md#d16-no-go-list) | — |
-| D16.4 | [docs/02-workflow-spec.md#d16-no-go-list](docs/02-workflow-spec.md#d16-no-go-list) | — |
-| D16.5 | [docs/02-workflow-spec.md#d16-no-go-list](docs/02-workflow-spec.md#d16-no-go-list) | — |
-| D16.6 | [docs/02-workflow-spec.md#d16-no-go-list](docs/02-workflow-spec.md#d16-no-go-list) | — |
-| AND1 | [docs/03-android-profile.md#and1-render-acceptance](docs/03-android-profile.md#and1-render-acceptance) | docs/06-field-lessons.md |
-| AND1.1 | [docs/03-android-profile.md#and1-render-acceptance](docs/03-android-profile.md#and1-render-acceptance) | — |
-| AND1.2 | [docs/03-android-profile.md#and1-render-acceptance](docs/03-android-profile.md#and1-render-acceptance) | — |
-| AND1.3 | [docs/03-android-profile.md#and1-render-acceptance](docs/03-android-profile.md#and1-render-acceptance) | — |
-| AND1.4 | [docs/03-android-profile.md#and1-render-acceptance](docs/03-android-profile.md#and1-render-acceptance) | — |
-| AND1.5 | [docs/03-android-profile.md#and1-render-acceptance](docs/03-android-profile.md#and1-render-acceptance) | — |
-| AND1.6 | [docs/03-android-profile.md#and1-render-acceptance](docs/03-android-profile.md#and1-render-acceptance) | — |
-| AND1.7 | [docs/03-android-profile.md#and1-render-acceptance](docs/03-android-profile.md#and1-render-acceptance) | — |
-| AND1.8 | [docs/03-android-profile.md#and1-render-acceptance](docs/03-android-profile.md#and1-render-acceptance) | — |
-| AND2 | [docs/03-android-profile.md#and2-build-cache-configuration](docs/03-android-profile.md#and2-build-cache-configuration) | docs/02-workflow-spec.md, scripts/gradle-dual-cache.md |
-| AND2.1 | [docs/03-android-profile.md#and2-build-cache-configuration](docs/03-android-profile.md#and2-build-cache-configuration) | — |
-| AND2.2 | [docs/03-android-profile.md#and2-build-cache-configuration](docs/03-android-profile.md#and2-build-cache-configuration) | — |
-| AND2.3 | [docs/03-android-profile.md#and2-build-cache-configuration](docs/03-android-profile.md#and2-build-cache-configuration) | — |
-| AND2.4 | [docs/03-android-profile.md#and2-build-cache-configuration](docs/03-android-profile.md#and2-build-cache-configuration) | — |
-| AND2.5 | [docs/03-android-profile.md#and2-build-cache-configuration](docs/03-android-profile.md#and2-build-cache-configuration) | — |
-| AND3 | [docs/03-android-profile.md#and3-remote-build-machine-operation](docs/03-android-profile.md#and3-remote-build-machine-operation) | docs/02-workflow-spec.md |
-| AND3.1 | [docs/03-android-profile.md#and3-remote-build-machine-operation](docs/03-android-profile.md#and3-remote-build-machine-operation) | — |
-| AND3.2 | [docs/03-android-profile.md#and3-remote-build-machine-operation](docs/03-android-profile.md#and3-remote-build-machine-operation) | docs/06-field-lessons.md |
-| AND3.3 | [docs/03-android-profile.md#and3-remote-build-machine-operation](docs/03-android-profile.md#and3-remote-build-machine-operation) | — |
-| AND3.4 | [docs/03-android-profile.md#and3-remote-build-machine-operation](docs/03-android-profile.md#and3-remote-build-machine-operation) | — |
-| AND3.5 | [docs/03-android-profile.md#and3-remote-build-machine-operation](docs/03-android-profile.md#and3-remote-build-machine-operation) | — |
-| AND4 | [docs/03-android-profile.md#and4-pre-release-smoke-round](docs/03-android-profile.md#and4-pre-release-smoke-round) | — |
-| AND4.1 | [docs/03-android-profile.md#and4-pre-release-smoke-round](docs/03-android-profile.md#and4-pre-release-smoke-round) | — |
-| AND4.2 | [docs/03-android-profile.md#and4-pre-release-smoke-round](docs/03-android-profile.md#and4-pre-release-smoke-round) | — |
-| AND4.3 | [docs/03-android-profile.md#and4-pre-release-smoke-round](docs/03-android-profile.md#and4-pre-release-smoke-round) | checklists/release-gate.md |
-| AND4.4 | [docs/03-android-profile.md#and4-pre-release-smoke-round](docs/03-android-profile.md#and4-pre-release-smoke-round) | — |
-| AND4.5 | [docs/03-android-profile.md#and4-pre-release-smoke-round](docs/03-android-profile.md#and4-pre-release-smoke-round) | checklists/release-gate.md |
-| AND5 | [docs/03-android-profile.md#and5-release-discipline](docs/03-android-profile.md#and5-release-discipline) | — |
-| AND5.1 | [docs/03-android-profile.md#and5-release-discipline](docs/03-android-profile.md#and5-release-discipline) | — |
-| AND5.2 | [docs/03-android-profile.md#and5-release-discipline](docs/03-android-profile.md#and5-release-discipline) | — |
-| AND5.3 | [docs/03-android-profile.md#and5-release-discipline](docs/03-android-profile.md#and5-release-discipline) | — |
-| AND5.4 | [docs/03-android-profile.md#and5-release-discipline](docs/03-android-profile.md#and5-release-discipline) | — |
-| AND5.5 | [docs/03-android-profile.md#and5-release-discipline](docs/03-android-profile.md#and5-release-discipline) | — |
-| C1 | [docs/04-capabilities-and-extensions.md#c1-continuous-iteration-and-release-pipeline](docs/04-capabilities-and-extensions.md#c1-continuous-iteration-and-release-pipeline) | — |
-| C1.1 | [docs/04-capabilities-and-extensions.md#c1-continuous-iteration-and-release-pipeline](docs/04-capabilities-and-extensions.md#c1-continuous-iteration-and-release-pipeline) | — |
-| C1.2 | [docs/04-capabilities-and-extensions.md#c1-continuous-iteration-and-release-pipeline](docs/04-capabilities-and-extensions.md#c1-continuous-iteration-and-release-pipeline) | — |
-| C2 | [docs/04-capabilities-and-extensions.md#c2-parallel-maintenance-of-multiple-projects](docs/04-capabilities-and-extensions.md#c2-parallel-maintenance-of-multiple-projects) | — |
-| C2.1 | [docs/04-capabilities-and-extensions.md#c2-parallel-maintenance-of-multiple-projects](docs/04-capabilities-and-extensions.md#c2-parallel-maintenance-of-multiple-projects) | — |
-| C2.2 | [docs/04-capabilities-and-extensions.md#c2-parallel-maintenance-of-multiple-projects](docs/04-capabilities-and-extensions.md#c2-parallel-maintenance-of-multiple-projects) | — |
-| C3 | [docs/04-capabilities-and-extensions.md#c3-orchestration-of-remote-compute-jobs](docs/04-capabilities-and-extensions.md#c3-orchestration-of-remote-compute-jobs) | — |
-| C3.1 | [docs/04-capabilities-and-extensions.md#c3-orchestration-of-remote-compute-jobs](docs/04-capabilities-and-extensions.md#c3-orchestration-of-remote-compute-jobs) | — |
-| C3.2 | [docs/04-capabilities-and-extensions.md#c3-orchestration-of-remote-compute-jobs](docs/04-capabilities-and-extensions.md#c3-orchestration-of-remote-compute-jobs) | docs/06-field-lessons.md |
-| C3.3 | [docs/04-capabilities-and-extensions.md#c3-orchestration-of-remote-compute-jobs](docs/04-capabilities-and-extensions.md#c3-orchestration-of-remote-compute-jobs) | — |
-| C3.4 | [docs/04-capabilities-and-extensions.md#c3-orchestration-of-remote-compute-jobs](docs/04-capabilities-and-extensions.md#c3-orchestration-of-remote-compute-jobs) | — |
-| C4 | [docs/04-capabilities-and-extensions.md#c4-content-production-collaboration](docs/04-capabilities-and-extensions.md#c4-content-production-collaboration) | — |
-| C4.1 | [docs/04-capabilities-and-extensions.md#c4-content-production-collaboration](docs/04-capabilities-and-extensions.md#c4-content-production-collaboration) | — |
-| C4.2 | [docs/04-capabilities-and-extensions.md#c4-content-production-collaboration](docs/04-capabilities-and-extensions.md#c4-content-production-collaboration) | — |
-| C5 | [docs/04-capabilities-and-extensions.md#c5-unattended-routine-duty](docs/04-capabilities-and-extensions.md#c5-unattended-routine-duty) | — |
-| C5.1 | [docs/04-capabilities-and-extensions.md#c5-unattended-routine-duty](docs/04-capabilities-and-extensions.md#c5-unattended-routine-duty) | — |
-| C5.2 | [docs/04-capabilities-and-extensions.md#c5-unattended-routine-duty](docs/04-capabilities-and-extensions.md#c5-unattended-routine-duty) | — |
-| C6 | [docs/04-capabilities-and-extensions.md#c6-additional-stack-profiles](docs/04-capabilities-and-extensions.md#c6-additional-stack-profiles) | — |
-| C7 | [docs/04-capabilities-and-extensions.md#c7-multiple-or-substituted-executors](docs/04-capabilities-and-extensions.md#c7-multiple-or-substituted-executors) | — |
-| C8 | [docs/04-capabilities-and-extensions.md#c8-role-fission](docs/04-capabilities-and-extensions.md#c8-role-fission) | — |
-| C9 | [docs/04-capabilities-and-extensions.md#c9-paid-tier-expansion](docs/04-capabilities-and-extensions.md#c9-paid-tier-expansion) | — |
-| C10 | [docs/04-capabilities-and-extensions.md#c10-deeper-automation](docs/04-capabilities-and-extensions.md#c10-deeper-automation) | — |
-| P1 | [docs/05-platform-access-and-credentials.md#p1-access-inventory](docs/05-platform-access-and-credentials.md#p1-access-inventory) | checklists/quota-circuit-breaker.md, docs/01-team-architecture.md, docs/08-dependencies.md |
-| P2 | [docs/05-platform-access-and-credentials.md#p2-acquisition-rules](docs/05-platform-access-and-credentials.md#p2-acquisition-rules) | — |
-| P2.1 | [docs/05-platform-access-and-credentials.md#p2-acquisition-rules](docs/05-platform-access-and-credentials.md#p2-acquisition-rules) | — |
-| P2.2 | [docs/05-platform-access-and-credentials.md#p2-acquisition-rules](docs/05-platform-access-and-credentials.md#p2-acquisition-rules) | — |
-| P2.3 | [docs/05-platform-access-and-credentials.md#p2-acquisition-rules](docs/05-platform-access-and-credentials.md#p2-acquisition-rules) | — |
-| P3 | [docs/05-platform-access-and-credentials.md#p3-storage-domains](docs/05-platform-access-and-credentials.md#p3-storage-domains) | docs/00-glossary.md, docs/01-team-architecture.md |
-| P3.1 | [docs/05-platform-access-and-credentials.md#p3-storage-domains](docs/05-platform-access-and-credentials.md#p3-storage-domains) | — |
-| P3.2 | [docs/05-platform-access-and-credentials.md#p3-storage-domains](docs/05-platform-access-and-credentials.md#p3-storage-domains) | — |
-| P3.3 | [docs/05-platform-access-and-credentials.md#p3-storage-domains](docs/05-platform-access-and-credentials.md#p3-storage-domains) | — |
-| P3.4 | [docs/05-platform-access-and-credentials.md#p3-storage-domains](docs/05-platform-access-and-credentials.md#p3-storage-domains) | — |
-| P4 | [docs/05-platform-access-and-credentials.md#p4-storage-rationale](docs/05-platform-access-and-credentials.md#p4-storage-rationale) | docs/01-team-architecture.md |
-| P4.1 | [docs/05-platform-access-and-credentials.md#p4-storage-rationale](docs/05-platform-access-and-credentials.md#p4-storage-rationale) | — |
-| P4.2 | [docs/05-platform-access-and-credentials.md#p4-storage-rationale](docs/05-platform-access-and-credentials.md#p4-storage-rationale) | — |
-| P4.3 | [docs/05-platform-access-and-credentials.md#p4-storage-rationale](docs/05-platform-access-and-credentials.md#p4-storage-rationale) | — |
-| P4.4 | [docs/05-platform-access-and-credentials.md#p4-storage-rationale](docs/05-platform-access-and-credentials.md#p4-storage-rationale) | — |
-| P5 | [docs/05-platform-access-and-credentials.md#p5-handling-prohibitions](docs/05-platform-access-and-credentials.md#p5-handling-prohibitions) | — |
-| P5.1 | [docs/05-platform-access-and-credentials.md#p5-handling-prohibitions](docs/05-platform-access-and-credentials.md#p5-handling-prohibitions) | — |
-| P5.2 | [docs/05-platform-access-and-credentials.md#p5-handling-prohibitions](docs/05-platform-access-and-credentials.md#p5-handling-prohibitions) | — |
-| P5.3 | [docs/05-platform-access-and-credentials.md#p5-handling-prohibitions](docs/05-platform-access-and-credentials.md#p5-handling-prohibitions) | docs/06-field-lessons.md |
-| P5.4 | [docs/05-platform-access-and-credentials.md#p5-handling-prohibitions](docs/05-platform-access-and-credentials.md#p5-handling-prohibitions) | — |
-| P6 | [docs/05-platform-access-and-credentials.md#p6-maintenance-notes](docs/05-platform-access-and-credentials.md#p6-maintenance-notes) | — |
-| P6.1 | [docs/05-platform-access-and-credentials.md#p6-maintenance-notes](docs/05-platform-access-and-credentials.md#p6-maintenance-notes) | — |
-| P6.2 | [docs/05-platform-access-and-credentials.md#p6-maintenance-notes](docs/05-platform-access-and-credentials.md#p6-maintenance-notes) | — |
-| P6.3 | [docs/05-platform-access-and-credentials.md#p6-maintenance-notes](docs/05-platform-access-and-credentials.md#p6-maintenance-notes) | — |
-| P6.4 | [docs/05-platform-access-and-credentials.md#p6-maintenance-notes](docs/05-platform-access-and-credentials.md#p6-maintenance-notes) | — |
-| P6.5 | [docs/05-platform-access-and-credentials.md#p6-maintenance-notes](docs/05-platform-access-and-credentials.md#p6-maintenance-notes) | — |
-| L1 | [docs/06-field-lessons.md#l1-status-probes-are-not-evidence](docs/06-field-lessons.md#l1-status-probes-are-not-evidence) | — |
-| L2 | [docs/06-field-lessons.md#l2-failed-session-billing](docs/06-field-lessons.md#l2-failed-session-billing) | docs/02-workflow-spec.md, docs/04-capabilities-and-extensions.md, docs/08-dependencies.md |
-| L3 | [docs/06-field-lessons.md#l3-delete-and-query-errors-are-not-evidence](docs/06-field-lessons.md#l3-delete-and-query-errors-are-not-evidence) | — |
-| L4 | [docs/06-field-lessons.md#l4-acceptance-is-not-execution](docs/06-field-lessons.md#l4-acceptance-is-not-execution) | docs/04-capabilities-and-extensions.md |
-| L5 | [docs/06-field-lessons.md#l5-verify-every-stream-of-a-media-deliverable](docs/06-field-lessons.md#l5-verify-every-stream-of-a-media-deliverable) | — |
-| L6 | [docs/06-field-lessons.md#l6-long-random-string-transcription](docs/06-field-lessons.md#l6-long-random-string-transcription) | docs/05-platform-access-and-credentials.md |
-| L7 | [docs/06-field-lessons.md#l7-nested-lock-deadlock](docs/06-field-lessons.md#l7-nested-lock-deadlock) | docs/03-android-profile.md |
-| L8 | [docs/06-field-lessons.md#l8-preview-provenance](docs/06-field-lessons.md#l8-preview-provenance) | — |
+| D0 | [docs/02-workflow-spec.md#d0-meta-rule](docs/02-workflow-spec.md#d0-meta-rule) | CHANGELOG.md, README.en.md, README.md, docs/01-team-architecture.md, docs/90-quickstart.md, index.md |
+| D0.1 | [docs/02-workflow-spec.md#d0-meta-rule](docs/02-workflow-spec.md#d0-meta-rule) | index.md |
+| D0.2 | [docs/02-workflow-spec.md#d0-meta-rule](docs/02-workflow-spec.md#d0-meta-rule) | index.md |
+| D0.3 | [docs/02-workflow-spec.md#d0-meta-rule](docs/02-workflow-spec.md#d0-meta-rule) | index.md |
+| D0.4 | [docs/02-workflow-spec.md#d0-meta-rule](docs/02-workflow-spec.md#d0-meta-rule) | index.md |
+| D1 | [docs/02-workflow-spec.md#d1-model-tiering](docs/02-workflow-spec.md#d1-model-tiering) | CHANGELOG.md, README.en.md, README.md, docs/00-glossary.md, docs/07-dual-track-workflow.md, index.md |
+| D1.1 | [docs/02-workflow-spec.md#d1-model-tiering](docs/02-workflow-spec.md#d1-model-tiering) | index.md |
+| D1.2 | [docs/02-workflow-spec.md#d1-model-tiering](docs/02-workflow-spec.md#d1-model-tiering) | index.md |
+| D1.3 | [docs/02-workflow-spec.md#d1-model-tiering](docs/02-workflow-spec.md#d1-model-tiering) | index.md |
+| D1.4 | [docs/02-workflow-spec.md#d1-model-tiering](docs/02-workflow-spec.md#d1-model-tiering) | index.md |
+| D1.5 | [docs/02-workflow-spec.md#d1-model-tiering](docs/02-workflow-spec.md#d1-model-tiering) | docs/07-dual-track-workflow.md, index.md |
+| D2 | [docs/02-workflow-spec.md#d2-one-session-per-job](docs/02-workflow-spec.md#d2-one-session-per-job) | docs/07-dual-track-workflow.md, docs/90-quickstart.md, index.md, templates/session-handoff.md |
+| D2.1 | [docs/02-workflow-spec.md#d2-one-session-per-job](docs/02-workflow-spec.md#d2-one-session-per-job) | index.md |
+| D2.2 | [docs/02-workflow-spec.md#d2-one-session-per-job](docs/02-workflow-spec.md#d2-one-session-per-job) | CHANGELOG.md, index.md, templates/session-handoff.md |
+| D2.3 | [docs/02-workflow-spec.md#d2-one-session-per-job](docs/02-workflow-spec.md#d2-one-session-per-job) | CHANGELOG.md, index.md, templates/session-handoff.md |
+| D3 | [docs/02-workflow-spec.md#d3-task-package-contract](docs/02-workflow-spec.md#d3-task-package-contract) | README.en.md, README.md, docs/00-glossary.md, docs/01-team-architecture.md, docs/07-dual-track-workflow.md, docs/90-quickstart.md, index.md, templates/task-package.md |
+| D3.1 | [docs/02-workflow-spec.md#d3-task-package-contract](docs/02-workflow-spec.md#d3-task-package-contract) | CHANGELOG.md, docs/07-dual-track-workflow.md, index.md |
+| D3.2 | [docs/02-workflow-spec.md#d3-task-package-contract](docs/02-workflow-spec.md#d3-task-package-contract) | CHANGELOG.md, index.md |
+| D3.3 | [docs/02-workflow-spec.md#d3-task-package-contract](docs/02-workflow-spec.md#d3-task-package-contract) | index.md |
+| D3.4 | [docs/02-workflow-spec.md#d3-task-package-contract](docs/02-workflow-spec.md#d3-task-package-contract) | CHANGELOG.md, index.md, templates/task-package.md |
+| D3.5 | [docs/02-workflow-spec.md#d3-task-package-contract](docs/02-workflow-spec.md#d3-task-package-contract) | index.md, templates/task-package.md |
+| D3.6 | [docs/02-workflow-spec.md#d3-task-package-contract](docs/02-workflow-spec.md#d3-task-package-contract) | docs/07-dual-track-workflow.md, index.md |
+| D3.7 | [docs/02-workflow-spec.md#d3-task-package-contract](docs/02-workflow-spec.md#d3-task-package-contract) | index.md |
+| D4 | [docs/02-workflow-spec.md#d4-quota-discipline](docs/02-workflow-spec.md#d4-quota-discipline) | CHANGELOG.md, README.en.md, README.md, checklists/quota-circuit-breaker.md, docs/00-glossary.md, docs/04-capabilities-and-extensions.md, docs/05-platform-access-and-credentials.md, docs/90-quickstart.md, index.md, templates/always-on-rules.md |
+| D4.1 | [docs/02-workflow-spec.md#d4-quota-discipline](docs/02-workflow-spec.md#d4-quota-discipline) | index.md |
+| D4.2 | [docs/02-workflow-spec.md#d4-quota-discipline](docs/02-workflow-spec.md#d4-quota-discipline) | CHANGELOG.md, checklists/quota-circuit-breaker.md, index.md |
+| D4.3 | [docs/02-workflow-spec.md#d4-quota-discipline](docs/02-workflow-spec.md#d4-quota-discipline) | checklists/quota-circuit-breaker.md, index.md |
+| D4.4 | [docs/02-workflow-spec.md#d4-quota-discipline](docs/02-workflow-spec.md#d4-quota-discipline) | checklists/quota-circuit-breaker.md, index.md |
+| D4.5 | [docs/02-workflow-spec.md#d4-quota-discipline](docs/02-workflow-spec.md#d4-quota-discipline) | checklists/quota-circuit-breaker.md, docs/06-field-lessons.md, docs/07-dual-track-workflow.md, docs/08-dependencies.md, index.md |
+| D5 | [CHANGELOG.md#merged](CHANGELOG.md#merged) | docs/02-workflow-spec.md, index.md |
+| D6 | [docs/02-workflow-spec.md#d6-tiered-verification](docs/02-workflow-spec.md#d6-tiered-verification) | README.en.md, README.md, checklists/release-gate.md, docs/00-glossary.md, docs/03-android-profile.md, docs/07-dual-track-workflow.md, index.md, templates/task-package.md, templates/verification-record.md |
+| D6.1 | [docs/02-workflow-spec.md#d6-tiered-verification](docs/02-workflow-spec.md#d6-tiered-verification) | index.md |
+| D6.2 | [docs/02-workflow-spec.md#d6-tiered-verification](docs/02-workflow-spec.md#d6-tiered-verification) | index.md |
+| D6.3 | [docs/02-workflow-spec.md#d6-tiered-verification](docs/02-workflow-spec.md#d6-tiered-verification) | index.md |
+| D6.4 | [docs/02-workflow-spec.md#d6-tiered-verification](docs/02-workflow-spec.md#d6-tiered-verification) | index.md |
+| D6.5 | [docs/02-workflow-spec.md#d6-tiered-verification](docs/02-workflow-spec.md#d6-tiered-verification) | CHANGELOG.md, index.md |
+| D6.6 | [docs/02-workflow-spec.md#d6-tiered-verification](docs/02-workflow-spec.md#d6-tiered-verification) | CHANGELOG.md, docs/07-dual-track-workflow.md, index.md |
+| D6.7 | [docs/02-workflow-spec.md#d6-tiered-verification](docs/02-workflow-spec.md#d6-tiered-verification) | docs/90-quickstart.md, index.md |
+| D7 | [docs/02-workflow-spec.md#d7-always-on-rules-budget](docs/02-workflow-spec.md#d7-always-on-rules-budget) | checklists/rules-pruning.md, docs/00-glossary.md, index.md, templates/always-on-rules.md |
+| D7.1 | [docs/02-workflow-spec.md#d7-always-on-rules-budget](docs/02-workflow-spec.md#d7-always-on-rules-budget) | checklists/rules-pruning.md, index.md |
+| D7.2 | [docs/02-workflow-spec.md#d7-always-on-rules-budget](docs/02-workflow-spec.md#d7-always-on-rules-budget) | index.md |
+| D7.3 | [docs/02-workflow-spec.md#d7-always-on-rules-budget](docs/02-workflow-spec.md#d7-always-on-rules-budget) | index.md |
+| D7.4 | [docs/02-workflow-spec.md#d7-always-on-rules-budget](docs/02-workflow-spec.md#d7-always-on-rules-budget) | index.md |
+| D8 | [docs/02-workflow-spec.md#d8-rendering](docs/02-workflow-spec.md#d8-rendering) | CHANGELOG.md, README.en.md, README.md, docs/00-glossary.md, docs/01-team-architecture.md, docs/03-android-profile.md, docs/07-dual-track-workflow.md, docs/90-quickstart.md, index.md |
+| D8.1 | [docs/02-workflow-spec.md#d8-rendering](docs/02-workflow-spec.md#d8-rendering) | index.md |
+| D8.2 | [docs/02-workflow-spec.md#d8-rendering](docs/02-workflow-spec.md#d8-rendering) | docs/03-android-profile.md, docs/06-field-lessons.md, index.md |
+| D8.3 | [docs/02-workflow-spec.md#d8-rendering](docs/02-workflow-spec.md#d8-rendering) | index.md |
+| D8.4 | [docs/02-workflow-spec.md#d8-rendering](docs/02-workflow-spec.md#d8-rendering) | CHANGELOG.md, checklists/release-gate.md, docs/03-android-profile.md, index.md |
+| D8.5 | [docs/02-workflow-spec.md#d8-rendering](docs/02-workflow-spec.md#d8-rendering) | CHANGELOG.md, index.md |
+| D8.6 | [docs/02-workflow-spec.md#d8-rendering](docs/02-workflow-spec.md#d8-rendering) | docs/03-android-profile.md, index.md |
+| D9 | [CHANGELOG.md#merged](CHANGELOG.md#merged) | docs/02-workflow-spec.md, index.md |
+| D10 | [docs/02-workflow-spec.md#d10-build-machine-builds](docs/02-workflow-spec.md#d10-build-machine-builds) | CHANGELOG.md, index.md |
+| D10.1 | [docs/02-workflow-spec.md#d10-build-machine-builds](docs/02-workflow-spec.md#d10-build-machine-builds) | index.md |
+| D10.2 | [docs/02-workflow-spec.md#d10-build-machine-builds](docs/02-workflow-spec.md#d10-build-machine-builds) | index.md |
+| D10.3 | [docs/02-workflow-spec.md#d10-build-machine-builds](docs/02-workflow-spec.md#d10-build-machine-builds) | index.md |
+| D10.4 | [docs/02-workflow-spec.md#d10-build-machine-builds](docs/02-workflow-spec.md#d10-build-machine-builds) | index.md |
+| D10.5 | [docs/02-workflow-spec.md#d10-build-machine-builds](docs/02-workflow-spec.md#d10-build-machine-builds) | index.md |
+| D11 | [CHANGELOG.md#merged](CHANGELOG.md#merged) | docs/02-workflow-spec.md, index.md |
+| D12 | [docs/02-workflow-spec.md#d12-cloud-device-testing](docs/02-workflow-spec.md#d12-cloud-device-testing) | CHANGELOG.md, README.en.md, README.md, checklists/release-gate.md, docs/00-glossary.md, docs/01-team-architecture.md, docs/03-android-profile.md, docs/07-dual-track-workflow.md, docs/08-dependencies.md, docs/90-quickstart.md, index.md, templates/release-checklist.md |
+| D12.1 | [docs/02-workflow-spec.md#d12-cloud-device-testing](docs/02-workflow-spec.md#d12-cloud-device-testing) | docs/03-android-profile.md, index.md |
+| D12.2 | [docs/02-workflow-spec.md#d12-cloud-device-testing](docs/02-workflow-spec.md#d12-cloud-device-testing) | checklists/release-gate.md, index.md, templates/release-checklist.md |
+| D12.3 | [docs/02-workflow-spec.md#d12-cloud-device-testing](docs/02-workflow-spec.md#d12-cloud-device-testing) | index.md |
+| D12.4 | [docs/02-workflow-spec.md#d12-cloud-device-testing](docs/02-workflow-spec.md#d12-cloud-device-testing) | index.md |
+| D12.5 | [docs/02-workflow-spec.md#d12-cloud-device-testing](docs/02-workflow-spec.md#d12-cloud-device-testing) | index.md |
+| D13 | [docs/02-workflow-spec.md#d13-ci-split-pending-field-test](docs/02-workflow-spec.md#d13-ci-split-pending-field-test) | docs/08-dependencies.md, index.md |
+| D13.1 | [docs/02-workflow-spec.md#d13-ci-split-pending-field-test](docs/02-workflow-spec.md#d13-ci-split-pending-field-test) | index.md |
+| D13.2 | [docs/02-workflow-spec.md#d13-ci-split-pending-field-test](docs/02-workflow-spec.md#d13-ci-split-pending-field-test) | index.md |
+| D13.3 | [docs/02-workflow-spec.md#d13-ci-split-pending-field-test](docs/02-workflow-spec.md#d13-ci-split-pending-field-test) | docs/08-dependencies.md, index.md |
+| D14 | [docs/02-workflow-spec.md#d14-versions-and-changelog](docs/02-workflow-spec.md#d14-versions-and-changelog) | CHANGELOG.md, checklists/release-gate.md, docs/03-android-profile.md, index.md |
+| D14.1 | [docs/02-workflow-spec.md#d14-versions-and-changelog](docs/02-workflow-spec.md#d14-versions-and-changelog) | index.md |
+| D14.2 | [docs/02-workflow-spec.md#d14-versions-and-changelog](docs/02-workflow-spec.md#d14-versions-and-changelog) | index.md |
+| D14.3 | [docs/02-workflow-spec.md#d14-versions-and-changelog](docs/02-workflow-spec.md#d14-versions-and-changelog) | index.md |
+| D14.4 | [docs/02-workflow-spec.md#d14-versions-and-changelog](docs/02-workflow-spec.md#d14-versions-and-changelog) | index.md |
+| D14.5 | [docs/02-workflow-spec.md#d14-versions-and-changelog](docs/02-workflow-spec.md#d14-versions-and-changelog) | CHANGELOG.md, index.md |
+| D14.6 | [docs/02-workflow-spec.md#d14-versions-and-changelog](docs/02-workflow-spec.md#d14-versions-and-changelog) | index.md |
+| D15 | [docs/02-workflow-spec.md#d15-delivery](docs/02-workflow-spec.md#d15-delivery) | README.en.md, README.md, checklists/release-gate.md, docs/00-glossary.md, docs/01-team-architecture.md, docs/03-android-profile.md, docs/07-dual-track-workflow.md, docs/90-quickstart.md, index.md |
+| D15.1 | [docs/02-workflow-spec.md#d15-delivery](docs/02-workflow-spec.md#d15-delivery) | index.md |
+| D15.2 | [docs/02-workflow-spec.md#d15-delivery](docs/02-workflow-spec.md#d15-delivery) | CHANGELOG.md, index.md, templates/release-checklist.md |
+| D15.3 | [docs/02-workflow-spec.md#d15-delivery](docs/02-workflow-spec.md#d15-delivery) | index.md |
+| D15.4 | [docs/02-workflow-spec.md#d15-delivery](docs/02-workflow-spec.md#d15-delivery) | CHANGELOG.md, checklists/release-gate.md, docs/03-android-profile.md, index.md, templates/release-checklist.md |
+| D15.5 | [docs/02-workflow-spec.md#d15-delivery](docs/02-workflow-spec.md#d15-delivery) | CHANGELOG.md, docs/03-android-profile.md, index.md, templates/release-checklist.md |
+| D15.6 | [docs/02-workflow-spec.md#d15-delivery](docs/02-workflow-spec.md#d15-delivery) | index.md |
+| D16 | [docs/02-workflow-spec.md#d16-no-go-list](docs/02-workflow-spec.md#d16-no-go-list) | CHANGELOG.md, index.md |
+| D16.1 | [docs/02-workflow-spec.md#d16-no-go-list](docs/02-workflow-spec.md#d16-no-go-list) | docs/04-capabilities-and-extensions.md, index.md |
+| D16.2 | [docs/02-workflow-spec.md#d16-no-go-list](docs/02-workflow-spec.md#d16-no-go-list) | docs/03-android-profile.md, docs/05-platform-access-and-credentials.md, index.md |
+| D16.3 | [docs/02-workflow-spec.md#d16-no-go-list](docs/02-workflow-spec.md#d16-no-go-list) | index.md |
+| D16.4 | [docs/02-workflow-spec.md#d16-no-go-list](docs/02-workflow-spec.md#d16-no-go-list) | index.md |
+| D16.5 | [docs/02-workflow-spec.md#d16-no-go-list](docs/02-workflow-spec.md#d16-no-go-list) | index.md |
+| D16.6 | [docs/02-workflow-spec.md#d16-no-go-list](docs/02-workflow-spec.md#d16-no-go-list) | index.md |
+| AND1 | [docs/03-android-profile.md#and1-render-acceptance](docs/03-android-profile.md#and1-render-acceptance) | docs/06-field-lessons.md, index.md |
+| AND1.1 | [docs/03-android-profile.md#and1-render-acceptance](docs/03-android-profile.md#and1-render-acceptance) | index.md |
+| AND1.2 | [docs/03-android-profile.md#and1-render-acceptance](docs/03-android-profile.md#and1-render-acceptance) | index.md |
+| AND1.3 | [docs/03-android-profile.md#and1-render-acceptance](docs/03-android-profile.md#and1-render-acceptance) | index.md |
+| AND1.4 | [docs/03-android-profile.md#and1-render-acceptance](docs/03-android-profile.md#and1-render-acceptance) | index.md |
+| AND1.5 | [docs/03-android-profile.md#and1-render-acceptance](docs/03-android-profile.md#and1-render-acceptance) | index.md |
+| AND1.6 | [docs/03-android-profile.md#and1-render-acceptance](docs/03-android-profile.md#and1-render-acceptance) | index.md |
+| AND1.7 | [docs/03-android-profile.md#and1-render-acceptance](docs/03-android-profile.md#and1-render-acceptance) | index.md |
+| AND1.8 | [docs/03-android-profile.md#and1-render-acceptance](docs/03-android-profile.md#and1-render-acceptance) | index.md |
+| AND2 | [docs/03-android-profile.md#and2-build-cache-configuration](docs/03-android-profile.md#and2-build-cache-configuration) | docs/02-workflow-spec.md, index.md, scripts/gradle-dual-cache.md |
+| AND2.1 | [docs/03-android-profile.md#and2-build-cache-configuration](docs/03-android-profile.md#and2-build-cache-configuration) | index.md |
+| AND2.2 | [docs/03-android-profile.md#and2-build-cache-configuration](docs/03-android-profile.md#and2-build-cache-configuration) | index.md |
+| AND2.3 | [docs/03-android-profile.md#and2-build-cache-configuration](docs/03-android-profile.md#and2-build-cache-configuration) | index.md |
+| AND2.4 | [docs/03-android-profile.md#and2-build-cache-configuration](docs/03-android-profile.md#and2-build-cache-configuration) | index.md |
+| AND2.5 | [docs/03-android-profile.md#and2-build-cache-configuration](docs/03-android-profile.md#and2-build-cache-configuration) | index.md |
+| AND3 | [docs/03-android-profile.md#and3-remote-build-machine-operation](docs/03-android-profile.md#and3-remote-build-machine-operation) | docs/02-workflow-spec.md, index.md |
+| AND3.1 | [docs/03-android-profile.md#and3-remote-build-machine-operation](docs/03-android-profile.md#and3-remote-build-machine-operation) | index.md |
+| AND3.2 | [docs/03-android-profile.md#and3-remote-build-machine-operation](docs/03-android-profile.md#and3-remote-build-machine-operation) | docs/06-field-lessons.md, index.md |
+| AND3.3 | [docs/03-android-profile.md#and3-remote-build-machine-operation](docs/03-android-profile.md#and3-remote-build-machine-operation) | index.md |
+| AND3.4 | [docs/03-android-profile.md#and3-remote-build-machine-operation](docs/03-android-profile.md#and3-remote-build-machine-operation) | index.md |
+| AND3.5 | [docs/03-android-profile.md#and3-remote-build-machine-operation](docs/03-android-profile.md#and3-remote-build-machine-operation) | index.md |
+| AND4 | [docs/03-android-profile.md#and4-pre-release-smoke-round](docs/03-android-profile.md#and4-pre-release-smoke-round) | index.md |
+| AND4.1 | [docs/03-android-profile.md#and4-pre-release-smoke-round](docs/03-android-profile.md#and4-pre-release-smoke-round) | index.md |
+| AND4.2 | [docs/03-android-profile.md#and4-pre-release-smoke-round](docs/03-android-profile.md#and4-pre-release-smoke-round) | index.md |
+| AND4.3 | [docs/03-android-profile.md#and4-pre-release-smoke-round](docs/03-android-profile.md#and4-pre-release-smoke-round) | checklists/release-gate.md, index.md |
+| AND4.4 | [docs/03-android-profile.md#and4-pre-release-smoke-round](docs/03-android-profile.md#and4-pre-release-smoke-round) | index.md |
+| AND4.5 | [docs/03-android-profile.md#and4-pre-release-smoke-round](docs/03-android-profile.md#and4-pre-release-smoke-round) | checklists/release-gate.md, index.md |
+| AND5 | [docs/03-android-profile.md#and5-release-discipline](docs/03-android-profile.md#and5-release-discipline) | index.md |
+| AND5.1 | [docs/03-android-profile.md#and5-release-discipline](docs/03-android-profile.md#and5-release-discipline) | index.md |
+| AND5.2 | [docs/03-android-profile.md#and5-release-discipline](docs/03-android-profile.md#and5-release-discipline) | index.md |
+| AND5.3 | [docs/03-android-profile.md#and5-release-discipline](docs/03-android-profile.md#and5-release-discipline) | index.md |
+| AND5.4 | [docs/03-android-profile.md#and5-release-discipline](docs/03-android-profile.md#and5-release-discipline) | index.md |
+| AND5.5 | [docs/03-android-profile.md#and5-release-discipline](docs/03-android-profile.md#and5-release-discipline) | index.md |
+| C1 | [docs/04-capabilities-and-extensions.md#c1-continuous-iteration-and-release-pipeline](docs/04-capabilities-and-extensions.md#c1-continuous-iteration-and-release-pipeline) | index.md |
+| C1.1 | [docs/04-capabilities-and-extensions.md#c1-continuous-iteration-and-release-pipeline](docs/04-capabilities-and-extensions.md#c1-continuous-iteration-and-release-pipeline) | index.md |
+| C1.2 | [docs/04-capabilities-and-extensions.md#c1-continuous-iteration-and-release-pipeline](docs/04-capabilities-and-extensions.md#c1-continuous-iteration-and-release-pipeline) | index.md |
+| C2 | [docs/04-capabilities-and-extensions.md#c2-parallel-maintenance-of-multiple-projects](docs/04-capabilities-and-extensions.md#c2-parallel-maintenance-of-multiple-projects) | index.md |
+| C2.1 | [docs/04-capabilities-and-extensions.md#c2-parallel-maintenance-of-multiple-projects](docs/04-capabilities-and-extensions.md#c2-parallel-maintenance-of-multiple-projects) | index.md |
+| C2.2 | [docs/04-capabilities-and-extensions.md#c2-parallel-maintenance-of-multiple-projects](docs/04-capabilities-and-extensions.md#c2-parallel-maintenance-of-multiple-projects) | index.md |
+| C3 | [docs/04-capabilities-and-extensions.md#c3-orchestration-of-remote-compute-jobs](docs/04-capabilities-and-extensions.md#c3-orchestration-of-remote-compute-jobs) | index.md |
+| C3.1 | [docs/04-capabilities-and-extensions.md#c3-orchestration-of-remote-compute-jobs](docs/04-capabilities-and-extensions.md#c3-orchestration-of-remote-compute-jobs) | index.md |
+| C3.2 | [docs/04-capabilities-and-extensions.md#c3-orchestration-of-remote-compute-jobs](docs/04-capabilities-and-extensions.md#c3-orchestration-of-remote-compute-jobs) | docs/06-field-lessons.md, index.md |
+| C3.3 | [docs/04-capabilities-and-extensions.md#c3-orchestration-of-remote-compute-jobs](docs/04-capabilities-and-extensions.md#c3-orchestration-of-remote-compute-jobs) | index.md |
+| C3.4 | [docs/04-capabilities-and-extensions.md#c3-orchestration-of-remote-compute-jobs](docs/04-capabilities-and-extensions.md#c3-orchestration-of-remote-compute-jobs) | index.md |
+| C4 | [docs/04-capabilities-and-extensions.md#c4-content-production-collaboration](docs/04-capabilities-and-extensions.md#c4-content-production-collaboration) | index.md |
+| C4.1 | [docs/04-capabilities-and-extensions.md#c4-content-production-collaboration](docs/04-capabilities-and-extensions.md#c4-content-production-collaboration) | index.md |
+| C4.2 | [docs/04-capabilities-and-extensions.md#c4-content-production-collaboration](docs/04-capabilities-and-extensions.md#c4-content-production-collaboration) | index.md |
+| C5 | [docs/04-capabilities-and-extensions.md#c5-unattended-routine-duty](docs/04-capabilities-and-extensions.md#c5-unattended-routine-duty) | index.md |
+| C5.1 | [docs/04-capabilities-and-extensions.md#c5-unattended-routine-duty](docs/04-capabilities-and-extensions.md#c5-unattended-routine-duty) | index.md |
+| C5.2 | [docs/04-capabilities-and-extensions.md#c5-unattended-routine-duty](docs/04-capabilities-and-extensions.md#c5-unattended-routine-duty) | index.md |
+| C6 | [docs/04-capabilities-and-extensions.md#c6-additional-stack-profiles](docs/04-capabilities-and-extensions.md#c6-additional-stack-profiles) | index.md |
+| C7 | [docs/04-capabilities-and-extensions.md#c7-multiple-or-substituted-executors](docs/04-capabilities-and-extensions.md#c7-multiple-or-substituted-executors) | index.md |
+| C8 | [docs/04-capabilities-and-extensions.md#c8-role-fission](docs/04-capabilities-and-extensions.md#c8-role-fission) | index.md |
+| C9 | [docs/04-capabilities-and-extensions.md#c9-paid-tier-expansion](docs/04-capabilities-and-extensions.md#c9-paid-tier-expansion) | index.md |
+| C10 | [docs/04-capabilities-and-extensions.md#c10-deeper-automation](docs/04-capabilities-and-extensions.md#c10-deeper-automation) | index.md |
+| P1 | [docs/05-platform-access-and-credentials.md#p1-access-inventory](docs/05-platform-access-and-credentials.md#p1-access-inventory) | checklists/quota-circuit-breaker.md, docs/01-team-architecture.md, docs/08-dependencies.md, index.md |
+| P2 | [docs/05-platform-access-and-credentials.md#p2-acquisition-rules](docs/05-platform-access-and-credentials.md#p2-acquisition-rules) | index.md |
+| P2.1 | [docs/05-platform-access-and-credentials.md#p2-acquisition-rules](docs/05-platform-access-and-credentials.md#p2-acquisition-rules) | index.md |
+| P2.2 | [docs/05-platform-access-and-credentials.md#p2-acquisition-rules](docs/05-platform-access-and-credentials.md#p2-acquisition-rules) | index.md |
+| P2.3 | [docs/05-platform-access-and-credentials.md#p2-acquisition-rules](docs/05-platform-access-and-credentials.md#p2-acquisition-rules) | index.md |
+| P3 | [docs/05-platform-access-and-credentials.md#p3-storage-domains](docs/05-platform-access-and-credentials.md#p3-storage-domains) | docs/00-glossary.md, docs/01-team-architecture.md, index.md |
+| P3.1 | [docs/05-platform-access-and-credentials.md#p3-storage-domains](docs/05-platform-access-and-credentials.md#p3-storage-domains) | index.md |
+| P3.2 | [docs/05-platform-access-and-credentials.md#p3-storage-domains](docs/05-platform-access-and-credentials.md#p3-storage-domains) | index.md |
+| P3.3 | [docs/05-platform-access-and-credentials.md#p3-storage-domains](docs/05-platform-access-and-credentials.md#p3-storage-domains) | index.md |
+| P3.4 | [docs/05-platform-access-and-credentials.md#p3-storage-domains](docs/05-platform-access-and-credentials.md#p3-storage-domains) | index.md |
+| P4 | [docs/05-platform-access-and-credentials.md#p4-storage-rationale](docs/05-platform-access-and-credentials.md#p4-storage-rationale) | docs/01-team-architecture.md, index.md |
+| P4.1 | [docs/05-platform-access-and-credentials.md#p4-storage-rationale](docs/05-platform-access-and-credentials.md#p4-storage-rationale) | index.md |
+| P4.2 | [docs/05-platform-access-and-credentials.md#p4-storage-rationale](docs/05-platform-access-and-credentials.md#p4-storage-rationale) | index.md |
+| P4.3 | [docs/05-platform-access-and-credentials.md#p4-storage-rationale](docs/05-platform-access-and-credentials.md#p4-storage-rationale) | index.md |
+| P4.4 | [docs/05-platform-access-and-credentials.md#p4-storage-rationale](docs/05-platform-access-and-credentials.md#p4-storage-rationale) | index.md |
+| P5 | [docs/05-platform-access-and-credentials.md#p5-handling-prohibitions](docs/05-platform-access-and-credentials.md#p5-handling-prohibitions) | index.md |
+| P5.1 | [docs/05-platform-access-and-credentials.md#p5-handling-prohibitions](docs/05-platform-access-and-credentials.md#p5-handling-prohibitions) | index.md |
+| P5.2 | [docs/05-platform-access-and-credentials.md#p5-handling-prohibitions](docs/05-platform-access-and-credentials.md#p5-handling-prohibitions) | index.md |
+| P5.3 | [docs/05-platform-access-and-credentials.md#p5-handling-prohibitions](docs/05-platform-access-and-credentials.md#p5-handling-prohibitions) | docs/06-field-lessons.md, index.md |
+| P5.4 | [docs/05-platform-access-and-credentials.md#p5-handling-prohibitions](docs/05-platform-access-and-credentials.md#p5-handling-prohibitions) | index.md |
+| P6 | [docs/05-platform-access-and-credentials.md#p6-maintenance-notes](docs/05-platform-access-and-credentials.md#p6-maintenance-notes) | index.md |
+| P6.1 | [docs/05-platform-access-and-credentials.md#p6-maintenance-notes](docs/05-platform-access-and-credentials.md#p6-maintenance-notes) | index.md |
+| P6.2 | [docs/05-platform-access-and-credentials.md#p6-maintenance-notes](docs/05-platform-access-and-credentials.md#p6-maintenance-notes) | index.md |
+| P6.3 | [docs/05-platform-access-and-credentials.md#p6-maintenance-notes](docs/05-platform-access-and-credentials.md#p6-maintenance-notes) | index.md |
+| P6.4 | [docs/05-platform-access-and-credentials.md#p6-maintenance-notes](docs/05-platform-access-and-credentials.md#p6-maintenance-notes) | index.md |
+| P6.5 | [docs/05-platform-access-and-credentials.md#p6-maintenance-notes](docs/05-platform-access-and-credentials.md#p6-maintenance-notes) | index.md |
+| L1 | [docs/06-field-lessons.md#l1-status-probes-are-not-evidence](docs/06-field-lessons.md#l1-status-probes-are-not-evidence) | index.md |
+| L2 | [docs/06-field-lessons.md#l2-failed-session-billing](docs/06-field-lessons.md#l2-failed-session-billing) | docs/02-workflow-spec.md, docs/04-capabilities-and-extensions.md, docs/08-dependencies.md, index.md |
+| L3 | [docs/06-field-lessons.md#l3-delete-and-query-errors-are-not-evidence](docs/06-field-lessons.md#l3-delete-and-query-errors-are-not-evidence) | index.md |
+| L4 | [docs/06-field-lessons.md#l4-acceptance-is-not-execution](docs/06-field-lessons.md#l4-acceptance-is-not-execution) | docs/04-capabilities-and-extensions.md, index.md |
+| L5 | [docs/06-field-lessons.md#l5-verify-every-stream-of-a-media-deliverable](docs/06-field-lessons.md#l5-verify-every-stream-of-a-media-deliverable) | index.md |
+| L6 | [docs/06-field-lessons.md#l6-long-random-string-transcription](docs/06-field-lessons.md#l6-long-random-string-transcription) | docs/05-platform-access-and-credentials.md, index.md |
+| L7 | [docs/06-field-lessons.md#l7-nested-lock-deadlock](docs/06-field-lessons.md#l7-nested-lock-deadlock) | docs/03-android-profile.md, index.md |
+| L8 | [docs/06-field-lessons.md#l8-preview-provenance](docs/06-field-lessons.md#l8-preview-provenance) | index.md |
