@@ -169,7 +169,7 @@ This clause merges build caching and build orchestration (formerly D10 and D11).
 - D10.2 **Keepalive.** Hosted Build Machines sleep when idle. While the pipeline runs, the machine MUST be kept awake by periodic activity (at least every 10 minutes).
 - D10.3 **Serialization.** Heavy Jobs queue first-in-first-out under the [Mutual-Exclusion Lock](00-glossary.md#infrastructure-and-rules) (see [scripts/heavy-lock.sh](../scripts/heavy-lock.sh)): rendering, builds, and heavy Executor work share one queue.
 - D10.4 **Checkpoints.** Long jobs MUST carry per-batch checkpoints; a job cut off by host cooling resumes from the last checkpoint, not from zero.
-- D10.5 At the end of a job, daemons MUST be stopped and temporary files removed. Dependency caches are exempt from cleanup (see also [AND2](../docs/03-android-profile.md#and2-build-cache-configuration) and [AND3](../docs/03-android-profile.md#and3-remote-build-machine-operation)).
+- D10.5 At the end of a job, daemons MUST be stopped and temporary files removed. Dependency caches are exempt from cleanup (see also [AND2](03-android-profile.md#and2-build-cache-configuration) and [AND3](03-android-profile.md#and3-remote-build-machine-operation)).
 
 ## D11 Merged into D10
 
