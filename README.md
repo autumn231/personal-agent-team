@@ -35,7 +35,7 @@
 
 ## 这套体系是什么
 
-本手册面向独立开发者与 2–5 人小团队。正文文档为英文（主要读者为 agent），本页为中文导览。
+本手册面向独立开发者与 2–5 人小团队。正文文档为英文（主要读者为 agent），本页为中文导览。第一次接触请先看[快速上手](docs/90-quickstart.md)：两小时跑通第一个完整周期。
 
 | 角色 | 担任者 | 职责 |
 |---|---|---|
@@ -67,7 +67,7 @@ flowchart LR
 体系运行在两个环境上：
 
 - **办公室（经理环境）**：订阅自带的临时沙箱，只承载协调、拆包、审查与调度，不跑构建。
-- **工作机（构建机）**：租用的云端开发机，承载构建、签名、执行者会话与长任务；现行参考配置为 InstaBox 一台，4 核 CPU、8 GB 内存（截至写作时）。见 [环境拓扑](docs/01-team-architecture.md#a9-environment-topology)（英文）。
+- **工作机（构建机）**：租用的云端开发机，承载构建、签名、执行者会话与长任务；现行参考配置为 InstaBox 一台，4 vCPU、8 GB 内存（截至写作时）。见 [环境拓扑](docs/01-team-architecture.md#a9-environment-topology)（英文）。
 
 成本结构：经理与执行者均为订阅制 AI 工具；构建、算力、真机测试、代码托管与备份优先使用各平台免费额度。流水线本身除一份主流 AI 订阅外无额外支出。真人职责仅两项：拍板与终验。
 
@@ -87,7 +87,7 @@ flowchart LR
 - **云真机测试**：Firebase Test Lab，发版前在真实设备上执行冒烟轮次。
 - **边缘托管**：EdgeOne Pages，发布 Web 项目。
 - **云存储备份**：Google Drive，工作区定时镜像同步。
-- **通知通道**：消息推送服务，向老板送达交付与拍板通知（服务商不具名）。
+- **通知通道**：即时消息推送服务，向老板送达交付与拍板通知（服务商不具名）。
 - **平台服务与文档**：Cloudflare，官方文档检索与经 API 管理平台资源。
 - **内容生产**：NotebookLM，基于来源的笔记本；其 API 能力面不完整，API 之外的功能走网页端或不用。
 - **网页检索**：Parallel，经官方托管 MCP 做搜索、抓取与类型化决策；匿名档接入，无凭证。
@@ -107,9 +107,9 @@ flowchart LR
 - **任务包契约（D3）**：每份任务包含目标与验收口径、定义点、引用点、受影响测试、禁区与提交要求；执行者在实现路径上自主，红线只约束结果。
 - **额度熔断（D4）**：在开工前、切会话与整单收尾三个必查点读取官方用量；触及阈值即按规定限制或停工，并写状态摘要。
 - **模型分档（D1）**：默认中档（Tier-Mid）；执行者啃不动时可自升一档，并在汇报里提一句；更高档位仅老板点名时使用。
-- **分级验证（D6）**：开发中只跑受影响测试；全量仅在整单收尾与发版前各跑一次。
+- **分级验证（D6）**：开发中只跑受影响测试；全量仅在整单收尾与发版前各跑一次；验收以书面验证记录为准，不认执行者自报。
 - **先渲染后编包（D8）**：界面改动先以真实代码渲染预览，按改动大小分级确认后才打包；手绘示意图不得充当预览。
-- **真机验收（D15）**：大版附验收清单，在真实设备上逐条执行；合线与发版解耦——经理验收通过即合入主线，真机验收门禁正式发版。
+- **交付（D15）**：大版附验收清单，在真实设备上逐条执行；合线与发版解耦——经理验收通过即合入主线，真机验收门禁正式发版。
 
 完整规范见 [开发工作流规范](docs/02-workflow-spec.md)（英文），Android 实现层见 [Android 技术栈包](docs/03-android-profile.md)（英文）。
 
@@ -119,8 +119,8 @@ flowchart LR
 
 | 目录 | 内容 |
 |---|---|
-| `docs/` | [术语表](docs/00-glossary.md)、[团队架构](docs/01-team-architecture.md)、[工作流规范](docs/02-workflow-spec.md)、[Android 技术栈包](docs/03-android-profile.md)、[能力与拓展](docs/04-capabilities-and-extensions.md)、[平台接入与凭证](docs/05-platform-access-and-credentials.md)、[实测经验与教训](docs/06-field-lessons.md)、[双流程（席位与成本模式）](docs/07-dual-track-workflow.md)、[依赖清单（额度与到期日单一来源）](docs/08-dependencies.md)、[快速上手（两小时跑通第一个周期）](docs/90-quickstart.md)（均为英文）；根目录另有 [更新日志](CHANGELOG.md) 与 [交叉引用索引](index.md) |
-| `templates/` | [任务包](templates/task-package.md)、[交接摘要](templates/session-handoff.md)、[验收记录](templates/verification-record.md)、[常开规则范本](templates/always-on-rules.md)、[发版交付与验收清单](templates/release-checklist.md)（均为英文） |
+| `docs/` | [术语表](docs/00-glossary.md)、[团队架构](docs/01-team-architecture.md)、[工作流规范](docs/02-workflow-spec.md)、[Android 技术栈包](docs/03-android-profile.md)、[能力与拓展](docs/04-capabilities-and-extensions.md)、[平台接入与凭证](docs/05-platform-access-and-credentials.md)、[实测经验与教训](docs/06-field-lessons.md)、[双流程（席位与成本模式）](docs/07-dual-track-workflow.md)、[依赖清单（额度与到期日单一来源）](docs/08-dependencies.md)、[快速上手（两小时跑通第一个周期）](docs/90-quickstart.md)（均为英文）；根目录另有 [更新日志](CHANGELOG.md) 与 [交叉引用索引](index.md)（按条款号查定义与引用关系） |
+| `templates/` | [任务包](templates/task-package.md)、[交接摘要](templates/session-handoff.md)、[验证记录](templates/verification-record.md)、[常开规则范本](templates/always-on-rules.md)、[发版交付与验收清单](templates/release-checklist.md)（均为英文） |
 | `checklists/` | [额度熔断清单](checklists/quota-circuit-breaker.md)、[发版门禁](checklists/release-gate.md)、[规则瘦身复核](checklists/rules-pruning.md)（均为英文） |
 | `scripts/` | [重型任务互斥锁](scripts/heavy-lock.sh)、[Gradle 双缓存](scripts/gradle-dual-cache.md)、[云真机冒烟](scripts/testlab-smoke.sh)、[用量快照钩子](scripts/usage-snapshot-hook.sh) |
 
@@ -132,8 +132,8 @@ flowchart LR
 2. **定四角色与时序**：老板只拍板与终验，经理只拆包与验收，执行者只按任务包落地，协作者按需接入。见 [团队架构](docs/01-team-architecture.md)（英文）。
 3. **先落三条纪律**：任务包契约（D3）、额度熔断（D4）与交付纪律（D15）先行，其余机制随后补齐。见 [开发工作流规范](docs/02-workflow-spec.md)（英文）。
 4. **按需接协作者**：先接代码托管与通知通道；算力、云真机测试与备份按项目需要逐个接入，凭证按存放域分置。见 [平台接入与凭证](docs/05-platform-access-and-credentials.md)（英文）。
-5. **先跑通一个小项目**：以一个完整版本周期（拍板 → 拆包 → 落地 → 验收 → 终验）验证分工与门禁，再扩大到多项目并行。见 [已验证能力](docs/04-capabilities-and-extensions.md#proven-capabilities)（英文）。
-6. **发版走门禁**：界面改动先渲染预览；云真机冒烟按 D12 的强制情形执行；大版在真机上执行验收清单。见 [发版门禁](checklists/release-gate.md)（英文）。
+5. **先跑通一个小项目**：以一个完整版本周期（拍板 → 拆包 → 落地 → 验收 → 终验）验证分工与门禁，再扩大到多项目并行。见 [已验证能力](docs/04-capabilities-and-extensions.md#proven-capabilities)（英文）。第一个周期的具体走法见[快速上手](docs/90-quickstart.md)。
+6. **发版走门禁**：界面改动先渲染预览；云真机冒烟按 [D12](docs/02-workflow-spec.md#d12-cloud-device-testing) 的强制情形执行；大版在真机上执行验收清单。见 [发版门禁](checklists/release-gate.md)（英文）。
 
 ---
 
