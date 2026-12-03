@@ -2,6 +2,37 @@
 
 All notable changes to this playbook are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); entries are dated rather than versioned, matching how the playbook itself is maintained.
 
+## [2026-12-03] — Consistency and polish pass
+
+A post-publication consistency pass over the whole corpus: the two READMEs re-aligned, clause cross-references corrected against their targets, and the tooling taught to check what the documents claim it checks.
+
+### Added
+
+- **Architecture clauses under reference checking**: the checker (scripts/check-references.py) now covers the A series of [docs/01](docs/01-team-architecture.md) alongside the D, AND, C, P, and L series; the generated [index](index.md) includes them, and both scripts answer `--help`.
+- **Body-section validation**: scripts/validate-dispatch.py now verifies that a Task Package carries its numbered body sections (all six for the Full tier; sections 1, 4, and 5 for the Lite tier), not only its front matter.
+- **Filled verification-record example** in [templates/verification-record.md](templates/verification-record.md), and the optional `rework_summary` field (D6.4) in [templates/session-handoff.md](templates/session-handoff.md).
+
+### Fixed
+
+- **README alignment**: the English README's D1 entry again states that tiers above Tier-High require the Boss's naming; both READMEs' opening sections carry the same information set; the Quickstart is linked from the opening section and the adoption steps of both READMEs.
+- **Clause cross-references**: A3.3 defers to the graded confirmation of D8.4; D10.1 states configuration-cache compatibility per task, matching AND2.3; A5 and AND4.3 hold the retest reserve of D12.3; the Glossary's Smoke Round and Model Tier definitions match D12.1 and the tier set of D1; L4 names its codifying clause (C3.4).
+- **Templates**: the Task Package template now says to copy the whole file including its front matter, states that the front matter governs on conflict, and gives section 4 its own verification-command line.
+- **Scripts**: heavy-lock.sh refuses a nested invocation instead of deadlocking silently; testlab-smoke.sh and usage-snapshot-hook.sh fail with a clear message when their placeholders are unfilled.
+
+## [2026-12-03] — Documentation engineering pack
+
+The published playbook gained its documentation tooling: machine-checked references, a generated index, and the templates' machine-checkable forms.
+
+### Added
+
+- **Reference-integrity checking** (scripts/check-references.py): local links, heading anchors, and clause-ID citations are verified across the corpus; CI runs the check on every push and regenerates the [cross-reference index](index.md).
+- **Verification record as an acceptance requirement** (A3.2, D6.7): acceptance MUST cite a written verification record; no record, no acceptance.
+- **Task Package schema**: the front-matter form of [templates/task-package.md](templates/task-package.md), validated before dispatch by scripts/validate-dispatch.py.
+- **Single source for platform figures** ([docs/08](docs/08-dependencies.md)): free-tier allowances, expiries, and evaluation deadlines live in that table only; other documents state the rule and point there.
+- **Quickstart** ([docs/90](docs/90-quickstart.md)): the two-hour on-ramp — the minimum set (D3, D4, D15) and the first full cycle.
+- **Current product mapping** ([docs/00](docs/00-glossary.md)): the abstract Model Tiers are mapped to the Executor products and effort levels currently in use; the mapping is informative, the Tier names normative.
+- **Codified-in backlinks** in the field lessons ([docs/06](docs/06-field-lessons.md)): each lesson names the clause that codifies its rule.
+
 ## [2026-12-03] — Post-audit simplification
 
 Two full workflow audits (thirteen optimizations, thirteen small-team simplifications), three adoptions from an external fresh-context review methodology, and a seven-item spec slimming were folded into the spec in a single revision. The Workflow Spec is rewritten; clause numbering D0–D16 is unchanged, and merged clauses leave placeholders instead of renumbering.
@@ -11,7 +42,7 @@ Two full workflow audits (thirteen optimizations, thirteen small-team simplifica
 - **Dual-track workflow** ([docs/07](docs/07-dual-track-workflow.md)): the routine track (metered seats closed by default, three named call-outs) and the surge track (metered seats buy the ceiling only; goal, time box, and cost cap fixed before start; alarm at 70% of the cap; at the cap the run falls back to the routine track; three-line retrospectives). The current metered-seat provider is named in that document; seats remain pluggable.
 - **Spec review before packaging** (D3.1): architecture-level specifications are cold-reviewed by a fresh-context reviewer agent before a Task Package is written.
 - **Lite package tier** (D3.2): routine changes carry a three-part Lite Task Package; the six-part Full tier is mandatory for cross-module work, public-contract changes, and new features.
-- **Pre-authorized rescue calls** (07, routine track): a single rescue call at or below a small ceiling may be released by the Manager directly and reported after the fact.
+- **Pre-authorized rescue calls** (07, routine track): a single rescue call at or below a small pre-authorized ceiling (a standing figure the Boss fixes in advance in the Always-on Rules) may be released by the Manager directly and reported after the fact.
 - **Drift report** (D14.5): a documentation-versus-code drift check is part of the pre-release gate.
 - **Graded render confirmation** (D8.4): micro changes are self-checked by the Manager and packaged directly; medium changes render both themes for Boss confirmation; large or new screens require Boss approval before packaging. The Executor self-checks its own render images for one round (D8.5).
 - **Pending field tests** (02, Appendix A): unverified items moved out of the normative text into a single appendix.
@@ -29,9 +60,4 @@ Two full workflow audits (thirteen optimizations, thirteen small-team simplifica
 - **Merge decoupled from release** (D15.4): merge and a pre-release tag follow Manager acceptance; Boss real-device acceptance gates the formal release only. High-risk changes are the exception (D15.5).
 - **Changelog rule** (D14): the changelog is auto-drafted from commit history as its base text; the Manager hand-polishes major releases only. The rule now applies to all projects (a former single-project pilot limitation is removed).
 - **No-Go List split in two** (D16): hard red lines still require the full decision procedure; engineering preferences may be broken once by the Manager with a stated reason, single-use.
-
-### Merged
-
-- D5 (Quota Circuit Breakers) into D4 (Quota Discipline).
-- D9 (Render Acceptance) into D8 (Rendering).
-- D11 (build orchestration) into D10 (Build-Machine Builds).
+- D5 (Quota Circuit Breakers) merged into D4 (Quota Discipline); D9 (Render Acceptance) merged into D8 (Rendering); D11 (build orchestration) merged into D10 (Build-Machine Builds). The merged numbers are retained as placeholders and MUST NOT be reused.
