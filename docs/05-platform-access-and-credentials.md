@@ -17,7 +17,9 @@ Acquisition paths are console or settings-page procedures, stated as of writing;
 | Capability | Credential Type | Acquisition | Storage Domain | Free-Tier Notes | Official Documentation |
 |---|---|---|---|---|---|
 | AI subscription tools (Manager, Executor) | Subscription account, OAuth sign-in | Sign in inside the tool with the subscription account (e.g., a Google account for Antigravity); no API key is issued | OAuth token cache at the point of use; the storage domain is assigned by the host machine (see P3.4) | Governed by the subscription plan; quota read via the tool's usage command (see [D4](02-workflow-spec.md#d4-quota-discipline)) | [Google Antigravity Documentation](https://antigravity.google/docs/features) |
-| Build Machine access (e.g., InstaBox) | SSH key pair | Key pair generated on the connecting machine; the public key is registered in the provider account or the instance configuration | Private key held at the point of use only | Rented cloud development machine; long-term online, sleeps when idle; builds, signing, and long jobs execute on this machine | [InstaBox](https://instabox.sh/) |
+| Build Machine access (e.g., InstaBox) | SSH key pair | Key pair generated on the connecting machine; the public key is registered in the provider account or the instance configuration | Private key held at the point of use only | Free-tier cloud development machine; long-term online, sleeps when idle; builds, signing, and long jobs execute on this machine | [InstaBox](https://instabox.sh/) |
+| Editing Node access | SSH key pair | Key pair generated on the connecting machine; the public key is registered in the instance configuration | Private key held by the Manager at the point of use only | Free-tier sandbox server; video rendering only; no credentials are stored on the node | N/A |
+| Rendering Node access | Platform-issued access credential | Issued by the platform; shown in the instance panel | Held by the Manager at the point of use only; never written to any node | Free-tier container; 3D rendering only; no credentials are stored on the node | N/A |
 | Code hosting (e.g., GitHub) | OAuth authorization, or personal access token | OAuth flow in the connector setup; or GitHub Settings → Developer settings → Personal access tokens → Generate new token | Credential Vault | Free private repositories and a monthly CI allowance (figures: see [08 Dependencies](08-dependencies.md)) | [GitHub Docs: Managing your personal access tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) |
 | Remote compute (e.g., Kaggle) | API token file | Account page → Settings → API → Create New Token; the platform downloads a credentials file (kaggle.json) containing the username and key | Credential Vault | Weekly GPU and TPU allowances, resetting on a weekly cycle (figures: see [08 Dependencies](08-dependencies.md)) | [Kaggle API Documentation](https://www.kaggle.com/docs/api) |
 | Remote compute, fallback (e.g., Google Colab) | OAuth authorization | Sign in to the notebook environment with a Google account; authorization is completed in the browser | Build-Machine-Only (OAuth token cache) | Free tier available; available on demand, currently idle | [Google Colab](https://colab.research.google.com/) |
@@ -40,12 +42,13 @@ Acquisition paths are console or settings-page procedures, stated as of writing;
 
 ## P3 Storage Domains
 
-Exactly two storage domains exist. Every credential is assigned to exactly one domain at acquisition time.
+Exactly two storage domains exist. Every credential is assigned to exactly one domain at acquisition time. The Editing Node and the Rendering Node are zero-credential spokes: no credential of either domain is stored on them (see [A9.7](01-team-architecture.md#a9-environment-topology)).
 
 - P3.1 **Credential Vault** (Manager-side secure store). Contents: coordination-class credentials only — code hosting tokens, notification tokens, edge hosting tokens, and the API tokens of compute platforms that the Manager calls directly for orchestration and quota reads.
 - P3.2 **Build-Machine-Only**. Contents: signing keys and release keystores; runtime tokens consumed by tools executing on the Build Machine (e.g., metered compute tokens); OAuth token caches of tools running on the Build Machine; service account key files used by test tooling on the Build Machine.
-- P3.3 A Build-Machine-Only credential MUST NOT be copied to the Credential Vault, to the Manager Environment, to any repository, or to any backup. A Credential Vault credential MUST NOT be written into a repository or a backup.
+- P3.3 A Build-Machine-Only credential MUST NOT be copied to the Credential Vault, to the Manager Environment, or to any repository, and MUST NOT be included in any routine backup (such as a scheduled mirror sync) in plaintext. A Credential Vault credential MUST NOT be written into a repository or a routine backup. The sole exception to this clause is the encrypted disaster-recovery archive of P3.5.
 - P3.4 Runtime OAuth token caches are assigned by the machine that hosts the tool. A cache on the Build Machine is a Build-Machine-Only credential (see P3.2). A cache in the Manager Environment belongs to the Credential Vault domain. A cache MUST NOT be copied between machines.
+- P3.5 **Encrypted disaster-recovery backup.** For disaster recovery only, credential material — including signing material — MAY be archived in an AES-256 encrypted backup. The encryption passphrase is held exclusively by the Boss; neither the Manager nor the Executor holds it. Whenever a credential is added, rotated, or revoked, the archive MUST be regenerated so that stale copies do not drift. This playbook states the encryption and custody principle only: file inventories, copy counts, archive filenames, and storage locations are operational secrets and MUST NOT be documented in this repository.
 
 ## P4 Storage Rationale
 
@@ -53,7 +56,7 @@ Rationale, stated as rules of placement:
 
 - P4.1 Credentials are stored at the point of use. Builds, signing, and long-running jobs execute on the Build Machine; their credentials reside there and nowhere else.
 - P4.2 The Manager Environment is a temporary sandbox with constrained storage and compute. It holds no build capability; therefore it holds no build credentials.
-- P4.3 A signing key that leaves the Build Machine enlarges the leak surface with no operational benefit. Export is prohibited regardless of destination (see [D16.2](02-workflow-spec.md#d16-no-go-list)).
+- P4.3 A signing key that leaves the Build Machine in plaintext enlarges the leak surface with no operational benefit. Plaintext export is prohibited regardless of destination (see [D16.2](02-workflow-spec.md#d16-no-go-list)); the sole exception is the encrypted disaster-recovery archive of P3.5.
 - P4.4 Separation limits blast radius: compromise of the coordination domain exposes no signing material; compromise of the Build Machine exposes no coordination tokens beyond the tools running there.
 
 ## P5 Handling Prohibitions

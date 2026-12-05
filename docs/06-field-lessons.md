@@ -43,7 +43,7 @@ Each lesson follows a fixed format: **Phenomenon** (with the recognizable featur
 - **Phenomenon.** A media container's format-level duration reflects the primary stream (video). A truncated secondary stream (audio) is masked: the format duration reads as full length while the audio stream ends early. Observed case: the format duration read as full length while the audio stream ended far earlier than the video stream.
 - **Determination.** Probe every stream individually (e.g., `ffprobe` per-stream `duration` fields) and compare each against the expected duration.
 - **Rule.** A media deliverable MUST NOT be delivered until every stream's duration has been checked. A format-level duration check alone is non-conforming.
-- **Codified in:** —
+- **Codified in:** C4.3
 
 ## L6 Long Random String Transcription
 

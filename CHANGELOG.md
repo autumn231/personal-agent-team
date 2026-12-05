@@ -2,6 +2,38 @@
 
 All notable changes to this playbook are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); entries are dated rather than versioned, matching how the playbook itself is maintained.
 
+## [2026-12-05] — Four-node topology, media pipelines, encrypted disaster recovery
+
+The pipeline outgrew its two-environment shape: video and 3D production gained dedicated free-tier nodes, the credential backup policy gained an encrypted disaster-recovery path, and the Executor's skill inventory gained a parking mechanism. A factual correction is included: the reference Build Machine runs on a free-tier instance, and earlier "rented / paid rental" wording is corrected wherever it appeared.
+
+### Added
+
+- **Four-node star topology** ([A9](docs/01-team-architecture.md#a9-environment-topology), A9.7, A9.8): the Manager Environment is the sole hub; the Build Machine, the Editing Node (video), and the Rendering Node (3D) are spokes that never connect to each other. The Single-Copy Rule (A9.8) fixes one canonical copy per artifact class; render spokes are zero-credential nodes.
+- **Video and 3D pipeline gates** ([C4.3](docs/04-capabilities-and-extensions.md#c43-code-driven-video-pipeline), [C4.4](docs/04-capabilities-and-extensions.md#c44-3d-modeling-and-rendering-pipeline)): fixed acceptance-gate sequences for code-driven video (storyboard → stills → full render → frame sampling and per-stream verification) and for 3D (specification → evaluation self-check → low-sample form render → full render → image review), with the Executor authoring all production code and the Manager relaying and accepting.
+- **Skill parking** ([D7.5](docs/02-workflow-spec.md#d7-always-on-rules-budget)): low-frequency, specialized, or superseded Executor skills move to a parking directory with a manifest of reactivation triggers; a pruning-checklist item covers the review.
+- **Encrypted disaster-recovery backup** ([P3.5](docs/05-platform-access-and-credentials.md#p3-storage-domains)): credential material, including signing material, may be archived in an AES-256 encrypted backup whose passphrase the Boss holds alone; inventories, copy counts, and locations are operational secrets and are not documented.
+- **Adoption and rejection criteria** ([A6.3](docs/01-team-architecture.md#a6-collaborator-onboarding-rules)): a new tool, model, or skill pack is rejected when it duplicates a verified chain, cannot be verified as a real artifact from real inputs, or inflates the rule, skill, or context budgets. Candidates are not named in the playbook.
+- **Asset manifest** ([D3.8](docs/02-workflow-spec.md#d3-task-package-contract)): cross-node media and 3D Task Packages attach an asset manifest (relative paths plus format specifications); raw media originals never reside on the Build Machine.
+- **Worker-node access rows** ([P1](docs/05-platform-access-and-credentials.md#p1-access-inventory)) and dependency rows ([docs/08](docs/08-dependencies.md)) for the two new nodes.
+
+### Changed
+
+- **Build hosting is free tier**: the reference Build Machine is a free-tier instance. "Rented" and "paid rental" wording in both READMEs, [docs/01](docs/01-team-architecture.md), [docs/05](docs/05-platform-access-and-credentials.md), and [docs/08](docs/08-dependencies.md) is corrected; the low-cost structure (one AI subscription, everything else free tier) now reads consistently across the corpus.
+- **Deterministic self-checks extended** ([D6.3](docs/02-workflow-spec.md#d6-tiered-verification)): media and 3D handoffs require the stack's local deterministic self-checks plus the reproducible render command and checkpoints before the Manager relays the job.
+- **Credential-export prohibitions narrowed to plaintext** ([P3.3](docs/05-platform-access-and-credentials.md#p3-storage-domains), [P4.3](docs/05-platform-access-and-credentials.md#p4-storage-rationale), [D16.2](docs/02-workflow-spec.md#d16-no-go-list), [AND3.5](docs/03-android-profile.md#and3-remote-build-machine-operation), [templates/always-on-rules.md](templates/always-on-rules.md)): routine backups and repositories remain absolutely closed to plaintext credentials; the encrypted archive of P3.5 is the single stated exception.
+- **Role definitions extended** ([docs/00](docs/00-glossary.md), [docs/01](docs/01-team-architecture.md)): the Manager's relay and visual-acceptance duties and the Executor's media remit are stated; the Glossary gains Editing Node, Rendering Node, Single-Copy Rule, and Skill Parking.
+
+### Fixed
+
+- **[L5](docs/06-field-lessons.md#l5-verify-every-stream-of-a-media-deliverable) names its codifying clause** (C4.3); previously unrecorded.
+- **[docs/07](docs/07-dual-track-workflow.md) wording** aligned with the README ("Pluggable capabilities").
+
+## [2026-12-04] — Rescue trigger unified
+
+### Changed
+
+- **Routine-track rescue trigger** ([docs/07](docs/07-dual-track-workflow.md)): the wording is unified across the corpus — a metered rescue seat on the routine track engages when the same root cause has failed twice.
+
 ## [2026-12-03] — Consistency and polish pass
 
 A post-publication consistency pass over the whole corpus: the two READMEs re-aligned, clause cross-references corrected against their targets, and the tooling taught to check what the documents claim it checks.

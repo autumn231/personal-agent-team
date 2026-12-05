@@ -36,6 +36,19 @@ Long-running jobs (e.g., GPU training, inference) run under four rule groups:
 - C4.1 Non-code output follows the same division of labor: the Manager decomposes structure and source materials; the Executor produces the draft; the Manager reviews; the Boss gives final approval.
 - C4.2 Acceptance criteria for content replace tests with fact-checking and form review; all other gates are unchanged.
 
+### C4.3 Code-Driven Video Pipeline
+
+- C4.3.1 Division of labor: the Executor authors the video project (the reference implementation is a Remotion project) and the compositing scripts, and completes local deterministic self-checks (e.g., type checking) before handoff, attaching the render command and checkpoints (see [D6.3](02-workflow-spec.md#d6-tiered-verification)). The Manager reviews, relays the job through the Manager Environment to the [Editing Node](00-glossary.md#infrastructure-and-rules), and accepts by frame sampling.
+- C4.3.2 Node and asset boundaries: video rendering toolchains (headless browsers, media compositing tools) are NOT installed on the Build Machine, and raw media originals MUST NOT reside there. Originals are canonical in the Manager Environment and reach the Editing Node per job, listed in the Task Package's asset manifest (see [D3.8](02-workflow-spec.md#d3-task-package-contract) and [A9.8](01-team-architecture.md#a9-environment-topology)).
+- C4.3.3 Acceptance gates, in order: storyboard confirmation by the Boss → keyframe still review (stills are produced on the Editing Node) → full render → frame sampling and per-stream verification of the final media (see [L5](06-field-lessons.md#l5-verify-every-stream-of-a-media-deliverable)).
+
+### C4.4 3D Modeling and Rendering Pipeline
+
+- C4.4.1 Tool relay: modeling runs in a headless parametric modeling engine (the reference implementation is Forma, a Rust engine that evaluates modeling code to watertight meshes in milliseconds) and exports an interchange model (.glb). Lighting, materials, and camera work and the final render run in a headless 3D suite (the reference implementation is Blender) on the [Rendering Node](00-glossary.md#infrastructure-and-rules).
+- C4.4.2 Division of labor: the Executor authors the modeling code and the render scripts and completes local deterministic self-checks (evaluation reports, script syntax checks) before handoff, attaching the render command and checkpoints. The Manager relays the job to the Rendering Node and accepts by image review.
+- C4.4.3 The pipeline skill is maintained in two copies with identical normative content — one for the Manager, one for the Executor. The Executor's copy omits the cross-node transfer commands, which are the Manager's alone.
+- C4.4.4 Acceptance gates, in order: specification confirmation → evaluation-report self-check → low-sample form render → full render → image review.
+
 ### C5 Unattended Routine Duty
 
 - C5.1 Routine work runs unattended under a silence-by-default rule: scheduled inspections; state monitoring that reports on change and stays silent on no-change; incremental backups by scheduled mirroring (silent on success, alarm on failure); quota bookkeeping by snapshot after each use.

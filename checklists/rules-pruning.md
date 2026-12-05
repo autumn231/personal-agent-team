@@ -23,6 +23,7 @@
 - [ ] Procedural or tutorial content in the Always-on Rules → moved to an On-Demand Rules file
 - [ ] Historical rationale in the Always-on Rules → deleted; the Always-on Rules state current requirements only
 - [ ] Rules that have never fired → demoted to an On-Demand Rules file or deleted
+- [ ] Executor skills that have gone low-frequency, specialized, or superseded → moved to the parking directory, each with its reactivation trigger recorded in the parking manifest ([D7.5](../docs/02-workflow-spec.md#d7-always-on-rules-budget))
 
 ### Addition Gate
 

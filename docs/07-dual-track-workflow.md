@@ -58,7 +58,7 @@ Principle: the subscription pool carries the main production; metered seats buy 
 
 ## Current Metered-Seat Provider
 
-All metered seats are currently supplied by **Haoyong API (hhyapi.cc)**, a relay offering OpenAI-compatible and Anthropic-native endpoints. This is a current choice, not a structural dependency: seats are pluggable by design — replacing the provider changes connection configuration and credential storage only, and no clause of the workflow changes (see *Capabilities are pluggable* in the README).
+All metered seats are currently supplied by **Haoyong API (hhyapi.cc)**, a relay offering OpenAI-compatible and Anthropic-native endpoints. This is a current choice, not a structural dependency: seats are pluggable by design — replacing the provider changes connection configuration and credential storage only, and no clause of the workflow changes (see *Pluggable capabilities* in the README).
 
 Current selection under [D1.5](02-workflow-spec.md#d1-model-tiering): one model family bundled in the Executor's own subscription is not used inside the Executor, because its bundled quota is too small to be useful; the same family is called through the metered seats above instead.
 

@@ -14,7 +14,7 @@
 
 ## Highlights
 
-- **Lightweight.** Daily operation requires no local computer: the Boss issues decisions and performs final acceptance from a phone; the Manager runs in the cloud sandbox bundled with the subscription; execution and builds run on a rented cloud Build Machine. A computer owned by the adopter can also be connected to serve as the Build Machine, adding a node of your own.
+- **Lightweight.** Daily operation requires no local computer: the Boss issues decisions and performs final acceptance from a phone; the Manager runs in the cloud sandbox bundled with the subscription; execution and builds run on a free-tier cloud Build Machine. A computer owned by the adopter can also be connected to serve as the Build Machine, adding a node of your own.
 - **Low cost.** The core cost is one mainstream AI subscription (the Executor is driven by Google AI Pro); build, compute, device testing, code hosting, and backup all run on platform free tiers. One exception: metered compute (e.g., Modal) requires a linked bank card even when only the free credit is used; where card linking is unacceptable, that slot can be filled by free-tier compute instead.
 - **Pluggable capabilities.** Collaborators connect through capability interfaces; replacing a provider does not change the workflow itself — remote compute can be swapped between Kaggle and Colab, and likewise for hosting and device-testing platforms. Adding or removing a capability changes only the access configuration and credential placement, not the spec clauses.
 - **Professional, not bloated.** The full discipline set is defined — Task Packages, Quota Circuit Breakers, Tiered Verification, release gates — but every clause is sized for small scale: solo developers and teams of two to five, with no heavy multi-agent framework and no dedicated operations role.
@@ -40,34 +40,46 @@ Target adopters: solo developers and teams of two to five. The body documents ar
 | Role | Filled By | Responsibilities |
 |---|---|---|
 | Boss | A human | Sets direction; approves decisions one item at a time; performs final acceptance on a real device |
-| Manager | Muse | Decomposes work into Task Packages; reviews code; runs verification; produces render previews; schedules quota and pacing |
-| Executor | Antigravity (agy) | Implements Task Packages; runs builds; reports results with evidence; raises Objections |
+| Manager | Muse | Decomposes work into Task Packages; reviews code; runs verification; produces render previews; relays artifacts between nodes; accepts media work by frame sampling and image review; schedules quota and pacing |
+| Executor | Antigravity (agy) | Implements Task Packages and production scripts; runs builds and local self-checks; reports results with evidence; raises Objections |
 | Collaborators | Platforms and services | External capacity on demand; the inventory is given in Currently Available Capabilities below |
 
 The collaboration sequence is fixed: **Boss decides → Manager packages → Executor builds → Manager verifies → Boss accepts.** The Manager does not write code in the Executor's place; the Executor does not ship past the Manager; the Boss does not modify implementation details. The role boundaries are the quality gate. Full definitions: [Team Architecture](docs/01-team-architecture.md).
 
 ```mermaid
-flowchart LR
+flowchart TB
     B["Boss (human)"]
-    subgraph ME["Office (Manager Environment)"]
+    subgraph ME["Office (Manager Environment · Hub)"]
         M["Manager · Muse"]
     end
     subgraph BM["Work Machine (Build Machine)"]
         E["Executor · Antigravity"]
+    end
+    subgraph EN["Editing Zone (video node)"]
+        V["Video rendering · Keyframe stills · Compositing"]
+    end
+    subgraph RN["Rendering Zone (3D node)"]
+        R["Blender headless rendering"]
     end
     C["Collaborators (platforms and services)"]
     B -->|"1 Direction and one-at-a-time decisions"| M
     M -->|"2 Task Packages"| E
     E -->|"3 Results with evidence"| M
     M -->|"4 Verified delivery"| B
+    M <-->|"Jobs and artifacts relayed"| V
+    M <-->|"Models, scripts and renders relayed"| R
     C -.->|"Capacity on demand"| M
     C -.->|"Build and test capacity"| E
 ```
 
-The system runs on two environments:
+The system runs on four environments in a star topology: the Manager Environment is the sole hub, the three worker nodes never connect to each other, and every cross-node transfer relays through the hub.
 
-- **Manager Environment** (called "the Office" in the reference deployment). It is the temporary sandbox bundled with the subscription. It hosts coordination, Task Package authoring, review, and scheduling; builds do not run here.
-- **Build Machine** (called "the Work Machine" in the reference deployment). A rented cloud development machine that hosts builds, signing, Executor Sessions, and long jobs. The reference deployment is one InstaBox instance with 4 vCPUs and 8 GB of RAM, as of writing. See [Environment Topology](docs/01-team-architecture.md#a9-environment-topology).
+- **Manager Environment** (called "the Office" in the reference deployment). It is the temporary sandbox bundled with the subscription. It hosts coordination, Task Package authoring, review, scheduling, and cross-node relay, and it is the canonical store of raw media assets; builds do not run here.
+- **Build Machine** (called "the Work Machine" in the reference deployment). A free-tier cloud development machine that hosts builds, signing, Executor Sessions, the 3D modeling front end, and long jobs. The reference deployment is one free-tier InstaBox instance with 4 vCPUs and 8 GB of RAM, as of writing. It carries no video rendering toolchain and no raw media originals; its disk is reserved for builds. See [Environment Topology](docs/01-team-architecture.md#a9-environment-topology).
+- **Editing Node** (called "the Editing Zone" in the reference deployment). A free-tier sandbox server that renders code-driven video, produces keyframe stills, and composites final media. It holds no credentials.
+- **Rendering Node** (called "the Rendering Zone" in the reference deployment). A free-tier container that runs headless Blender rendering — lighting, materials, and camera work. It holds no credentials.
+
+The minimum loop for software work remains two environments — the Manager Environment and the Build Machine. The Editing and Rendering Nodes are free-tier specialist spokes attached on demand for video and 3D pipelines; they add no cost.
 
 Cost structure: the Manager and the Executor are subscription AI tools; build, compute, device testing, code hosting, and backup capacity come from platform free tiers. The pipeline requires no expenditure beyond one mainstream AI subscription. The human's part is exactly two duties: decisions and final acceptance.
 
@@ -87,13 +99,15 @@ The authoritative inventory is [Collaborators](docs/01-team-architecture.md#a5-c
 - **Cloud Device Testing.** Firebase Test Lab: pre-release Smoke Rounds on physical devices.
 - **Edge hosting.** EdgeOne Pages: publishing of web projects.
 - **Cloud storage backup.** Google Drive: scheduled mirror sync of the workspace.
+- **Video rendering node.** The Editing Zone: a free-tier sandbox server that renders code-driven video, produces keyframe stills, and composites final media; attached on demand.
+- **3D rendering node.** The Rendering Zone: a free-tier container that runs headless Blender rendering; attached on demand.
 - **Notification channel.** An instant-messaging push service that delivers delivery and decision notices to the Boss; the provider is not named.
 - **Platform services and documentation.** Cloudflare: official documentation retrieval and platform resource management through the API.
 - **Content production.** NotebookLM: source-grounded notebooks. The API surface is partial; functions outside the API are performed in the web interface or not at all.
 - **Web retrieval.** Parallel: search, page fetch, and typed decisions through the provider's hosted MCP server; anonymous tier, no credential.
 - **Network egress.** URNetwork: proxy egress through a distributed network.
 
-Proven workflow-level capabilities: continuous iteration and release for real applications; parallel maintenance of multiple projects; orchestration of remote compute jobs; content production collaboration; unattended routine duty. Itemized definitions: [Proven Capabilities](docs/04-capabilities-and-extensions.md#proven-capabilities).
+Proven workflow-level capabilities: continuous iteration and release for real applications; parallel maintenance of multiple projects; orchestration of remote compute jobs; content and multimedia production collaboration (text, code-driven video, 3D modeling and rendering); unattended routine duty. Itemized definitions: [Proven Capabilities](docs/04-capabilities-and-extensions.md#proven-capabilities).
 
 ### Reserved, Not Enabled
 
@@ -128,7 +142,7 @@ Full spec: [Development Workflow Spec](docs/02-workflow-spec.md). Android implem
 
 ## How to Adopt This Playbook
 
-1. **Set up the two environments.** Use the subscription sandbox as the Manager Environment and rent one small cloud development machine as the Build Machine; builds, signing, and long jobs run only on the Build Machine. See [Environment Topology](docs/01-team-architecture.md#a9-environment-topology).
+1. **Set up the two environments.** Use the subscription sandbox as the Manager Environment and set up one small cloud development machine as the Build Machine (a free tier suffices); builds, signing, and long jobs run only on the Build Machine. The video and 3D specialist nodes attach later, on demand; they are not needed to start. See [Environment Topology](docs/01-team-architecture.md#a9-environment-topology).
 2. **Fix the four roles and the sequence.** The Boss only decides and accepts; the Manager only packages and verifies; the Executor only implements Task Packages; Collaborators connect on demand. See [Team Architecture](docs/01-team-architecture.md).
 3. **Install three disciplines first.** The Task Package contract (D3), Quota Circuit Breakers (D4), and the Delivery discipline (D15) come first; the remaining mechanisms follow. See [Development Workflow Spec](docs/02-workflow-spec.md).
 4. **Connect Collaborators on demand.** Code hosting and the notification channel first; compute, Cloud Device Testing, and backup one at a time as projects require, with each credential placed in its storage domain. See [Platform Access and Credentials](docs/05-platform-access-and-credentials.md).

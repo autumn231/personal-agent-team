@@ -15,8 +15,8 @@ This glossary is the single source of truth for playbook terminology. Each core 
 | Term | Definition |
 |---|---|
 | Boss | The human who sets direction, approves decisions, and performs final acceptance. |
-| Manager | The coordinating agent (e.g., Muse). The Manager decomposes work into Task Packages, reviews output, runs verification, and schedules quota. The Manager MUST NOT write code in the Executor's place. |
-| Executor | The coding agent (e.g., Antigravity). The Executor implements Task Packages, runs builds, and reports results with evidence. |
+| Manager | The coordinating agent (e.g., Muse). The Manager decomposes work into Task Packages, reviews output, runs verification, schedules quota, and relays artifacts between nodes. For media work, acceptance is visual (frame sampling and image review). The Manager MUST NOT write code in the Executor's place. |
+| Executor | The coding agent (e.g., Antigravity). The Executor implements Task Packages, runs builds, and reports results with evidence. The remit includes video and 3D production code; handoff requires local deterministic self-checks (see [D6.3](02-workflow-spec.md#d6-tiered-verification)). |
 | Collaborator | An external platform or service that supplies a defined capability (compute, hosting, testing, notification, backup, content production) under a defined free-tier limit. |
 
 ## Work Units and Artifacts
@@ -64,14 +64,18 @@ This section records the **current** product mapping for the abstract Model Tier
 
 | Term | Definition |
 |---|---|
-| Build Machine | The single remotely accessible machine that hosts the Executor, all builds, and all signing material. In the reference deployment it is called "the Work Machine". |
+| Build Machine | The core worker node that hosts the Executor, all builds, all signing material, and the 3D modeling front end. In the reference deployment it is called "the Work Machine". |
+| Editing Node | A free-tier worker node dedicated to code-driven video rendering, keyframe stills, and compositing. It holds no credentials and connects only to the Manager Environment. In the reference deployment it is called "the Editing Zone". |
+| Rendering Node | A free-tier worker node dedicated to headless 3D rendering. It holds no credentials and connects only to the Manager Environment. In the reference deployment it is called "the Rendering Zone". |
+| Single-Copy Rule | Each artifact class keeps exactly one canonical copy across all nodes; other nodes hold per-job replicas only (see [A9.8](01-team-architecture.md#a9-environment-topology)). |
+| Skill Parking | Low-frequency, specialized, or superseded Executor skills are moved out of the resident skill set into a parking directory whose manifest states each skill's reactivation trigger; the Manager restores a parked skill when a job needs it (see [D7.5](02-workflow-spec.md#d7-always-on-rules-budget)). |
 | Manager Environment | The sandboxed environment bundled with the Manager, used for coordination and light work only. Builds and training MUST NOT run in the Manager Environment. In the reference deployment it is called "the Office". |
 | Heavy Job | A CPU- or memory-intensive operation (build, rendering, long Executor task, training run) subject to the Mutual-Exclusion Lock. |
 | Mutual-Exclusion Lock | The blocking lock that serializes Heavy Jobs on the Build Machine; see [scripts/heavy-lock.sh](../scripts/heavy-lock.sh). |
 | Always-on Rules | The rule set loaded into every Session, capped at 2,000 tokens; see [D7](02-workflow-spec.md#d7-always-on-rules-budget). |
 | On-Demand Rules | Rule files read only when relevant to the current task; detail rules MUST reside here, not in the Always-on Rules. |
 | Credential Vault | The Manager-side secure store holding coordination-class credentials only; see [P3](05-platform-access-and-credentials.md#p3-storage-domains). |
-| Build-Machine-Only Credential | A credential or key file that MUST be stored on the Build Machine and MUST NOT be copied to any other domain; see [P3](05-platform-access-and-credentials.md#p3-storage-domains). |
+| Build-Machine-Only Credential | A credential or key file that MUST be stored on the Build Machine and MUST NOT be copied to any other domain (sole exception: the encrypted disaster-recovery archive of [P3.5](05-platform-access-and-credentials.md#p3-storage-domains)); see [P3](05-platform-access-and-credentials.md#p3-storage-domains). |
 
 ## Cross-References
 

@@ -36,7 +36,7 @@
 - The full test suite runs at job wrap-up and before release only; all other stages run the affected subset.
 
 ## No-Go Zones
-- Signing and release material stays on the Build Machine; never in a repository, never in a backup.
+- Signing and release material stays on the Build Machine; never in a repository, never in a routine backup in plaintext. The only exception is the encrypted disaster-recovery archive (see P3.5), whose passphrase the Boss holds alone.
 - No free-tier service is upgraded to a paid tier without Boss approval.
 
 ## Detail Index

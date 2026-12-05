@@ -26,6 +26,8 @@ This document defines the workflow rules in two layers: a general layer that app
 
 This revision (2026-12-03) is the post-audit simplified edition: it folds in two full workflow audits (thirteen optimizations and thirteen small-team simplifications), three adoptions from an external fresh-context review methodology, a seven-item spec slimming, and the dual-track seat model. See [CHANGELOG.md](../CHANGELOG.md).
 
+The 2026-12-05 revision extends the environment topology to four nodes in a star (see [A9.7](01-team-architecture.md#a9-environment-topology) and [A9.8](01-team-architecture.md#a9-environment-topology) in the Team Architecture document), adds the asset-manifest rule (D3.8), extends deterministic self-checks to media and 3D handoffs (D6.3), adds skill parking (D7.5), and admits the encrypted disaster-recovery archive as the single exception to the credential-export prohibitions (D16.2, [P3.5](05-platform-access-and-credentials.md#p3-storage-domains)).
+
 ---
 
 ## General Layer
@@ -72,6 +74,7 @@ The current product mapping of the tiers above — which named models and effort
 - D3.5 **Commit requirements.** Commits are standalone, with conventional message prefixes. Test counts are reported automatically by script; the Manager is alerted only when the test count decreases net. Manual test-count reconciliation is abolished.
 - D3.6 **Root-cause tags.** Every Task Package carries a root-cause tag, so that repeated failures are counted per root cause rather than per attempt. The tag feeds the rescue triggers of the surge track (see [07](07-dual-track-workflow.md)).
 - D3.7 A Task Package constrains outcomes, not the implementation path. If the Executor identifies a better implementation path, the Executor takes that path and states the substitution in the report. The Executor MUST halt and raise an [Objection](00-glossary.md#work-units-and-artifacts) under the conditions defined in [A4.4](01-team-architecture.md#a4-executor).
+- D3.8 **Asset manifest for cross-node media and 3D packages.** A Task Package that sends media or 3D work to a render node MUST attach an asset manifest: the assets by relative path, with format specifications (resolution, frame rate, duration, sampling). Raw media originals are canonical in the Manager Environment and MUST NOT be copied to the Build Machine (see [A9.8](01-team-architecture.md#a9-environment-topology)).
 
   The machine-checkable form of this contract is the front matter of [templates/task-package.md](../templates/task-package.md); field completeness is validated by [scripts/validate-dispatch.py](../scripts/validate-dispatch.py) before dispatch.
 
@@ -110,7 +113,7 @@ Quota circuit breakers were merged into [D4 Quota Discipline](#d4-quota-discipli
 | Before release | One full-suite run |
 
 - D6.2 The verification standard does not drop; only the timing of full runs is restricted. Full runs at job wrap-up and before release are the gate for merging to the main line.
-- D6.3 **Deterministic checks first.** Lint, type checks, and tests run before any model review; models review semantic questions only. Review input is the diff plus the change intent — never the whole repository.
+- D6.3 **Deterministic checks first.** Lint, type checks, and tests run before any model review; models review semantic questions only. Review input is the diff plus the change intent — never the whole repository. For media and 3D work, the Executor MUST complete the stack's local deterministic self-checks before handoff — type checks for video projects, syntax checks for render scripts, geometry evaluation reports for models — and MUST attach the reproducible render command and the checkpoints reached. The Manager relays only self-checked work to the render nodes (see [C4.3](04-capabilities-and-extensions.md#c43-code-driven-video-pipeline) and [C4.4](04-capabilities-and-extensions.md#c44-3d-modeling-and-rendering-pipeline)).
 - D6.4 **Rework feedback is root-cause anchored.** A rework summary is capped at 8 KB and is composed stack-top first: the top 15–30 lines at the root cause, the exact single-test command that reproduces the failure, and an expected-versus-actual diff. UI and render failures attach the screenshot path or a view-tree dump. The full log is referenced by path and MUST NOT be pasted into the Session context.
 - D6.5 **Whole-job style sweep.** At job wrap-up, one whole-job cold review is dedicated to semantic style drift: naming splits, duplicated helpers, inconsistent state-handling patterns. Style subsets that a machine can check (formatting, import order, naming case) MUST be delegated to static tooling (e.g., detekt, ktlint) and MUST NOT consume review rounds.
 - D6.6 **Cold review is on demand.** There is no fixed cold-review trigger list. The Manager calls a cold review while reviewing diffs when the change warrants it; cold review is proactively triggered only for core state machines, concurrency, and data migrations.
@@ -124,6 +127,7 @@ Quota circuit breakers were merged into [D4 Quota Discipline](#d4-quota-discipli
   - Detail rules reside in [On-Demand Rules](00-glossary.md#infrastructure-and-rules), read only when relevant.
 - D7.3 Every review of the Always-on Rules or of this spec starts with deletion: stale rules and oversized files are hunted and removed before any addition is considered (see [checklists/rules-pruning.md](../checklists/rules-pruning.md)). Pruning precedes adding, always.
 - D7.4 **Rule-reading cost.** Reading the rule corpus is itself quota spend: normative summaries are read first, full clause texts on demand. (Normative summaries are currently maintained in this spec and in [07](07-dual-track-workflow.md) only; whether to extend them to further documents is decided by reading cost.)
+- D7.5 **Skill parking.** The budget principle of this clause extends to the Executor's skill inventory. A skill that is low-frequency, specialized to a stack not currently in production, or superseded MUST be moved out of the resident set into a parking directory. The parking directory carries a manifest stating, for each parked skill, the condition that reactivates it; when a job needs a parked skill, the Manager restores it for that job. Parked skills consume no Session context; the resident set is what loads by default.
 
 ## D14 Versions and Changelog
 
@@ -152,7 +156,7 @@ The No-Go List is divided into two classes with different exception procedures.
 **Hard red lines.** An exception requires the Class A procedure of D0: a separate request and explicit Boss approval.
 
 - D16.1 Upgrading a free-tier service to a paid tier, or linking a billing account to any account or cloud project — including the cloud project that hosts free-tier Cloud Device Testing (linking billing changes its plan and can activate trial credit the operator intends to avoid).
-- D16.2 Signing and release material leaving the Build Machine: no export, no commit to a repository, no inclusion in backups.
+- D16.2 Signing and release material leaving the Build Machine in plaintext: no export, no commit to a repository, no inclusion in routine backups. The sole exception is the encrypted disaster-recovery archive of [P3.5](05-platform-access-and-credentials.md#p3-storage-domains), whose passphrase is held by the Boss alone.
 - D16.3 Exceeding a surge-track cost cap (see [07](07-dual-track-workflow.md)).
 
 **Engineering preferences.** The Manager MAY break one of these once, stating the reason in the report. The exception is single-use, MUST NOT be written into standing configuration, and stops immediately if it does not work.

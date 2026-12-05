@@ -35,7 +35,7 @@ This document implements the general layer ([02 · Development Workflow Spec](02
 - AND3.2 Heavy Jobs MUST be serialized by the [Mutual-Exclusion Lock](00-glossary.md#infrastructure-and-rules): exactly one Heavy Job runs at a time. The lock wraps the leaf-level heavy command only; nested lock invocation deadlocks (see [L7](06-field-lessons.md#l7-nested-lock-deadlock)). Skeleton: [scripts/heavy-lock.sh](../scripts/heavy-lock.sh).
 - AND3.3 Hosted small machines MAY sleep when idle or cap session length. While the pipeline runs, the machine is kept awake by periodic activity; long tasks MUST checkpoint per batch so an interruption resumes from the last checkpoint.
 - AND3.4 At each batch close: stop daemons, remove temporary files, retain caches (per AND2.4).
-- AND3.5 Signing and release material resides on the Build Machine only (see [D16.2](02-workflow-spec.md#d16-no-go-list)).
+- AND3.5 Signing and release material resides on the Build Machine only; the sole exception is the encrypted disaster-recovery archive of [P3.5](05-platform-access-and-credentials.md#p3-storage-domains) (see [D16.2](02-workflow-spec.md#d16-no-go-list)).
 
 ## AND4 Pre-Release Smoke Round
 
