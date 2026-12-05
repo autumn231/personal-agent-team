@@ -2,6 +2,25 @@
 
 All notable changes to this playbook are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); entries are dated rather than versioned, matching how the playbook itself is maintained.
 
+## [2026-12-05] — Simplification pass: one registry, one home per rule
+
+A full audit (Manager + Executor) measured the corpus at 221 clause IDs, 64% of them never cited outside their defining file, and found live drift caused by restatement. This pass removes duplication and ceremony; no safeguard that traces to a field incident was cut.
+
+### Removed
+
+- `index.md` and its generation step — a 35 KB generated lookup table no agent reads; clauses are found by search.
+- Normative summaries in the Workflow Spec and the Dual-Track Workflow (non-normative restatements that drifted on every edit), the spec's revision-history prose (history lives here), tombstone sections D5/D9/D11, and clauses D0.4, D13 (its field test stays recorded in Appendix A), D14.6, and the mandatory whole-job style sweep D6.5 (folded into D6.6 as an on-demand call).
+- `checklists/quota-circuit-breaker.md` (D4 states the thresholds and actions; the snapshot hook automates the reading), `checklists/release-gate.md` (folded into `templates/release-checklist.md` as its Section A), and `checklists/adoption-self-check.md` (folded into AGENT_BOOTSTRAP.md as Step 5).
+- The Task Package template's Section 7 (superseded by the Result Envelope, D3.9), section P4 of the Platform Access document (its rationale folded into P3), and the Collaborator table in Team Architecture A5 plus the tier product mapping in the Glossary (both now live only in Dependencies).
+
+### Changed
+
+- The Workflow Spec's stack clauses (D8, D10, D12) are condensed to their stack-independent statements with pointers; all implementation detail lives in the stack profile (Android: docs/03).
+- The Dual-Track Workflow is demoted to an on-demand surge runbook: the routine track's metered-seat call-outs moved into the spec as D1.6, and the current provider selection moved to Dependencies, which is now the single registry for functions, providers, limits, exhaustion actions, and product mappings.
+- D3.6 root-cause tags are mandatory on rework packages; first-attempt packages carry `none`. D14.5 drift reports and D15.3's gate apply to major releases. D16.6 no longer lists the rendering red line among breakable preferences. Reserved paths C6–C10 are compressed to one line each.
+- AGENT_BOOTSTRAP.md is slimmed and corrected: the role map now matches A1.1 (Boss, Manager, Executor, Collaborators), and its Step 5 is the adoption self-check.
+- Dependencies fallbacks for the video and 3D hosting rows corrected to the star topology: jobs queue at the Manager Environment; spokes never hand work to each other.
+
 ## [2026-12-05] — Agent bootstrap, result envelope, adoption self-check
 
 The adoption path is completed on the agent side: an agent handed this repository can now bring the team up itself, stopping only at the Boss gates.

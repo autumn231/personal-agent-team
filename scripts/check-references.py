@@ -58,7 +58,11 @@ def collect_markdown_files():
     for dirpath, dirnames, filenames in os.walk(ROOT):
         dirnames[:] = [d for d in dirnames if d != ".git"]
         for name in filenames:
-            if name.endswith(".md"):
+            # CHANGELOG.md is a historical record: its links and clause
+            # citations describe the corpus as it was at the time of the
+            # entry, so they are exempt from resolution checks — otherwise
+            # no clause or file could ever be deleted.
+            if name.endswith(".md") and name != "CHANGELOG.md":
                 out.append(os.path.join(dirpath, name))
     return sorted(out)
 

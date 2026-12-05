@@ -40,27 +40,7 @@ This document defines the four roles of the pipeline, the responsibilities and p
 
 ## A5 Collaborators
 
-Each Collaborator has one defined function and one defined free-tier limit. The action on limit exhaustion MUST be decided before onboarding, not after. Free-tier figures are maintained only in [08 Dependencies](08-dependencies.md); consult the official source for current values.
-
-| Function | Capability | Example Providers | Free-Tier Limit | Action on Exhaustion |
-|---|---|---|---|---|
-| Build hosting | Hosts the Executor, all builds, and the 3D modeling front end; custodies signing material; long-term online, sleeps when idle | A self-owned idle machine; a free-tier cloud development machine (e.g., InstaBox) | N/A (owned hardware) or one free-tier instance | Queue Heavy Jobs serially under the Mutual-Exclusion Lock |
-| Video rendering | Renders code-driven video projects, produces keyframe stills, and composites final media on a dedicated node | Free-tier sandbox servers | One free-tier instance — see [08 Dependencies](08-dependencies.md) | Jobs are synced per task and cleaned on close |
-| 3D rendering | Headless rendering of models with lighting, materials, and camera work on a dedicated node | Free-tier container hosts | One free-tier instance — see [08 Dependencies](08-dependencies.md) | Jobs are synced per task and cleaned on close |
-| Coordination | Manager Environment for coordination, documents, light scripting | The sandbox bundled with the AI assistant | Included with the subscription | Keep light work only; builds and training run on the Build Machine |
-| Training and stress compute | GPU/TPU training, bulk stress tests, short heavy jobs | Notebook GPU platforms (e.g., Kaggle) | Weekly GPU/TPU hours — see [08 Dependencies](08-dependencies.md) | Schedule within the weekly window; split long jobs |
-| Training compute (fallback) | GPU notebook sessions held as a fallback access point | Notebook GPU platforms (e.g., Google Colab) | Free tier available | Available on demand; currently idle |
-| Overflow compute | Overflow when free-tier compute capacity is exhausted | Serverless GPU platforms | Monthly free credit — see [08 Dependencies](08-dependencies.md) | State purpose and expected cost; spend only after Boss approval |
-| Code hosting | Version control, collaboration, CI | GitHub | Monthly CI minutes — see [08 Dependencies](08-dependencies.md) | Reserve CI minutes for full test suites and bulk rendering |
-| Device verification | Pre-release Smoke Rounds on physical hardware | Cloud Device Testing (e.g., Firebase Test Lab) | Daily device runs — see [08 Dependencies](08-dependencies.md) | One fixed Smoke Round per release; hold the retest reserve of D12.3 for retests |
-| Deployment | Publishing of web projects | Edge hosting platforms (e.g., EdgeOne Pages) | Sufficient for small projects | Evaluate a paid tier only after traffic or build counts exceed the free tier |
-| Platform services and documentation | Official documentation retrieval and platform resource management through the provider API | Developer platforms (e.g., Cloudflare) | Included with the account | API write operations follow the standard approval path for external changes |
-| Web retrieval | Web search, page fetch, and typed web decisions through the provider's hosted MCP server | Web-retrieval MCP services (e.g., Parallel) | Anonymous tier; no account | Functions gated behind sign-in (e.g., deep research) are not onboarded |
-| Network egress | Proxy egress through a distributed provider network | Egress networks (e.g., URNetwork) | Daily free-tier traffic — see [08 Dependencies](08-dependencies.md) | Defer non-essential proxied traffic until the daily reset |
-| Notification | Delivery and decision notices to the Boss | Instant-messaging push services | Daily message allowance — see [08 Dependencies](08-dependencies.md) | Send deliveries and decision points only |
-| Content production | Source-grounded notebooks for research material and drafting support | Notebook services (e.g., NotebookLM) | Free during the API public preview | The API surface is partial (see P1 in the Platform Access document); functions outside the API are performed in the web interface or not at all |
-| Metered model seats | Pay-per-use flagship, review, and consultation models called by API; they fill the paid seats of the dual-track workflow | Metered API relays (e.g., Haoyong API, hhyapi.cc) | None (per-token billing) | Closed by default on the routine track; on the surge track, spend runs under a hard cost cap fixed before the run (see [07](07-dual-track-workflow.md)) |
-| Backup | Scheduled mirroring of the workspace | Cloud-drive mirror sync | Sufficient for documents and configuration | Silent on success; alarm on failure; plaintext secrets MUST NOT enter the backup; encrypted disaster-recovery archives follow [P3.5](05-platform-access-and-credentials.md#p3-storage-domains) |
+The Collaborator inventory — each capability's function, example providers, free-tier limit, and the action on limit exhaustion — is maintained as a single registry in [08 Dependencies](08-dependencies.md), together with the current product mappings. It is not restated here: the figures and providers change faster than the architecture, and a second copy drifts. The onboarding rules below (A6) are the normative part.
 
 ## A6 Collaborator Onboarding Rules
 
@@ -111,7 +91,7 @@ flowchart TB
 - A9.2 Heavy Jobs on the Build Machine are globally serialized under the [Mutual-Exclusion Lock](00-glossary.md#infrastructure-and-rules) (see [scripts/heavy-lock.sh](../scripts/heavy-lock.sh)): at most one Heavy Job runs at any time.
 - A9.3 Daemon memory on the Build Machine MUST be capped. Build caches MUST reside on the data volume, separate from the system disk.
 - A9.4 At the end of a job, daemons MUST be stopped and temporary files removed. Dependency caches are exempt from cleanup (see [D10.5](02-workflow-spec.md#d10-build-machine-builds)).
-- A9.5 Placement is mandatory, by function: builds, signing, Executor coding Sessions, the 3D modeling front end, and long compute jobs MUST run on the Build Machine; video rendering and compositing MUST run on the Editing Node; 3D rendering MUST run on the Rendering Node. The Manager Environment MUST NOT execute builds, training, or rendering and MUST NOT hold signing material (see [P3](05-platform-access-and-credentials.md#p3-storage-domains) and [P4](05-platform-access-and-credentials.md#p4-storage-rationale)).
+- A9.5 Placement is mandatory, by function: builds, signing, Executor coding Sessions, the 3D modeling front end, and long compute jobs MUST run on the Build Machine; video rendering and compositing MUST run on the Editing Node; 3D rendering MUST run on the Rendering Node. The Manager Environment MUST NOT execute builds, training, or rendering and MUST NOT hold signing material (see [P3](05-platform-access-and-credentials.md#p3-storage-domains)).
 - A9.6 Final acceptance by the Boss takes place on the Boss's own device, outside all environments.
 - A9.7 **Star topology and isolation.** The three spokes MUST NOT connect to each other directly and MUST NOT hold peer SSH keys or tunnels. The Manager Environment is the sole hub: every cross-node transfer relays through it.
 - A9.8 **Single-Copy Rule.** Each class of artifact has exactly one canonical copy; other nodes hold per-job replicas only, removed when the job closes.

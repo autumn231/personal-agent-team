@@ -112,9 +112,9 @@ Full spec: [Development Workflow Spec](docs/02-workflow-spec.md). Android implem
 
 | Directory | Contents |
 |---|---|
-| `docs/` | The spec corpus: [Glossary](docs/00-glossary.md), [Team Architecture](docs/01-team-architecture.md), [Workflow Spec](docs/02-workflow-spec.md), [Android Profile](docs/03-android-profile.md), [Capabilities and Extensions](docs/04-capabilities-and-extensions.md), [Platform Access and Credentials](docs/05-platform-access-and-credentials.md), [Field Lessons](docs/06-field-lessons.md), [Dual-Track Workflow](docs/07-dual-track-workflow.md) (seats and cost models), [Dependencies](docs/08-dependencies.md) (single source for quotas and expiry dates), [Quickstart](docs/90-quickstart.md) (first full cycle in about two hours); plus the [Agent Bootstrap](AGENT_BOOTSTRAP.md), the [Changelog](CHANGELOG.md), and the [Cross-Reference Index](index.md) at the repository root |
+| `docs/` | The spec corpus: [Glossary](docs/00-glossary.md), [Team Architecture](docs/01-team-architecture.md), [Workflow Spec](docs/02-workflow-spec.md), [Android Profile](docs/03-android-profile.md), [Capabilities and Extensions](docs/04-capabilities-and-extensions.md), [Platform Access and Credentials](docs/05-platform-access-and-credentials.md), [Field Lessons](docs/06-field-lessons.md), [Dual-Track Workflow](docs/07-dual-track-workflow.md) (on-demand surge runbook), [Dependencies](docs/08-dependencies.md) (single source for quotas and expiry dates), [Quickstart](docs/90-quickstart.md) (first full cycle in about two hours); plus the [Agent Bootstrap](AGENT_BOOTSTRAP.md) and the [Changelog](CHANGELOG.md) at the repository root |
 | `templates/` | [Task Package](templates/task-package.md), [Result Envelope](templates/result-envelope.md), [Session Handoff](templates/session-handoff.md), [Verification Record](templates/verification-record.md), [Always-on Rules](templates/always-on-rules.md), [Release Checklist](templates/release-checklist.md) |
-| `checklists/` | [Quota Circuit Breaker](checklists/quota-circuit-breaker.md), [Release Gate](checklists/release-gate.md), [Rules Pruning](checklists/rules-pruning.md) |
+| `checklists/` | [Rules Pruning](checklists/rules-pruning.md) |
 | `scripts/` | [Heavy-Job Lock](scripts/heavy-lock.sh), [Gradle Dual Cache](scripts/gradle-dual-cache.md), [Cloud Device Smoke Round](scripts/testlab-smoke.sh), [Usage Snapshot Hook](scripts/usage-snapshot-hook.sh) |
 
 ---
@@ -126,7 +126,7 @@ Full spec: [Development Workflow Spec](docs/02-workflow-spec.md). Android implem
 3. **Install three disciplines first.** The Task Package contract (D3), Quota Circuit Breakers (D4), and the Delivery discipline (D15) come first; the rest follows. See [Development Workflow Spec](docs/02-workflow-spec.md).
 4. **Connect Collaborators on demand.** Code hosting and the notification channel first; compute, Cloud Device Testing, and backup one at a time as projects require, with each credential placed in its storage domain. See [Platform Access and Credentials](docs/05-platform-access-and-credentials.md).
 5. **Run one small project end to end.** Validate the role split and the gates with one full release cycle (decide → package → build → verify → accept) before scaling to parallel projects. See [Proven Capabilities](docs/04-capabilities-and-extensions.md#proven-capabilities).
-6. **Gate every release.** Render previews for UI changes; run a cloud-device Smoke Round where [D12](docs/02-workflow-spec.md#d12-cloud-device-testing) makes it mandatory; for large releases, execute the Acceptance Checklist on physical hardware. See [Release Gate](checklists/release-gate.md).
+6. **Gate every release.** Render previews for UI changes; run a cloud-device Smoke Round where [D12](docs/02-workflow-spec.md#d12-cloud-device-testing) makes it mandatory; for large releases, execute the Acceptance Checklist on physical hardware. See the [Release Checklist](templates/release-checklist.md) (which carries the Manager pre-package gate as its Section A).
 
 ---
 

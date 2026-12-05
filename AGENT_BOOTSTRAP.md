@@ -14,68 +14,47 @@ Three rules govern the whole bootstrap:
 
 ## Step 0 — Read in Order
 
-Read these before touching anything; later steps cite them constantly.
-
-1. [Glossary](docs/00-glossary.md) — the shared vocabulary; every later document uses it without redefinition.
-2. [Team Architecture](docs/01-team-architecture.md) — the four seats, the environment topology, and who is allowed to do what.
-3. [Workflow Spec](docs/02-workflow-spec.md) — the normative clauses (D0–D16).
-4. [Capabilities and Extensions](docs/04-capabilities-and-extensions.md) — what is proven, what is reserved, and the status discipline of Rule 3.
-5. [Dual-Track Workflow](docs/07-dual-track-workflow.md) — the seats' cost modes; Step 2's mapping follows its tier rules.
-6. [Dependencies](docs/08-dependencies.md) — what each capability requires from the outside world, and what it costs.
-7. [Quickstart](docs/90-quickstart.md) — the two-hour on-ramp; the bootstrap follows its layout and minimum set.
+Read these before touching anything: [Glossary](docs/00-glossary.md) (shared vocabulary), [Team Architecture](docs/01-team-architecture.md) (the roles and who may do what), [Workflow Spec](docs/02-workflow-spec.md) (the normative clauses, D0–D16), [Capabilities and Extensions](docs/04-capabilities-and-extensions.md) (the status discipline of Rule 3), [Dependencies](docs/08-dependencies.md) (what each capability requires and costs), and the [Quickstart](docs/90-quickstart.md) (the layout and minimum set this bootstrap instantiates). The surge runbook ([07](docs/07-dual-track-workflow.md)) is on-demand and is not read during bootstrap.
 
 ## Step 1 — Inspect the Environment
 
-Inventory what actually exists before planning anything. Record, in a working note that will feed the deployment report:
+Inventory what actually exists before planning anything, in a working note that will feed the deployment report: hosts and environments (OS, CPU/RAM/disk, persistence), agent tooling already installed, accounts and subscriptions already connected with the official source for each quota (quota figures are only ever read from official sources — [D4.5](docs/02-workflow-spec.md#d4-quota-discipline)), and the notification channels that reach the Boss. This step is read-only. Installing software anywhere in the bootstrap follows the three rules above: a free, reversible tool install is Class B; anything that creates an account or a credential is a gate.
 
-- Hosts and environments available (local machine, cloud workspaces, build machines, render or test nodes), with OS, CPU/RAM/disk, and persistence (what survives a restart).
-- Agent tooling already installed: CLIs, SDKs, browsers, build tools, version-control access.
-- Accounts and subscriptions already connected, and the official source for each quota or balance (quota figures are only ever read from official sources — [D4.5](docs/02-workflow-spec.md#d4-quota-discipline)).
-- Notification channels available for reaching the Boss.
+## Step 2 — Map the Roles
 
-This step is read-only. Installing software anywhere in the bootstrap follows the three rules above: a free, reversible tool install is Class B; anything that creates an account or a credential is a gate.
-
-## Step 2 — Map the Seats
-
-Map the four seats of [Team Architecture](docs/01-team-architecture.md) onto the agents and tools found in Step 1:
-
-| Seat | Filled by | If no exact match exists |
-|---|---|---|
-| Boss | The human who gave you this repository | Never substituted |
-| Manager | You, the bootstrapping agent | — |
-| Executor | The environment's code-writing agent at the default tier ([D1](docs/02-workflow-spec.md#d1-model-tiering): Tier-Mid by default; a higher tier, a specialty pool, or a metered seat is chosen only on the Boss's instruction — never as a bootstrap default) | A weaker agent may fill the seat; record the substitution and expect tighter package scoping |
-| Advisor (optional) | A second, independent model or agent | Leave the seat vacant and record it as vacant; do not simulate it with the Executor |
-
-Every substitution is recorded in the deployment report. A seat left vacant is a fact to report, not a gap to hide.
+Map the four roles of [Team Architecture](docs/01-team-architecture.md) (A1.1) onto what Step 1 found. The **Boss** is the human who gave you this repository and is never substituted. The **Manager** is you, the bootstrapping agent. The **Executor** is the environment's code-writing agent at the default tier ([D1](docs/02-workflow-spec.md#d1-model-tiering): Tier-Mid by default; a higher tier, a specialty pool, or a metered seat is chosen only on the Boss's instruction — never as a bootstrap default); a weaker agent may fill the role, with the substitution recorded and package scoping tightened. **Collaborators** are not a seat to fill but the platform capabilities inventoried in [08](docs/08-dependencies.md), connected in Step 3. (The metered review and consultation seats of the surge runbook are invoked per campaign under D1.6 and [07](docs/07-dual-track-workflow.md); they are not standing roles and are not mapped here.) Every substitution is recorded in the deployment report; a role left unfilled is a fact to report, not a gap to hide.
 
 ## Step 3 — Credentials, Through the Gates
 
-Work through [Platform Access and Credentials](docs/05-platform-access-and-credentials.md) capability by capability. For each one, determine: already connected, connectable under an existing exact authorization, or blocked at a gate.
-
-- A credential action the Boss has already authorized **exactly** — this service, this action — proceeds, storing each secret only in its designated storage domain ([P3](docs/05-platform-access-and-credentials.md#p3-storage-domains)). Secrets are never echoed, logged, or copied into notes or reports; signing and release material never crosses storage domains ([D16.2](docs/02-workflow-spec.md#d16-no-go-list)).
-- A credential the Boss must type, a login or OAuth consent only the Boss can complete, a key that would be newly minted, a payment method, or a billing activation: **stop at the gate**. Present one item at a time, fully researched (what it unlocks, what it costs, what happens without it), and wait.
-- A capability that stays blocked: mark it `reserved`, record the blocker, and continue with the rest. A blocked capability never blocks the whole bootstrap.
+Work through [Platform Access and Credentials](docs/05-platform-access-and-credentials.md) capability by capability: already connected, connectable under an existing exact authorization, or blocked at a gate. A credential action the Boss has authorized **exactly** — this service, this action — proceeds, storing each secret only in its designated storage domain ([P3](docs/05-platform-access-and-credentials.md#p3-storage-domains)); secrets are never echoed, logged, or copied into notes or reports, and signing material never crosses storage domains ([D16.2](docs/02-workflow-spec.md#d16-no-go-list)). Anything the Boss must type or consent to, any newly minted key, any payment method or billing activation: **stop at the gate**, one item at a time, fully researched. A capability that stays blocked is marked `reserved` with its blocker, and the bootstrap continues — a blocked capability never blocks the whole bootstrap.
 
 ## Step 4 — Instantiate the Workspace
 
-Create the layout of [Quickstart — Day One](docs/90-quickstart.md#day-one-directories-and-templates): copy the spec documents, the templates, checklists, and scripts, and the root files this document belongs to (this bootstrap file, the changelog, the generated index) into the team's workspace. Fill the Always-on Rules from [templates/always-on-rules.md](templates/always-on-rules.md) with the Boss's red lines and settled decisions only, inside the 2,000-token budget ([D7.1](docs/02-workflow-spec.md#d7-always-on-rules-budget)). If the Boss has not yet stated red lines for a project, leave the template's placeholders in place and record the gap as an outstanding item — never invent red lines on the Boss's behalf. Confirm the workspace's backup destination before relying on it: a destination on an external service is a gate item if it needs an account, and credential material never enters a routine backup in plaintext — the encrypted disaster-recovery archive ([P3.5](docs/05-platform-access-and-credentials.md#p3-storage-domains)) is the only exception. Initialize version control before the first work product exists — the team's history is its recovery mechanism.
+Create the layout of [Quickstart — Day One](docs/90-quickstart.md#day-one-directories-and-templates): copy the spec documents, templates, checklists, scripts, and the root files (this bootstrap file, the changelog) into the team's workspace. Fill the Always-on Rules from [templates/always-on-rules.md](templates/always-on-rules.md) with the Boss's red lines and settled decisions only, inside the 2,000-token budget ([D7.1](docs/02-workflow-spec.md#d7-always-on-rules-budget)); where the Boss has stated no red lines yet, leave the placeholders and record the gap as an outstanding item — never invent red lines on the Boss's behalf. Confirm the workspace's backup destination before relying on it: an external service is a gate item if it needs an account, and credential material never enters a routine backup in plaintext (the encrypted archive of [P3.5](docs/05-platform-access-and-credentials.md#p3-storage-domains) is the only exception). Initialize version control before the first work product exists. Then run the corpus checks on the copied files: `python3 scripts/check-references.py` and `python3 scripts/validate-dispatch.py --self-test` must both pass.
 
-Then run the corpus checks on the copied files: `python3 scripts/check-references.py` and `python3 scripts/validate-dispatch.py --self-test` must both pass.
+## Step 5 — Self-Check
 
-## Step 5 — Run the Adoption Self-Check
+Execute this checklist end to end. Every item is either checked with evidence recorded inline (a command's output reference, a timestamp, an artifact path) or reported as failed with its blocker; a box is never checked on intention.
 
-Execute [checklists/adoption-self-check.md](checklists/adoption-self-check.md) end to end. Every item is either checked with evidence or reported as failed with its blocker. Fix what is fixable inside Class B; escalate gate items to the Boss, one at a time; never check a box on intention.
+- [ ] Roles mapped per Step 2; substitutions and unfilled roles recorded
+- [ ] Workspace layout matches the Quickstart Day One table; Always-on Rules within budget
+- [ ] Corpus checks pass (`check-references.py`; `validate-dispatch.py --self-test`)
+- [ ] Each quota the team depends on read once from its official source **before any Executor invocation**; value and timestamp recorded, refresh date where the pool has one, balance for metered seats ([D4](docs/02-workflow-spec.md#d4-quota-discipline)); quota snapshot hook wired and produced one snapshot
+- [ ] The Executor answers a trivial probe task in its real working environment (an actual invocation, not a version printout), can read and write its workspace, and a probe acquisition of the heavy-job lock succeeds
+- [ ] If a target project is already assigned, its build or test command runs end to end on the build environment; if none is assigned, this item is deferred to the first cycle and recorded as deferred
+- [ ] Device testing for the active stack profile: if adopted, one smoke run completed; if blocked or not adopted, recorded as `reserved` with the reason
+- [ ] One verification record written from a real run ([templates/verification-record.md](templates/verification-record.md))
+- [ ] A test notification sent through the team's real channel, with delivery evidence (the channel's delivery-status interface, or the Boss's confirmation)
+- [ ] A backup or sync of the workspace to the Step 4 destination completed once and verified readable, with no credential material in plaintext
+- [ ] A Session Handoff for the bootstrap session written and validated with `scripts/validate-dispatch.py`, its `negative_samples` covering the bootstrap's own failures and open items
+
+A failed item behind a gate is presented to the Boss as a Class A item, one at a time, while the remaining items continue. Any other failure is fixed inside Class B authority and only the failed and affected items are re-run (several checks have side effects — notifications, smoke runs — and are not re-fired wholesale); an item that fails twice with the same root cause is reported with the root cause named.
 
 ## Step 6 — Acceptance, First Cycle, Deployment Report
 
 The team is **operational** only when all three hold: the self-check passes, every failed item has been **accepted by the Boss**, and one complete real cycle has run. In order:
 
-1. Present the self-check outcome to the Boss. Failed items that sit behind a gate are presented one at a time (D0.1); the Boss accepts each failure, sends it back for fixing, or leaves the capability `reserved`.
+1. Present the self-check outcome to the Boss. Failed items behind a gate are presented one at a time (D0.1); the Boss accepts each failure, sends it back for fixing, or leaves the capability `reserved`.
 2. The Boss selects the first real task — a small one. The bootstrapping agent never picks a real task unprompted.
 3. Run one complete minimum cycle from the [Quickstart](docs/90-quickstart.md#the-minimum-set-three-disciplines): the task is packaged, executed, and returned as a [Result Envelope](templates/result-envelope.md).
-4. Only now, report the deployment, in this order:
-   - **Seat map** — who fills each seat, every substitution named, vacant seats stated.
-   - **Environment inventory** — hosts, persistence, quota sources.
-   - **Capability statuses** — each capability `proven`, with the real run that proved it (a reachability probe proves reachability, not the capability), or `reserved`, with its blocker.
-   - **Gate items outstanding** — anything still waiting on the Boss, one line each (they were already presented one at a time as they arose; this is the summary, not the presentation).
-   - **Self-check result** — pass, or the failures the Boss accepted in step 1.
+4. Only now, report the deployment: the role map with every substitution named; the environment inventory; each capability `proven` with the real run that proved it (a reachability probe proves reachability, not the capability) or `reserved` with its blocker; gate items still outstanding, one line each (they were already presented one at a time as they arose — this is the summary, not the presentation); and the self-check result.

@@ -51,14 +51,7 @@ This glossary is the single source of truth for playbook terminology. Each core 
 
 ## Current Product Mapping — Executor Model Tiers
 
-This section records the **current** product mapping for the abstract Model Tiers. It is a current mapping, not normative text: product names and effort levels change, and if a product is renamed or withdrawn, the abstract Tier names govern and this table is simply updated.
-
-| Abstract tier | Current product mapping |
-|---|---|
-| Tier-Mid (the default; routine work runs here) | Antigravity Neon, Medium effort |
-| Tier-High (complex batches; self-escalation under [D1](02-workflow-spec.md#d1-model-tiering)) | Antigravity Neon, High effort; heavy rework batches MAY use Antigravity Hydrogen, High effort |
-| Tier-XHigh (the tier above Tier-High; named use only) | Antigravity Neon, Extra-High effort |
-| Not for routine use | Antigravity Carbon family |
+The current product mapping for the abstract Model Tiers is maintained in [08 Dependencies](08-dependencies.md#current-product-mapping--executor-model-tiers), alongside the other current selections. The abstract Tier names are defined in [D1](02-workflow-spec.md#d1-model-tiering) and govern if a product is renamed or withdrawn.
 
 ## Infrastructure and Rules
 

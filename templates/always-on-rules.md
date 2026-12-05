@@ -40,7 +40,7 @@
 - No free-tier service is upgraded to a paid tier without Boss approval.
 
 ## Detail Index
-- Task Package format: templates/task-package.md. Release flow: checklists/release-gate.md.
+- Task Package format: templates/task-package.md. Release flow: templates/release-checklist.md.
 ```
 
 ### Content Allocation

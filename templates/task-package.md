@@ -12,7 +12,7 @@ root_cause_tag: <tag>
 
 # Task Package Template
 
-> Usage: The Manager copies this whole file — including the YAML front matter at the top — and completes it when assigning work. The front matter is the machine-checkable form of [D3](../docs/02-workflow-spec.md#d3-task-package-contract); validate a completed package with [scripts/validate-dispatch.py](../scripts/validate-dispatch.py) before dispatch (example: `python3 scripts/validate-dispatch.py <path-to-file.md>`). The front matter is the machine-checked source of truth; the body sections expand it, and on any conflict the front matter governs until the package is reissued. Acceptance criteria live in section 1, not in the front matter; budget is a track-level quantity (see [07](../docs/07-dual-track-workflow.md)) and is deliberately not a package field. Two tiers exist (see [D3](../docs/02-workflow-spec.md#d3-task-package-contract)): the **Lite tier** completes sections 1, 5, and the verification commands of section 4 only; the **Full tier** completes sections 1–6, and is mandatory for cross-module work, public-contract changes, and new features. Section 7 defines the format of the Executor's return report and is completed by the Executor. The Executor is autonomous on implementation; red lines constrain outcomes only.
+> Usage: The Manager copies this whole file — including the YAML front matter at the top — and completes it when assigning work. The front matter is the machine-checkable form of [D3](../docs/02-workflow-spec.md#d3-task-package-contract); validate a completed package with [scripts/validate-dispatch.py](../scripts/validate-dispatch.py) before dispatch (example: `python3 scripts/validate-dispatch.py <path-to-file.md>`). The front matter is the machine-checked source of truth; the body sections expand it, and on any conflict the front matter governs until the package is reissued. Acceptance criteria live in section 1, not in the front matter; budget is a track-level quantity (see [07](../docs/07-dual-track-workflow.md)) and is deliberately not a package field. Two tiers exist (see [D3](../docs/02-workflow-spec.md#d3-task-package-contract)): the **Lite tier** completes sections 1, 5, and the verification commands of section 4 only; the **Full tier** completes sections 1–6, and is mandatory for cross-module work, public-contract changes, and new features. The Executor's return format is the Result Envelope ([result-envelope.md](result-envelope.md), [D3.9](../docs/02-workflow-spec.md#d3-task-package-contract)). The Executor is autonomous on implementation; red lines constrain outcomes only.
 
 ---
 
@@ -58,13 +58,7 @@ root_cause_tag: <tag>
 
 - Standalone commits; message format: <agreed prefix and style>
 - Test counts are reported automatically by script; a net decrease in the test count is flagged to the Manager (see [D3.5](../docs/02-workflow-spec.md#d3-task-package-contract)). No manual reconciliation.
-- Root-cause tag for this batch: <tag>
-
-### 7. Executor Report Format
-
-- Completion reported against the acceptance criteria, item by item, with evidence (test results, build output).
-- References outside the map: handled per D3.4 — the Executor closes the loop itself except at No-Go Zones and public contracts, which are reported first.
-- Objections (ambiguous package / risk to existing behavior / significantly simpler approach): stated in the report; silent execution under an Objection condition is prohibited.
+- Root-cause tag for this batch: <tag, or `none` for a first-attempt package (see [D3.6](../docs/02-workflow-spec.md#d3-task-package-contract))>
 
 ## Completion Criteria
 

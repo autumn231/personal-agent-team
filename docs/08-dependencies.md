@@ -16,17 +16,28 @@ This table is the **single source of truth** for dependency figures: free-tier a
 | Training and stress compute | Kaggle | 30 GPU-hours and 20 TPU-hours per week | Weekly quotas and billing rules set by the provider (failed sessions bill in full, see [L2](06-field-lessons.md#l2-failed-session-billing)) | — | Google Colab (fallback below) | In use |
 | Training compute (fallback) | Google Colab | Free tier available | Free-tier policy may change without notice | — | Kaggle (primary) | Standby |
 | Overflow compute | Modal | USD 30 of free credit per month | Credit program may change; spend is approval-gated | Monthly reset | — | Standby |
-| Code hosting and CI | GitHub | 2,000 CI minutes per month | Free-tier minutes set by the provider | — | Build Machine retains full runs (see D13.3) | In use |
+| Code hosting and CI | GitHub | 2,000 CI minutes per month | Free-tier minutes set by the provider | — | Build Machine retains full runs | In use |
 | AI subscription seats (Manager, Executor) | Google AI Pro / Antigravity | Included with the subscription | Plan terms and quota policy may change | Subscription term | Metered seats for the same model families (see [07](07-dual-track-workflow.md)) | In use |
 | Metered model seats | Haoyong API (hhyapi.cc) | None (per-token billing) | Pricing and availability set by the provider | — | Any OpenAI-compatible or Anthropic-native relay; seats are pluggable (see [07](07-dual-track-workflow.md)) | In use, closed by default |
 | Network egress | URNetwork | 30 GiB of traffic per day | Free-tier allowance set by the provider | Daily reset | — | In use |
 | Notification | Push service (see the Access Inventory, [P1](05-platform-access-and-credentials.md#p1-access-inventory)) | 300 messages per day | Free-tier allowance set by the provider | Daily reset | — | In use |
 | Deployment | EdgeOne Pages | Free tier, sufficient for small projects | Free-tier limits set by the provider | — | Evaluate a paid tier only after limits are exceeded | In use |
 | Build hosting | InstaBox (free-tier cloud development machine) | One free-tier instance | Free-tier terms set by the provider; the machine sleeps when idle | — | A self-owned idle machine | In use |
-| Video rendering hosting | Altare (free-tier sandbox server) | ≈1 vCPU / 4 GB RAM class, 20 GB disk | Free-tier terms set by the provider | — | Video jobs queue on the Build Machine | In use (on demand) |
-| 3D rendering hosting | Nodaroo (free-tier container) | 2 vCPU / 6 GB RAM, 50 GB disk | Free-tier terms set by the provider | — | Rendering jobs queue on the Editing Node | In use (on demand) |
+| Video rendering hosting | Altare (free-tier sandbox server) | ≈1 vCPU / 4 GB RAM class, 20 GB disk | Free-tier terms set by the provider | — | Jobs queue at the Manager Environment until the node is available (star topology, [A9.7](01-team-architecture.md#a9-environment-topology)) | In use (on demand) |
+| 3D rendering hosting | Nodaroo (free-tier container) | 2 vCPU / 6 GB RAM, 50 GB disk | Free-tier terms set by the provider | — | Jobs queue at the Manager Environment until the node is available (star topology, [A9.7](01-team-architecture.md#a9-environment-topology)) | In use (on demand) |
+
+## Current Product Mapping — Executor Model Tiers
+
+This section records the **current** product mapping for the abstract Model Tiers of [D1](02-workflow-spec.md#d1-model-tiering). It is a current mapping, not normative text: product names and effort levels change, and if a product is renamed or withdrawn, the abstract Tier names govern and this table is simply updated.
+
+| Abstract tier | Current product mapping |
+|---|---|
+| Tier-Mid (the default; routine work runs here) | Antigravity Neon, Medium effort |
+| Tier-High (complex batches; self-escalation under D1) | Antigravity Neon, High effort; heavy rework batches MAY use Antigravity Hydrogen, High effort |
+| Tier-XHigh (the tier above Tier-High; named use only) | Antigravity Neon, Extra-High effort |
+| Not for routine use | Antigravity Carbon family |
 
 ## Cross-References
 
-- [01 · Team Architecture](01-team-architecture.md) — the Collaborator table (A5) states functions and exhaustion actions; figures live here.
-- [02 · Development Workflow Spec](02-workflow-spec.md) — D12 (device testing) and D13 (CI split) point here for their figures.
+- [01 · Team Architecture](01-team-architecture.md) — the Collaborator rules (A6) point here: this document is the single registry for functions, providers, limits, and exhaustion actions.
+- [02 · Development Workflow Spec](02-workflow-spec.md) — D12 (device testing) points here for its figures; the CI-split field test is recorded in its Appendix A.

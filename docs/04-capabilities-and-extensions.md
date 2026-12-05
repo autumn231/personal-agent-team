@@ -38,11 +38,15 @@ Long-running jobs (e.g., GPU training, inference) run under four rule groups:
 
 ### C4.3 Code-Driven Video Pipeline
 
+*On-demand pipeline: load this section when a video job opens; it is not part of the always-on core.*
+
 - C4.3.1 Division of labor: the Executor authors the video project (the reference implementation is a Remotion project) and the compositing scripts, and completes local deterministic self-checks (e.g., type checking) before handoff, attaching the render command and checkpoints (see [D6.3](02-workflow-spec.md#d6-tiered-verification)). The Manager reviews, relays the job through the Manager Environment to the [Editing Node](00-glossary.md#infrastructure-and-rules), and accepts by frame sampling.
 - C4.3.2 Node and asset boundaries: video rendering toolchains (headless browsers, media compositing tools) are NOT installed on the Build Machine, and raw media originals MUST NOT reside there. Originals are canonical in the Manager Environment and reach the Editing Node per job, listed in the Task Package's asset manifest (see [D3.8](02-workflow-spec.md#d3-task-package-contract) and [A9.8](01-team-architecture.md#a9-environment-topology)).
 - C4.3.3 Acceptance gates, in order: storyboard confirmation by the Boss → keyframe still review (stills are produced on the Editing Node) → full render → frame sampling and per-stream verification of the final media (see [L5](06-field-lessons.md#l5-verify-every-stream-of-a-media-deliverable)).
 
 ### C4.4 3D Modeling and Rendering Pipeline
+
+*On-demand pipeline: load this section when a 3D job opens; it is not part of the always-on core.*
 
 - C4.4.1 Tool relay: modeling runs in a headless parametric modeling engine (the reference implementation is Forma, a Rust engine that evaluates modeling code to watertight meshes in milliseconds) and exports an interchange model (.glb). Lighting, materials, and camera work and the final render run in a headless 3D suite (the reference implementation is Blender) on the [Rendering Node](00-glossary.md#infrastructure-and-rules).
 - C4.4.2 Division of labor: the Executor authors the modeling code and the render scripts and completes local deterministic self-checks (evaluation reports, script syntax checks) before handoff, attaching the render command and checkpoints. The Manager relays the job to the Rendering Node and accepts by image review.
@@ -56,25 +60,27 @@ Long-running jobs (e.g., GPU training, inference) run under four rule groups:
 
 ## Reserved Extension Paths
 
+Reserved items MUST NOT be cited as capabilities. Each path below is recorded in one line: what it is, and what would have to be true before it is enabled.
+
 ### C6 Additional Stack Profiles
 
-- Status: reserved. The general layer is stack-independent; exactly one implementation profile (Android, [03](03-android-profile.md)) is proven. Profiles for web, backend services, and data pipelines occupy reserved slots (new numbered documents in `docs/`). Each profile MUST pass field testing on its own stack before its status changes to proven.
+- Status: reserved. Only the Android profile ([03](03-android-profile.md)) is proven; web, backend, and data-pipeline profiles occupy reserved slots and must pass field testing on their own stack before their status changes.
 
 ### C7 Multiple or Substituted Executors
 
-- Status: reserved. Only a single Executor is proven. Parallel Executors and substitution of other coding agents are untested: the Task Package contract and the acceptance split are Executor-independent by design, but instruction-following, context management, and failure modes differ between agents. Any substitution MUST be trialed on small batches before scale-up.
+- Status: reserved. A single Executor is proven; substitution or parallelism is untested (instruction-following and failure modes differ per agent) and must be trialed on small batches before scale-up.
 
 ### C8 Role Fission
 
-- Status: reserved. At larger scale the Manager role splits into dedicated reviewer (review only, no packaging), dedicated tester (owns tests and baselines), and dedicated operator (owns machines and quota). The trigger condition is a review backlog that persists for two consecutive weeks, measured as Executor reports still awaiting Manager review at the close of each of those weeks. Below that trigger, fission is not cost-effective.
+- Status: reserved. The Manager splits into dedicated reviewer, tester, and operator only when a review backlog persists for two consecutive weeks; below that trigger, fission is not cost-effective.
 
 ### C9 Paid-Tier Expansion
 
-- Status: reserved. Each Collaborator has a predefined upgrade point (metered compute, a higher device-testing tier, CI minute packs, a larger Build Machine). Upgrade requires both conditions: (a) the free tier falls short in two consecutive weeks; (b) the bottleneck is confirmed at that Collaborator. Advance payment and payment methods kept on file are prohibited (see [D16.1](02-workflow-spec.md#d16-no-go-list)).
+- Status: reserved. A Collaborator upgrades only when its free tier falls short in two consecutive weeks and the bottleneck is confirmed at that Collaborator; advance payment and payment methods on file are prohibited ([D16.1](02-workflow-spec.md#d16-no-go-list)).
 
 ### C10 Deeper Automation
 
-- Status: reserved. Full release automation (automatic merge and distribution after acceptance) and delivery to additional platforms are mechanical extensions of C1. One step is excluded from automation by decision: Boss final acceptance on a real device (see [A2.3](01-team-architecture.md#a2-boss)).
+- Status: reserved. Full release automation is a mechanical extension of C1; one step is excluded by decision and never automates: Boss final acceptance on a real device ([A2.3](01-team-architecture.md#a2-boss)).
 
 ## Cross-References
 

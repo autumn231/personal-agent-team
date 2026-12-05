@@ -42,22 +42,13 @@ Acquisition paths are console or settings-page procedures, stated as of writing;
 
 ## P3 Storage Domains
 
-Exactly two storage domains exist. Every credential is assigned to exactly one domain at acquisition time. The Editing Node and the Rendering Node are zero-credential spokes: no credential of either domain is stored on them (see [A9.7](01-team-architecture.md#a9-environment-topology)).
+Exactly two storage domains exist. Every credential is assigned to exactly one domain at acquisition time, and is stored at its point of use: builds, signing, and long-running jobs execute on the Build Machine, so their credentials reside there and nowhere else; the Manager Environment is a constrained sandbox with no build capability, so it holds no build credentials. Separation limits blast radius: compromise of the coordination domain exposes no signing material, and compromise of the Build Machine exposes no coordination tokens beyond the tools running there. The Editing Node and the Rendering Node are zero-credential spokes: no credential of either domain is stored on them (see [A9.7](01-team-architecture.md#a9-environment-topology)).
 
 - P3.1 **Credential Vault** (Manager-side secure store). Contents: coordination-class credentials only — code hosting tokens, notification tokens, edge hosting tokens, and the API tokens of compute platforms that the Manager calls directly for orchestration and quota reads.
 - P3.2 **Build-Machine-Only**. Contents: signing keys and release keystores; runtime tokens consumed by tools executing on the Build Machine (e.g., metered compute tokens); OAuth token caches of tools running on the Build Machine; service account key files used by test tooling on the Build Machine.
 - P3.3 A Build-Machine-Only credential MUST NOT be copied to the Credential Vault, to the Manager Environment, or to any repository, and MUST NOT be included in any routine backup (such as a scheduled mirror sync) in plaintext. A Credential Vault credential MUST NOT be written into a repository or a routine backup. The sole exception to this clause is the encrypted disaster-recovery archive of P3.5.
 - P3.4 Runtime OAuth token caches are assigned by the machine that hosts the tool. A cache on the Build Machine is a Build-Machine-Only credential (see P3.2). A cache in the Manager Environment belongs to the Credential Vault domain. A cache MUST NOT be copied between machines.
 - P3.5 **Encrypted disaster-recovery backup.** For disaster recovery only, credential material — including signing material — MAY be archived in an AES-256 encrypted backup. The encryption passphrase is held exclusively by the Boss; neither the Manager nor the Executor holds it. Whenever a credential is added, rotated, or revoked, the archive MUST be regenerated so that stale copies do not drift. This playbook states the encryption and custody principle only: file inventories, copy counts, archive filenames, and storage locations are operational secrets and MUST NOT be documented in this repository.
-
-## P4 Storage Rationale
-
-Rationale, stated as rules of placement:
-
-- P4.1 Credentials are stored at the point of use. Builds, signing, and long-running jobs execute on the Build Machine; their credentials reside there and nowhere else.
-- P4.2 The Manager Environment is a temporary sandbox with constrained storage and compute. It holds no build capability; therefore it holds no build credentials.
-- P4.3 A signing key that leaves the Build Machine in plaintext enlarges the leak surface with no operational benefit. Plaintext export is prohibited regardless of destination (see [D16.2](02-workflow-spec.md#d16-no-go-list)); the sole exception is the encrypted disaster-recovery archive of P3.5.
-- P4.4 Separation limits blast radius: compromise of the coordination domain exposes no signing material; compromise of the Build Machine exposes no coordination tokens beyond the tools running there.
 
 ## P5 Handling Prohibitions
 
@@ -70,7 +61,7 @@ Rationale, stated as rules of placement:
 
 - P6.1 OAuth access tokens are short-lived (approximately 1 hour for Google OAuth). An expired access token is refreshed by a real API call through the tool; a failed refresh indicates the refresh token, not the access token, is the problem.
 - P6.2 OAuth applications in Testing publishing status (Google) issue refresh tokens that expire 7 days after issuance, regardless of activity. On expiry, the remedy is a full re-run of the authorization flow; no server-side recovery exists.
-- P6.3 A cloud project used for free-tier services MUST NOT be linked to a billing account. Linking billing changes the plan (e.g., Firebase Spark to Blaze) and can activate trial credit the operator intends to avoid. Console upgrade prompts for such projects MUST NOT be confirmed.
+- P6.3 The billing red line is [D16.1](02-workflow-spec.md#d16-no-go-list): a cloud project used for free-tier services MUST NOT be linked to a billing account. Console upgrade prompts for such projects MUST NOT be confirmed.
 - P6.4 On suspected compromise: revoke at the issuing console first, then re-acquire per P1, then update the storage domain. Rotation order matters: revocation before re-acquisition prevents two live credentials.
 - P6.5 For the network egress capability (see P1), a stored API key that returns HTTP 401 MUST be treated as expired. The remedy is to mint a fresh key from the authorization code held in the Credential Vault; the stale key MUST NOT be retried repeatedly.
 
