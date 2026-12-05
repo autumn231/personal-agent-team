@@ -22,6 +22,7 @@ The pipeline outgrew its two-environment shape: video and 3D production gained d
 - **Deterministic self-checks extended** ([D6.3](docs/02-workflow-spec.md#d6-tiered-verification)): media and 3D handoffs require the stack's local deterministic self-checks plus the reproducible render command and checkpoints before the Manager relays the job.
 - **Credential-export prohibitions narrowed to plaintext** ([P3.3](docs/05-platform-access-and-credentials.md#p3-storage-domains), [P4.3](docs/05-platform-access-and-credentials.md#p4-storage-rationale), [D16.2](docs/02-workflow-spec.md#d16-no-go-list), [AND3.5](docs/03-android-profile.md#and3-remote-build-machine-operation), [templates/always-on-rules.md](templates/always-on-rules.md)): routine backups and repositories remain absolutely closed to plaintext credentials; the encrypted archive of P3.5 is the single stated exception.
 - **Role definitions extended** ([docs/00](docs/00-glossary.md), [docs/01](docs/01-team-architecture.md)): the Manager's relay and visual-acceptance duties and the Executor's media remit are stated; the Glossary gains Editing Node, Rendering Node, Single-Copy Rule, and Skill Parking.
+- **READMEs slimmed**: both READMEs drop their tables of contents, group the capability inventory (compute, hosting, and the render nodes consolidated), merge the two render-node entries, and tighten the mechanism and adoption sections. No clause, fact, or link target changed.
 
 ### Fixed
 
