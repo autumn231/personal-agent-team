@@ -112,8 +112,8 @@ flowchart TB
 
 | 目录 | 内容 |
 |---|---|
-| `docs/` | 规范正文（均为英文）：[术语表](docs/00-glossary.md)、[团队架构](docs/01-team-architecture.md)、[工作流规范](docs/02-workflow-spec.md)、[Android 技术栈包](docs/03-android-profile.md)、[能力与拓展](docs/04-capabilities-and-extensions.md)、[平台接入与凭证](docs/05-platform-access-and-credentials.md)、[实测经验与教训](docs/06-field-lessons.md)、[双流程（席位与成本模式）](docs/07-dual-track-workflow.md)、[依赖清单](docs/08-dependencies.md)（额度与到期日单一来源）、[快速上手](docs/90-quickstart.md)；根目录另有 [更新日志](CHANGELOG.md) 与 [交叉引用索引](index.md) |
-| `templates/` | [任务包](templates/task-package.md)、[交接摘要](templates/session-handoff.md)、[验证记录](templates/verification-record.md)、[常开规则范本](templates/always-on-rules.md)、[发版交付与验收清单](templates/release-checklist.md)（均为英文） |
+| `docs/` | 规范正文（均为英文）：[术语表](docs/00-glossary.md)、[团队架构](docs/01-team-architecture.md)、[工作流规范](docs/02-workflow-spec.md)、[Android 技术栈包](docs/03-android-profile.md)、[能力与拓展](docs/04-capabilities-and-extensions.md)、[平台接入与凭证](docs/05-platform-access-and-credentials.md)、[实测经验与教训](docs/06-field-lessons.md)、[双流程（席位与成本模式）](docs/07-dual-track-workflow.md)、[依赖清单](docs/08-dependencies.md)（额度与到期日单一来源）、[快速上手](docs/90-quickstart.md)；根目录另有 [Agent 接手入口](AGENT_BOOTSTRAP.md)、[更新日志](CHANGELOG.md) 与 [交叉引用索引](index.md) |
+| `templates/` | [任务包](templates/task-package.md)、[回执](templates/result-envelope.md)、[交接摘要](templates/session-handoff.md)、[验证记录](templates/verification-record.md)、[常开规则范本](templates/always-on-rules.md)、[发版交付与验收清单](templates/release-checklist.md)（均为英文） |
 | `checklists/` | [额度熔断清单](checklists/quota-circuit-breaker.md)、[发版门禁](checklists/release-gate.md)、[规则瘦身复核](checklists/rules-pruning.md)（均为英文） |
 | `scripts/` | [重型任务互斥锁](scripts/heavy-lock.sh)、[Gradle 双缓存](scripts/gradle-dual-cache.md)、[云真机冒烟](scripts/testlab-smoke.sh)、[用量快照钩子](scripts/usage-snapshot-hook.sh) |
 

@@ -9,6 +9,8 @@ scope: The two-hour on-ramp — smallest setup that runs one full cycle of the w
 
 This is the on-ramp: the smallest subset of the playbook that runs one complete cycle end to end. Everything beyond this page is adopted later, on demand. The target is to go from an empty workspace to one finished cycle in **about two hours**. Terms follow the [Glossary](00-glossary.md).
 
+An agent adopting this playbook end to end — environment inspection, seat mapping, credential gates, self-check — starts from [AGENT_BOOTSTRAP.md](../AGENT_BOOTSTRAP.md), which drives this quickstart as its instantiation step.
+
 ## Day One: Directories and Templates
 
 Create the workspace layout and copy in the templates:
@@ -16,8 +18,8 @@ Create the workspace layout and copy in the templates:
 | Path | Contents |
 |---|---|
 | `docs/` | Your copy of the spec documents (00–08 plus this quickstart, 90, of this repository), pruned to what your stack needs |
-| `templates/` | [task-package.md](../templates/task-package.md), [session-handoff.md](../templates/session-handoff.md), [verification-record.md](../templates/verification-record.md), [release-checklist.md](../templates/release-checklist.md), [always-on-rules.md](../templates/always-on-rules.md) |
-| `checklists/` | [quota-circuit-breaker.md](../checklists/quota-circuit-breaker.md), [release-gate.md](../checklists/release-gate.md), [rules-pruning.md](../checklists/rules-pruning.md) |
+| `templates/` | [task-package.md](../templates/task-package.md), [result-envelope.md](../templates/result-envelope.md), [session-handoff.md](../templates/session-handoff.md), [verification-record.md](../templates/verification-record.md), [release-checklist.md](../templates/release-checklist.md), [always-on-rules.md](../templates/always-on-rules.md) |
+| `checklists/` | [quota-circuit-breaker.md](../checklists/quota-circuit-breaker.md), [release-gate.md](../checklists/release-gate.md), [rules-pruning.md](../checklists/rules-pruning.md), [adoption-self-check.md](../checklists/adoption-self-check.md) |
 | `scripts/` | [check-references.py](../scripts/check-references.py), [validate-dispatch.py](../scripts/validate-dispatch.py), plus your quota snapshot hook (reference: [usage-snapshot-hook.sh](../scripts/usage-snapshot-hook.sh)) — the minimum subset; the remaining scripts (the lock, the smoke-round template, the cache configuration) are adopted with the clauses that use them (D10, D12) |
 
 Fill in the Always-on Rules template first, under its 2,000-token budget: red lines and settled decisions only. Everything else stays on demand.

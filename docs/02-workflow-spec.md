@@ -10,7 +10,7 @@ status: proven
 
 - The Manager MUST complete all research before presenting a decision item, and MUST present items one at a time (D0).
 - All batches of one job MUST run in a single Session (D2.1); a Session MUST be split proactively at 3–4 batches or half the context window (D2.2), and every handoff MUST include negative samples (D2.3).
-- Work MUST be packaged as a Task Package, Lite or Full (D3.2); the Full tier is mandatory for cross-module changes, public-contract changes, and new features (D3.3).
+- Work MUST be packaged as a Task Package, Lite or Full (D3.2); the Full tier is mandatory for cross-module changes, public-contract changes, and new features (D3.3); every return MUST arrive as a Result Envelope (D3.9).
 - Quota, balances, and status MUST be pulled from official sources only and MUST NOT be estimated or reconstructed from a local ledger (D4.5).
 - Deterministic checks MUST run before any model review (D6.3); acceptance MUST cite a written verification record (D6.7).
 - The Always-on Rules MUST NOT exceed 2,000 tokens (D7.1).
@@ -27,6 +27,8 @@ This document defines the workflow rules in two layers: a general layer that app
 This revision (2026-12-03) is the post-audit simplified edition: it folds in two full workflow audits (thirteen optimizations and thirteen small-team simplifications), three adoptions from an external fresh-context review methodology, a seven-item spec slimming, and the dual-track seat model. See [CHANGELOG.md](../CHANGELOG.md).
 
 The 2026-12-05 revision extends the environment topology to four nodes in a star (see [A9.7](01-team-architecture.md#a9-environment-topology) and [A9.8](01-team-architecture.md#a9-environment-topology) in the Team Architecture document), adds the asset-manifest rule (D3.8), extends deterministic self-checks to media and 3D handoffs (D6.3), adds skill parking (D7.5), and admits the encrypted disaster-recovery archive as the single exception to the credential-export prohibitions (D16.2, [P3.5](05-platform-access-and-credentials.md#p3-storage-domains)).
+
+A further 2026-12-05 revision adds the Result Envelope (D3.9), the agent bootstrap entry point ([AGENT_BOOTSTRAP.md](../AGENT_BOOTSTRAP.md)), and the adoption self-check checklist, completing the agent-facing adoption path: bootstrap, self-check, first cycle.
 
 ---
 
@@ -75,8 +77,9 @@ The current product mapping of the tiers above — which named models and effort
 - D3.6 **Root-cause tags.** Every Task Package carries a root-cause tag, so that repeated failures are counted per root cause rather than per attempt. The tag feeds the rescue triggers of the surge track (see [07](07-dual-track-workflow.md)).
 - D3.7 A Task Package constrains outcomes, not the implementation path. If the Executor identifies a better implementation path, the Executor takes that path and states the substitution in the report. The Executor MUST halt and raise an [Objection](00-glossary.md#work-units-and-artifacts) under the conditions defined in [A4.4](01-team-architecture.md#a4-executor).
 - D3.8 **Asset manifest for cross-node media and 3D packages.** A Task Package that sends media or 3D work to a render node MUST attach an asset manifest: the assets by relative path, with format specifications (resolution, frame rate, duration, sampling). Raw media originals are canonical in the Manager Environment and MUST NOT be copied to the Build Machine (see [A9.8](01-team-architecture.md#a9-environment-topology)).
+- D3.9 **Result Envelope.** Every Executor return MUST be delivered as a Result Envelope (template: [templates/result-envelope.md](../templates/result-envelope.md)), the machine-checkable mirror of the Task Package: job and batch identifiers, the package's root-cause tag, a status of `complete`, `partial`, or `blocked`, commit SHAs, modified files, verification commands with their results, artifact locations, and remaining issues. The envelope is validated with the same validator as the package before the Manager reviews the work. An unstructured chat reply is not a delivery. Objections (D3.7) travel inside the envelope, in its Remaining Issues section.
 
-  The machine-checkable form of this contract is the front matter of [templates/task-package.md](../templates/task-package.md); field completeness is validated by [scripts/validate-dispatch.py](../scripts/validate-dispatch.py) before dispatch.
+  The machine-checkable forms of this contract are the front matter of [templates/task-package.md](../templates/task-package.md) (dispatch) and [templates/result-envelope.md](../templates/result-envelope.md) (return, D3.9); field completeness is validated by [scripts/validate-dispatch.py](../scripts/validate-dispatch.py) before dispatch and again before review.
 
 ## D4 Quota Discipline
 

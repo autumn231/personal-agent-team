@@ -2,6 +2,16 @@
 
 All notable changes to this playbook are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); entries are dated rather than versioned, matching how the playbook itself is maintained.
 
+## [2026-12-05] — Agent bootstrap, result envelope, adoption self-check
+
+The adoption path is completed on the agent side: an agent handed this repository can now bring the team up itself, stopping only at the Boss gates.
+
+### Added
+
+- **Agent bootstrap entry point** (`AGENT_BOOTSTRAP.md`, repository root): read order, environment inspection, seat mapping with recorded substitutions, credential acquisition through the three Boss gates (credential entry, payment, irreversible operations), workspace instantiation, self-check, and a deployment report. Capabilities are never marked proven before they have run.
+- **Result Envelope** ([D3.9](docs/02-workflow-spec.md#d3-task-package-contract), `templates/result-envelope.md`): every Executor return arrives as the machine-checkable mirror of the Task Package — status (complete / partial / blocked), commit SHAs, modified files, verification commands with results, artifacts, remaining issues. `scripts/validate-dispatch.py` validates envelopes alongside packages and handoffs (three new self-test cases, including a blocked envelope that names no issue).
+- **Adoption self-check** (`checklists/adoption-self-check.md`): seats and workspace, corpus integrity, Executor reachability, quota sources, verification path, communication and recovery — each item checked with evidence or reported with its blocker; the team is not operational while an item is silently unchecked.
+
 ## [2026-12-05] — Four-node topology, media pipelines, encrypted disaster recovery
 
 The pipeline outgrew its two-environment shape: video and 3D production gained dedicated free-tier nodes, the credential backup policy gained an encrypted disaster-recovery path, and the Executor's skill inventory gained a parking mechanism. A factual correction is included: the reference Build Machine runs on a free-tier instance, and earlier "rented / paid rental" wording is corrected wherever it appeared.

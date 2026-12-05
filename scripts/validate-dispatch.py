@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""Validate a Task Package or Session Handoff file before dispatch.
+"""Validate a Task Package, Session Handoff, or Result Envelope file.
 
-Zero-dependency (Python standard library only). The two templates carry
-their machine-checkable fields as YAML front matter; this script checks a
-completed instance:
+Zero-dependency (Python standard library only). The templates carry
+their machine-checkable fields as YAML front matter; this script checks
+a completed instance:
 
 - required fields are present, non-empty, and actually filled in
   (an unfilled `<placeholder>` counts as missing);
 - `tier` of a Task Package is `lite` or `full`;
+- `status` of a Result Envelope is `complete`, `partial`, or `blocked`,
+  and a `partial` or `blocked` envelope names at least one real
+  remaining issue (D3.9);
 - `negative_samples` of a Session Handoff is present and non-empty
   (D2.3: the field MUST NOT be omitted);
 - a Task Package carries its numbered body sections (all six for the
@@ -41,6 +44,11 @@ REQUIRED = {
         "lists": ["completed_batches", "key_decisions", "open_questions",
                   "negative_samples"],
     },
+    "result-envelope": {
+        "scalars": ["job", "batch", "status", "root_cause_tag"],
+        "lists": ["commits", "modified_files", "verification", "artifacts",
+                  "remaining_issues"],
+    },
 }
 
 FIX_HINTS = {
@@ -55,6 +63,12 @@ FIX_HINTS = {
     "key_decisions": "add at least one entry under `key_decisions:`",
     "open_questions": "add at least one entry under `open_questions:` (write `none` as an entry if there are truly none)",
     "negative_samples": "add at least one entry under `negative_samples:` — this field is mandatory (D2.3)",
+    "status": "set `status: complete`, `status: partial`, or `status: blocked` in the front matter (D3.9)",
+    "commits": "add at least one entry under `commits:` (the batch's commit SHAs)",
+    "modified_files": "add at least one entry under `modified_files:`",
+    "verification": "add at least one entry under `verification:` (command — result, as executed)",
+    "artifacts": "add at least one entry under `artifacts:` (path or link; write `none` if the batch produced none)",
+    "remaining_issues": "add at least one entry under `remaining_issues:` (write `none` if there are none)",
     "rework_summary": "trim `rework_summary` to at most 8 KB, root-cause first (D6.4); reference the full log by path",
 }
 
@@ -112,10 +126,12 @@ def validate(path, text):
     if kind not in REQUIRED:
         base = os.path.basename(path)
         kind = {"task-package.md": "task-package",
-                "session-handoff.md": "session-handoff"}.get(base, "")
+                "session-handoff.md": "session-handoff",
+                "result-envelope.md": "result-envelope"}.get(base, "")
     if kind not in REQUIRED:
-        return ["cannot determine document type — set `type: task-package` "
-                "or `type: session-handoff` in the front matter"]
+        return ["cannot determine document type — set `type: task-package`, "
+                "`type: session-handoff`, or `type: result-envelope` in the "
+                "front matter"]
     spec = REQUIRED[kind]
     for key in spec["scalars"] + spec["lists"]:
         if not is_filled(fields.get(key)):
@@ -125,6 +141,20 @@ def validate(path, text):
         if fields["tier"] not in ("lite", "full"):
             errors.append("field `tier` must be `lite` or `full`, got %r — fix: %s"
                           % (fields["tier"], FIX_HINTS["tier"]))
+    if kind == "result-envelope" and is_filled(fields.get("status")):
+        if fields["status"] not in ("complete", "partial", "blocked"):
+            errors.append("field `status` must be `complete`, `partial`, or "
+                          "`blocked`, got %r — fix: %s"
+                          % (fields["status"], FIX_HINTS["status"]))
+        elif fields["status"] in ("partial", "blocked"):
+            issues = fields.get("remaining_issues")
+            named = [v for v in issues if isinstance(v, str)
+                     and v.strip().lower() != "none"] \
+                if isinstance(issues, list) else []
+            if not named:
+                errors.append("`status` is %r but `remaining_issues` names no "
+                              "issue — fix: name the blocker or gap under "
+                              "`remaining_issues:` (D3.9)" % fields["status"])
     if kind == "session-handoff" and not is_filled(fields.get("negative_samples")):
         if not any("negative_samples" in e for e in errors):
             errors.append("field `negative_samples` is empty — fix: %s"
@@ -230,17 +260,84 @@ negative_samples:
 # Session Handoff
 """
 
+VALID_ENVELOPE = """---
+type: result-envelope
+job: demo-job
+batch: batch-1
+status: complete
+root_cause_tag: empty-input
+commits:
+  - 0123abc
+modified_files:
+  - src/export/api.py
+verification:
+  - pytest tests/test_export.py -q — exit 0: 42 passed
+artifacts:
+  - build/export-fix.zip
+remaining_issues:
+  - none
+---
+
+# Result Envelope
+"""
+
+INVALID_ENVELOPE_BLOCKED = """---
+type: result-envelope
+job: demo-job
+batch: batch-1
+status: blocked
+root_cause_tag: empty-input
+commits:
+  - none
+modified_files:
+  - none
+verification:
+  - none
+artifacts:
+  - none
+remaining_issues:
+  - none
+---
+
+# Result Envelope
+"""
+
+INVALID_ENVELOPE = """---
+type: result-envelope
+job: demo-job
+batch: batch-1
+status: done
+root_cause_tag: empty-input
+commits:
+  - 0123abc
+modified_files:
+  - src/export/api.py
+verification:
+  - pytest tests/test_export.py -q — 42 passed
+artifacts:
+remaining_issues:
+  - none
+---
+
+# Result Envelope
+"""
+
 
 def self_test():
     cases = [
         ("valid task package", VALID_PACKAGE, True),
         ("valid session handoff", VALID_HANDOFF, True),
+        ("valid result envelope", VALID_ENVELOPE, True),
         ("invalid task package (bad tier, placeholder, missing fields)",
          INVALID_PACKAGE, False),
         ("invalid task package (full tier, body sections missing)",
          INVALID_PACKAGE_NO_SECTIONS, False),
         ("invalid session handoff (negative_samples empty)",
          INVALID_HANDOFF, False),
+        ("invalid result envelope (bad status, artifacts empty)",
+         INVALID_ENVELOPE, False),
+        ("invalid result envelope (blocked, no issue named)",
+         INVALID_ENVELOPE_BLOCKED, False),
     ]
     failed = 0
     with tempfile.TemporaryDirectory() as tmp:

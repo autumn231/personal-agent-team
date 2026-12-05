@@ -42,14 +42,14 @@ Every clause ID in the corpus: where it is defined, and which files cite it.
 | A9.6 | [docs/01-team-architecture.md#a9-environment-topology](docs/01-team-architecture.md#a9-environment-topology) | index.md |
 | A9.7 | [docs/01-team-architecture.md#a9-environment-topology](docs/01-team-architecture.md#a9-environment-topology) | CHANGELOG.md, docs/02-workflow-spec.md, docs/05-platform-access-and-credentials.md, index.md |
 | A9.8 | [docs/01-team-architecture.md#a9-environment-topology](docs/01-team-architecture.md#a9-environment-topology) | CHANGELOG.md, docs/00-glossary.md, docs/02-workflow-spec.md, docs/04-capabilities-and-extensions.md, index.md |
-| D0 | [docs/02-workflow-spec.md#d0-meta-rule](docs/02-workflow-spec.md#d0-meta-rule) | CHANGELOG.md, README.en.md, README.md, docs/01-team-architecture.md, docs/90-quickstart.md, index.md |
-| D0.1 | [docs/02-workflow-spec.md#d0-meta-rule](docs/02-workflow-spec.md#d0-meta-rule) | index.md |
-| D0.2 | [docs/02-workflow-spec.md#d0-meta-rule](docs/02-workflow-spec.md#d0-meta-rule) | index.md |
-| D0.3 | [docs/02-workflow-spec.md#d0-meta-rule](docs/02-workflow-spec.md#d0-meta-rule) | index.md |
+| D0 | [docs/02-workflow-spec.md#d0-meta-rule](docs/02-workflow-spec.md#d0-meta-rule) | AGENT_BOOTSTRAP.md, CHANGELOG.md, README.en.md, README.md, checklists/adoption-self-check.md, docs/01-team-architecture.md, docs/90-quickstart.md, index.md |
+| D0.1 | [docs/02-workflow-spec.md#d0-meta-rule](docs/02-workflow-spec.md#d0-meta-rule) | AGENT_BOOTSTRAP.md, index.md |
+| D0.2 | [docs/02-workflow-spec.md#d0-meta-rule](docs/02-workflow-spec.md#d0-meta-rule) | AGENT_BOOTSTRAP.md, index.md |
+| D0.3 | [docs/02-workflow-spec.md#d0-meta-rule](docs/02-workflow-spec.md#d0-meta-rule) | AGENT_BOOTSTRAP.md, index.md |
 | D0.4 | [docs/02-workflow-spec.md#d0-meta-rule](docs/02-workflow-spec.md#d0-meta-rule) | index.md |
-| D1 | [docs/02-workflow-spec.md#d1-model-tiering](docs/02-workflow-spec.md#d1-model-tiering) | CHANGELOG.md, README.en.md, README.md, docs/00-glossary.md, docs/07-dual-track-workflow.md, index.md |
+| D1 | [docs/02-workflow-spec.md#d1-model-tiering](docs/02-workflow-spec.md#d1-model-tiering) | AGENT_BOOTSTRAP.md, CHANGELOG.md, README.en.md, README.md, docs/00-glossary.md, docs/07-dual-track-workflow.md, index.md |
 | D1.1 | [docs/02-workflow-spec.md#d1-model-tiering](docs/02-workflow-spec.md#d1-model-tiering) | index.md |
-| D1.2 | [docs/02-workflow-spec.md#d1-model-tiering](docs/02-workflow-spec.md#d1-model-tiering) | index.md |
+| D1.2 | [docs/02-workflow-spec.md#d1-model-tiering](docs/02-workflow-spec.md#d1-model-tiering) | index.md, templates/result-envelope.md |
 | D1.3 | [docs/02-workflow-spec.md#d1-model-tiering](docs/02-workflow-spec.md#d1-model-tiering) | index.md |
 | D1.4 | [docs/02-workflow-spec.md#d1-model-tiering](docs/02-workflow-spec.md#d1-model-tiering) | index.md |
 | D1.5 | [docs/02-workflow-spec.md#d1-model-tiering](docs/02-workflow-spec.md#d1-model-tiering) | docs/07-dual-track-workflow.md, index.md |
@@ -62,16 +62,17 @@ Every clause ID in the corpus: where it is defined, and which files cite it.
 | D3.2 | [docs/02-workflow-spec.md#d3-task-package-contract](docs/02-workflow-spec.md#d3-task-package-contract) | CHANGELOG.md, index.md |
 | D3.3 | [docs/02-workflow-spec.md#d3-task-package-contract](docs/02-workflow-spec.md#d3-task-package-contract) | index.md |
 | D3.4 | [docs/02-workflow-spec.md#d3-task-package-contract](docs/02-workflow-spec.md#d3-task-package-contract) | CHANGELOG.md, index.md, templates/task-package.md |
-| D3.5 | [docs/02-workflow-spec.md#d3-task-package-contract](docs/02-workflow-spec.md#d3-task-package-contract) | index.md, templates/task-package.md |
+| D3.5 | [docs/02-workflow-spec.md#d3-task-package-contract](docs/02-workflow-spec.md#d3-task-package-contract) | index.md, templates/result-envelope.md, templates/task-package.md |
 | D3.6 | [docs/02-workflow-spec.md#d3-task-package-contract](docs/02-workflow-spec.md#d3-task-package-contract) | docs/07-dual-track-workflow.md, index.md |
-| D3.7 | [docs/02-workflow-spec.md#d3-task-package-contract](docs/02-workflow-spec.md#d3-task-package-contract) | index.md |
+| D3.7 | [docs/02-workflow-spec.md#d3-task-package-contract](docs/02-workflow-spec.md#d3-task-package-contract) | index.md, templates/result-envelope.md |
 | D3.8 | [docs/02-workflow-spec.md#d3-task-package-contract](docs/02-workflow-spec.md#d3-task-package-contract) | CHANGELOG.md, docs/04-capabilities-and-extensions.md, index.md |
-| D4 | [docs/02-workflow-spec.md#d4-quota-discipline](docs/02-workflow-spec.md#d4-quota-discipline) | CHANGELOG.md, README.en.md, README.md, checklists/quota-circuit-breaker.md, docs/00-glossary.md, docs/04-capabilities-and-extensions.md, docs/05-platform-access-and-credentials.md, docs/90-quickstart.md, index.md, templates/always-on-rules.md |
+| D3.9 | [docs/02-workflow-spec.md#d3-task-package-contract](docs/02-workflow-spec.md#d3-task-package-contract) | CHANGELOG.md, index.md, templates/result-envelope.md |
+| D4 | [docs/02-workflow-spec.md#d4-quota-discipline](docs/02-workflow-spec.md#d4-quota-discipline) | CHANGELOG.md, README.en.md, README.md, checklists/adoption-self-check.md, checklists/quota-circuit-breaker.md, docs/00-glossary.md, docs/04-capabilities-and-extensions.md, docs/05-platform-access-and-credentials.md, docs/90-quickstart.md, index.md, templates/always-on-rules.md |
 | D4.1 | [docs/02-workflow-spec.md#d4-quota-discipline](docs/02-workflow-spec.md#d4-quota-discipline) | index.md |
 | D4.2 | [docs/02-workflow-spec.md#d4-quota-discipline](docs/02-workflow-spec.md#d4-quota-discipline) | CHANGELOG.md, checklists/quota-circuit-breaker.md, index.md |
 | D4.3 | [docs/02-workflow-spec.md#d4-quota-discipline](docs/02-workflow-spec.md#d4-quota-discipline) | checklists/quota-circuit-breaker.md, index.md |
-| D4.4 | [docs/02-workflow-spec.md#d4-quota-discipline](docs/02-workflow-spec.md#d4-quota-discipline) | checklists/quota-circuit-breaker.md, index.md |
-| D4.5 | [docs/02-workflow-spec.md#d4-quota-discipline](docs/02-workflow-spec.md#d4-quota-discipline) | checklists/quota-circuit-breaker.md, docs/06-field-lessons.md, docs/07-dual-track-workflow.md, docs/08-dependencies.md, index.md |
+| D4.4 | [docs/02-workflow-spec.md#d4-quota-discipline](docs/02-workflow-spec.md#d4-quota-discipline) | checklists/quota-circuit-breaker.md, index.md, templates/result-envelope.md |
+| D4.5 | [docs/02-workflow-spec.md#d4-quota-discipline](docs/02-workflow-spec.md#d4-quota-discipline) | AGENT_BOOTSTRAP.md, checklists/quota-circuit-breaker.md, docs/06-field-lessons.md, docs/07-dual-track-workflow.md, docs/08-dependencies.md, index.md |
 | D5 | [docs/02-workflow-spec.md#d5-merged-into-d4](docs/02-workflow-spec.md#d5-merged-into-d4) | CHANGELOG.md, index.md |
 | D6 | [docs/02-workflow-spec.md#d6-tiered-verification](docs/02-workflow-spec.md#d6-tiered-verification) | README.en.md, README.md, checklists/release-gate.md, docs/00-glossary.md, docs/03-android-profile.md, docs/07-dual-track-workflow.md, index.md, templates/task-package.md, templates/verification-record.md |
 | D6.1 | [docs/02-workflow-spec.md#d6-tiered-verification](docs/02-workflow-spec.md#d6-tiered-verification) | index.md |
@@ -80,9 +81,9 @@ Every clause ID in the corpus: where it is defined, and which files cite it.
 | D6.4 | [docs/02-workflow-spec.md#d6-tiered-verification](docs/02-workflow-spec.md#d6-tiered-verification) | CHANGELOG.md, index.md, templates/session-handoff.md |
 | D6.5 | [docs/02-workflow-spec.md#d6-tiered-verification](docs/02-workflow-spec.md#d6-tiered-verification) | CHANGELOG.md, index.md |
 | D6.6 | [docs/02-workflow-spec.md#d6-tiered-verification](docs/02-workflow-spec.md#d6-tiered-verification) | CHANGELOG.md, docs/07-dual-track-workflow.md, index.md |
-| D6.7 | [docs/02-workflow-spec.md#d6-tiered-verification](docs/02-workflow-spec.md#d6-tiered-verification) | CHANGELOG.md, docs/01-team-architecture.md, docs/90-quickstart.md, index.md |
+| D6.7 | [docs/02-workflow-spec.md#d6-tiered-verification](docs/02-workflow-spec.md#d6-tiered-verification) | CHANGELOG.md, docs/01-team-architecture.md, docs/90-quickstart.md, index.md, templates/result-envelope.md |
 | D7 | [docs/02-workflow-spec.md#d7-always-on-rules-budget](docs/02-workflow-spec.md#d7-always-on-rules-budget) | checklists/rules-pruning.md, docs/00-glossary.md, docs/01-team-architecture.md, index.md, templates/always-on-rules.md |
-| D7.1 | [docs/02-workflow-spec.md#d7-always-on-rules-budget](docs/02-workflow-spec.md#d7-always-on-rules-budget) | checklists/rules-pruning.md, index.md |
+| D7.1 | [docs/02-workflow-spec.md#d7-always-on-rules-budget](docs/02-workflow-spec.md#d7-always-on-rules-budget) | AGENT_BOOTSTRAP.md, checklists/adoption-self-check.md, checklists/rules-pruning.md, index.md |
 | D7.2 | [docs/02-workflow-spec.md#d7-always-on-rules-budget](docs/02-workflow-spec.md#d7-always-on-rules-budget) | index.md |
 | D7.3 | [docs/02-workflow-spec.md#d7-always-on-rules-budget](docs/02-workflow-spec.md#d7-always-on-rules-budget) | index.md |
 | D7.4 | [docs/02-workflow-spec.md#d7-always-on-rules-budget](docs/02-workflow-spec.md#d7-always-on-rules-budget) | index.md |
@@ -126,9 +127,9 @@ Every clause ID in the corpus: where it is defined, and which files cite it.
 | D15.4 | [docs/02-workflow-spec.md#d15-delivery](docs/02-workflow-spec.md#d15-delivery) | CHANGELOG.md, checklists/release-gate.md, docs/03-android-profile.md, index.md, templates/release-checklist.md |
 | D15.5 | [docs/02-workflow-spec.md#d15-delivery](docs/02-workflow-spec.md#d15-delivery) | CHANGELOG.md, docs/03-android-profile.md, index.md, templates/release-checklist.md |
 | D15.6 | [docs/02-workflow-spec.md#d15-delivery](docs/02-workflow-spec.md#d15-delivery) | index.md |
-| D16 | [docs/02-workflow-spec.md#d16-no-go-list](docs/02-workflow-spec.md#d16-no-go-list) | CHANGELOG.md, index.md |
+| D16 | [docs/02-workflow-spec.md#d16-no-go-list](docs/02-workflow-spec.md#d16-no-go-list) | AGENT_BOOTSTRAP.md, CHANGELOG.md, index.md |
 | D16.1 | [docs/02-workflow-spec.md#d16-no-go-list](docs/02-workflow-spec.md#d16-no-go-list) | docs/04-capabilities-and-extensions.md, index.md |
-| D16.2 | [docs/02-workflow-spec.md#d16-no-go-list](docs/02-workflow-spec.md#d16-no-go-list) | CHANGELOG.md, docs/03-android-profile.md, docs/05-platform-access-and-credentials.md, index.md |
+| D16.2 | [docs/02-workflow-spec.md#d16-no-go-list](docs/02-workflow-spec.md#d16-no-go-list) | AGENT_BOOTSTRAP.md, CHANGELOG.md, docs/03-android-profile.md, docs/05-platform-access-and-credentials.md, index.md |
 | D16.3 | [docs/02-workflow-spec.md#d16-no-go-list](docs/02-workflow-spec.md#d16-no-go-list) | index.md |
 | D16.4 | [docs/02-workflow-spec.md#d16-no-go-list](docs/02-workflow-spec.md#d16-no-go-list) | index.md |
 | D16.5 | [docs/02-workflow-spec.md#d16-no-go-list](docs/02-workflow-spec.md#d16-no-go-list) | index.md |
@@ -195,12 +196,12 @@ Every clause ID in the corpus: where it is defined, and which files cite it.
 | P2.1 | [docs/05-platform-access-and-credentials.md#p2-acquisition-rules](docs/05-platform-access-and-credentials.md#p2-acquisition-rules) | index.md |
 | P2.2 | [docs/05-platform-access-and-credentials.md#p2-acquisition-rules](docs/05-platform-access-and-credentials.md#p2-acquisition-rules) | index.md |
 | P2.3 | [docs/05-platform-access-and-credentials.md#p2-acquisition-rules](docs/05-platform-access-and-credentials.md#p2-acquisition-rules) | index.md |
-| P3 | [docs/05-platform-access-and-credentials.md#p3-storage-domains](docs/05-platform-access-and-credentials.md#p3-storage-domains) | docs/00-glossary.md, docs/01-team-architecture.md, index.md |
+| P3 | [docs/05-platform-access-and-credentials.md#p3-storage-domains](docs/05-platform-access-and-credentials.md#p3-storage-domains) | AGENT_BOOTSTRAP.md, docs/00-glossary.md, docs/01-team-architecture.md, index.md |
 | P3.1 | [docs/05-platform-access-and-credentials.md#p3-storage-domains](docs/05-platform-access-and-credentials.md#p3-storage-domains) | index.md |
 | P3.2 | [docs/05-platform-access-and-credentials.md#p3-storage-domains](docs/05-platform-access-and-credentials.md#p3-storage-domains) | index.md |
 | P3.3 | [docs/05-platform-access-and-credentials.md#p3-storage-domains](docs/05-platform-access-and-credentials.md#p3-storage-domains) | CHANGELOG.md, index.md |
 | P3.4 | [docs/05-platform-access-and-credentials.md#p3-storage-domains](docs/05-platform-access-and-credentials.md#p3-storage-domains) | index.md |
-| P3.5 | [docs/05-platform-access-and-credentials.md#p3-storage-domains](docs/05-platform-access-and-credentials.md#p3-storage-domains) | CHANGELOG.md, docs/00-glossary.md, docs/01-team-architecture.md, docs/02-workflow-spec.md, docs/03-android-profile.md, index.md |
+| P3.5 | [docs/05-platform-access-and-credentials.md#p3-storage-domains](docs/05-platform-access-and-credentials.md#p3-storage-domains) | AGENT_BOOTSTRAP.md, CHANGELOG.md, docs/00-glossary.md, docs/01-team-architecture.md, docs/02-workflow-spec.md, docs/03-android-profile.md, index.md |
 | P4 | [docs/05-platform-access-and-credentials.md#p4-storage-rationale](docs/05-platform-access-and-credentials.md#p4-storage-rationale) | docs/01-team-architecture.md, index.md |
 | P4.1 | [docs/05-platform-access-and-credentials.md#p4-storage-rationale](docs/05-platform-access-and-credentials.md#p4-storage-rationale) | index.md |
 | P4.2 | [docs/05-platform-access-and-credentials.md#p4-storage-rationale](docs/05-platform-access-and-credentials.md#p4-storage-rationale) | index.md |
