@@ -23,7 +23,7 @@ This document implements the general layer ([02 · Development Workflow Spec](02
 
 ## AND2 Build Cache Configuration
 
-- AND2.1 Two Gradle caches are mandatory on the Build Machine: the configuration cache (skips repeated configuration-phase work) and the local build cache (reuses task outputs for identical inputs). Configuration: [scripts/gradle-dual-cache.md](../scripts/gradle-dual-cache.md).
+- AND2.1 Two Gradle caches are mandatory on the Build Machine: the configuration cache (skips repeated configuration-phase work) and the local build cache (reuses task outputs for identical inputs). Parallel task execution (`org.gradle.parallel=true`) is fixed in the build script alongside the caches, never passed ad hoc per invocation; its measured tuning values are recorded with the cache configuration after the next measured build (see [D10.1](02-workflow-spec.md#d10-build-machine-builds) and Appendix A of the Workflow Spec). Configuration: [scripts/gradle-dual-cache.md](../scripts/gradle-dual-cache.md).
 - AND2.2 Configuration cache rollout order: report mode (`problems=warn`) → clean report → enforced mode.
 - AND2.3 Configuration-cache compatibility is a per-task property; no module-level exemption exists. A task incompatible with the configuration cache MUST declare `notCompatibleWithConfigurationCache`, or the invocation MUST pass `--no-configuration-cache`. Disabling the cache globally for one task is prohibited.
 - AND2.4 Cache directories MUST reside on the Build Machine's persistent data disk. Cleanup removes build outputs and temporary files only; the dependency store and both caches MUST be retained.
@@ -34,7 +34,7 @@ This document implements the general layer ([02 · Development Workflow Spec](02
 - AND3.1 The Executor and all builds run on the Build Machine. The Manager Environment performs coordination only.
 - AND3.2 Heavy Jobs MUST be serialized by the [Mutual-Exclusion Lock](00-glossary.md#infrastructure-and-rules): exactly one Heavy Job runs at a time. The lock wraps the leaf-level heavy command only; nested lock invocation deadlocks (see [L7](06-field-lessons.md#l7-nested-lock-deadlock)). Skeleton: [scripts/heavy-lock.sh](../scripts/heavy-lock.sh).
 - AND3.3 Hosted small machines MAY sleep when idle or cap session length. While the pipeline runs, the machine is kept awake by periodic activity; long tasks MUST checkpoint per batch so an interruption resumes from the last checkpoint.
-- AND3.4 At each batch close: stop daemons, remove temporary files, retain caches (per AND2.4).
+- AND3.4 At job end: stop daemons, remove temporary files, retain caches (per AND2.4). Between batches of one job, daemons stay alive; a cold restart requires a stated reason in the batch report (see [D10.5](02-workflow-spec.md#d10-build-machine-builds)).
 - AND3.5 Signing and release material resides on the Build Machine only (red line: [D16.2](02-workflow-spec.md#d16-no-go-list); storage domains and the one encrypted-archive exception: [P3](05-platform-access-and-credentials.md#p3-storage-domains)).
 
 ## AND4 Pre-Release Smoke Round

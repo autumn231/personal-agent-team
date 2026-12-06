@@ -53,13 +53,22 @@ The current product mapping of the tiers above — which named models and effort
   - **Full tier** carries six parts: (1) goal and acceptance criteria, with outcome-level red lines stated explicitly; (2) definition points — target files and symbols with definition locations; (3) reference points (see D3.4); (4) affected tests and the verification level for the batch (see D6); (5) No-Go Zones — files and behaviors that MUST NOT change, and settled decisions (including Boss-selected designs) that MUST NOT be re-opened; (6) commit requirements.
 - D3.3 The Full tier is mandatory for three classes of work: cross-module changes, changes to a public contract, and new features. These MUST NOT be packaged as Lite.
 - D3.4 **Reference points (reversed rule).** By default the Executor sweeps the whole repository itself and closes the symbol-change loop on its own. It halts and reports only when it hits a No-Go Zone or must change a public contract. In a Full-tier package, the Manager's pre-searched reference list is supplied as a floor — a minimum reference set — not as a ceiling on what the Executor may inspect or change.
-- D3.5 **Commit requirements.** Commits are standalone, with conventional message prefixes. Test counts are reported automatically by script; the Manager is alerted only when the test count decreases net. Manual test-count reconciliation is abolished.
+- D3.5 **Commit requirements.** Commits are standalone, with conventional message prefixes. Test counts are reported automatically by script; the Manager is alerted only when the test count decreases net. Manual test-count reconciliation is abolished. **Per-group commits:** each batch group is committed as soon as the Manager accepts it; carrying uncommitted changes across batch groups is prohibited — No-Go Zone lists are not a substitute for a commit boundary. Version numbers are bumped only at release time (see [D14](#d14-versions-and-changelog)), never per group.
 - D3.6 **Root-cause tags.** A rework Task Package MUST carry a root-cause tag, so that repeated failures are counted per root cause rather than per attempt; the tag feeds the rescue triggers of D1.6 and the surge track (see [07](07-dual-track-workflow.md)). A first-attempt package carries the tag value `none` — no failure has occurred yet, and inventing one is non-conforming.
 - D3.7 A Task Package constrains outcomes, not the implementation path. If the Executor identifies a better implementation path, the Executor takes that path and states the substitution in the report. The Executor MUST halt and raise an [Objection](00-glossary.md#work-units-and-artifacts) under the conditions defined in [A4.4](01-team-architecture.md#a4-executor).
 - D3.8 **Asset manifest for cross-node media and 3D packages.** A Task Package that sends media or 3D work to a render node MUST attach an asset manifest: the assets by relative path, with format specifications (resolution, frame rate, duration, sampling). Raw media originals are canonical in the Manager Environment and MUST NOT be copied to the Build Machine (see [A9.8](01-team-architecture.md#a9-environment-topology)).
 - D3.9 **Result Envelope.** Every Executor return MUST be delivered as a Result Envelope (template: [templates/result-envelope.md](../templates/result-envelope.md)), the machine-checkable mirror of the Task Package: job and batch identifiers, the package's root-cause tag, a status of `complete`, `partial`, or `blocked`, commit SHAs, modified files, verification commands with their results, artifact locations, and remaining issues. The envelope is validated with the same validator as the package before the Manager reviews the work. An unstructured chat reply is not a delivery. Objections (D3.7) travel inside the envelope, in its Remaining Issues section.
 
   The machine-checkable forms of this contract are the front matter of [templates/task-package.md](../templates/task-package.md) (dispatch) and [templates/result-envelope.md](../templates/result-envelope.md) (return, D3.9); field completeness is validated by [scripts/validate-dispatch.py](../scripts/validate-dispatch.py) before dispatch and again before review.
+
+- D3.10 **Quantified red lines; no preset root cause.**
+  - Acceptance criteria MUST state measurable thresholds — counts, frame times, durations, sizes — wherever the accepted property is measurable. Delegating a measurable threshold to the Executor's judgment ("you decide") is prohibited: an unquantified criterion is an unfinished package, and it predictably costs an extra tuning round after the first render.
+  - A decision that is genuinely a matter of taste MAY be delegated to the Executor, and MUST be marked as a taste decision in the package.
+  - A diagnosis package MUST NOT preset a root cause. It states the reproduction steps and the evidence required; the root cause is a finding of the diagnosis, never an input to it.
+- D3.11 **Fixed closing clauses.** Every Task Package closes with the same three requirements:
+  1. **One report.** The Result Envelope (D3.9) is the single delivery record — conclusion, key numbers, evidence paths. Long-form reports duplicated across channels (a report file plus the same content repeated in console output or follow-up messages) are prohibited.
+  2. **Usage snapshot.** Executor usage is pulled from the official source and published as one snapshot in the same closing action (see [D4.1](#d4-quota-discipline)); a batch that consumed Executor quota MUST NOT close without it.
+  3. **No card tokens.** Reports MUST NOT embed interactive card or widget tokens; they cite artifact paths instead, and attach only the key artifacts the Boss must see.
 
 ## D4 Quota Discipline
 
@@ -88,14 +97,16 @@ This clause unifies bookkeeping and circuit breakers into a single quota discipl
 |---|---|
 | During development | Affected modules only; narrowing to individual classes is permitted |
 | Batch close | Affected modules plus direct dependents |
-| Job wrap-up | One full-suite run |
+| Job wrap-up | Affected modules plus direct dependents, plus the smoke scope of D6.8; a full-suite run at wrap-up is required only when the job ships a release |
 | Before release | One full-suite run |
 
-- D6.2 The verification standard does not drop; only the timing of full runs is restricted. Full runs at job wrap-up and before release are the gate for merging to the main line.
+- D6.2 The verification standard does not drop; only the timing of full runs is restricted. The full runs of D6.1 are the gate for merging to the main line.
 - D6.3 **Deterministic checks first.** Lint, type checks, and tests run before any model review; models review semantic questions only. Review input is the diff plus the change intent — never the whole repository. For media and 3D work, the Executor MUST complete the stack's local deterministic self-checks before handoff — type checks for video projects, syntax checks for render scripts, geometry evaluation reports for models — and MUST attach the reproducible render command and the checkpoints reached. The Manager relays only self-checked work to the render nodes (see [C4.3](04-capabilities-and-extensions.md#c43-code-driven-video-pipeline) and [C4.4](04-capabilities-and-extensions.md#c44-3d-modeling-and-rendering-pipeline)).
 - D6.4 **Rework feedback is root-cause anchored.** A rework summary is capped at 8 KB and is composed stack-top first: the top 15–30 lines at the root cause, the exact single-test command that reproduces the failure, and an expected-versus-actual diff. UI and render failures attach the screenshot path or a view-tree dump. The full log is referenced by path and MUST NOT be pasted into the Session context.
 - D6.6 **Cold review is on demand.** There is no fixed cold-review trigger list. The Manager calls a cold review while reviewing diffs when the change warrants it; cold review is proactively triggered only for core state machines, concurrency, and data migrations. A whole-job semantic style sweep (naming splits, duplicated helpers, inconsistent state handling) MAY be called at job wrap-up for multi-batch refactors and new features; style subsets a machine can check (formatting, import order, naming case) MUST be delegated to static tooling (e.g., detekt, ktlint) and MUST NOT consume review rounds.
 - D6.7 **Verification record.** Every verification under this clause is written up as a verification record — commands verbatim, exit codes, execution timestamps, test counts before and after, diff SHA, key log paths — using [templates/verification-record.md](../templates/verification-record.md); the Manager's acceptance MUST cite the record (see [A3.2](01-team-architecture.md#a3-manager)).
+- D6.8 **Shared-layer smoke scope.** A change to a shared layer — the root shell, a core module, or a public component — MUST include the downstream core smoke tests in its batch-close scope: the critical-path cases of direct dependents (for example, cold-start deep-link handling). Running only the changed module's own tests is a failed verification for such a change, however green they are: cross-module side effects surface downstream first, and deferring their discovery to the release batch concentrates the rework there.
+- D6.9 **Single-class regression comparison.** When a failure is suspected to be a regression, the comparison run MUST be the single affected test class, executed against a clean baseline checkout where needed. Re-running the full suite to serve as the comparison is prohibited; the full suite runs at the stages of [D6.1](#d6-tiered-verification) only.
 
 ## D7 Always-on Rules Budget
 
@@ -156,14 +167,15 @@ The clauses below state only what holds for every stack. All implementation deta
 - D8.4 **Graded confirmation.** Micro changes: the Manager self-checks the render and packages directly. Medium: Manager review, then Boss confirmation. Large or new screens: full-structure renders, Boss approval before packaging (profile detail: AND1.6).
 - D8.5 For UI batches, the render images are fed to the Executor for one self-review round; the Manager re-checks only what the Executor did not fix.
 - D8.6 Division of judgment: off-screen rendering judges layout and theme; the real device judges motion and native behavior. Passing render review does not exempt a change from device acceptance.
+- D8.7 **Symmetric-state acceptance.** Acceptance of an animation or a stateful UI element MUST cover both directions of every state transition — enter and exit, expand and collapse, show and hide — with frame or pixel evidence captured for each direction. One-direction verification is a failed acceptance, however clean the verified direction looks: the two directions typically share one animation spec, and a tail or residue in the unverified direction stays invisible until the real device.
 
 ## D10 Build-Machine Builds
 
-- D10.1 Build caches are mandatory on the Build Machine and MUST reside on its persistent volume, which routine cleanup MUST NOT clear (configuration: profile AND2 and [scripts/gradle-dual-cache.md](../scripts/gradle-dual-cache.md)).
+- D10.1 Build caches are mandatory on the Build Machine and MUST reside on its persistent volume, which routine cleanup MUST NOT clear (configuration: profile AND2 and [scripts/gradle-dual-cache.md](../scripts/gradle-dual-cache.md)). Build scripts MUST also fix parallel task execution alongside the caches — the settings live in the build script, never passed ad hoc per invocation; measured tuning values are recorded in the same configuration document after the next measured build (see Appendix A).
 - D10.2 Hosted Build Machines sleep when idle; while the pipeline runs, the machine MUST be kept awake by periodic activity.
 - D10.3 **Serialization.** Heavy Jobs queue first-in-first-out under the [Mutual-Exclusion Lock](00-glossary.md#infrastructure-and-rules) (see [scripts/heavy-lock.sh](../scripts/heavy-lock.sh)): rendering, builds, and heavy Executor work share one queue.
 - D10.4 **Checkpoints.** Long jobs MUST carry per-batch checkpoints; a job cut off by host cooling resumes from the last checkpoint, not from zero.
-- D10.5 At the end of a job, daemons MUST be stopped and temporary files removed. Dependency caches are exempt from cleanup.
+- D10.5 Between batches of one job, build daemons and the Session MUST be kept alive; a cold restart requires a stated reason in the batch report. At the end of a job, daemons MUST be stopped and temporary files removed. Dependency caches are exempt from cleanup.
 
 ## D12 Cloud Device Testing
 
@@ -185,6 +197,7 @@ Items below are recorded here, outside the normative text, per the slimming deci
 - A current size measurement of the Always-on Rules (D7 prerequisite for the next pruning pass).
 - Headless availability of the fresh-context reviewer pack, and the quota cost of the Lite package tier (D3).
 - Candidate Cloud Device Testing replacements for the D12.5 shutdown, to be evaluated before mid-2027.
+- Measured Gradle tuning values for parallel execution on the Build Machine (D10.1); the mandate is in force, the numbers are backfilled after the next measured build.
 
 ## Cross-References
 

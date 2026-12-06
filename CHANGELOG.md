@@ -2,6 +2,25 @@
 
 All notable changes to this playbook are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); entries are dated rather than versioned, matching how the playbook itself is maintained.
 
+## [2026-12-06] — Field-review optimizations
+
+Eight optimizations from a full-day field run of the current spec, reviewed jointly by the Manager and the Executor and adopted whole. Each item names the incident that motivated it.
+
+### Added
+
+- **Quantified red lines; no preset root cause** ([D3.10](docs/02-workflow-spec.md#d3-task-package-contract)): acceptance criteria state measurable thresholds wherever the property is measurable; delegating a measurable threshold to the Executor's judgment is prohibited, and taste delegations must be marked as taste. Diagnosis packages state reproduction and evidence only — a package that preset a root cause sent one diagnosis down the wrong module first.
+- **Fixed closing clauses** ([D3.11](docs/02-workflow-spec.md#d3-task-package-contract)): every Task Package closes with the Result Envelope as the single report (no duplicated long-form reports, no embedded card tokens) and the usage snapshot of D4.1 as part of the same closing action.
+- **Shared-layer smoke scope** ([D6.8](docs/02-workflow-spec.md#d6-tiered-verification)): changes to the root shell, a core module, or a public component must include downstream core smoke tests at batch close; a shared-layer change once passed its own module's tests and surfaced as a deep-link regression only in the release batch's full run.
+- **Single-class regression comparison** ([D6.9](docs/02-workflow-spec.md#d6-tiered-verification)): a suspected regression is compared by running the single affected test class against a clean baseline; the full suite is never re-run to serve as the comparison — the release full run was executed three times in one day before this rule.
+- **Symmetric-state acceptance** ([D8.7](docs/02-workflow-spec.md#d8-rendering)): animations and stateful UI are accepted only with frame or pixel evidence for both directions of every transition; a banner verified on entry only shipped with a one-second exit residue and cost a patch release.
+
+### Changed
+
+- **Per-group commits** ([D3.5](docs/02-workflow-spec.md#d3-task-package-contract)): each batch group is committed on Manager acceptance instead of carrying the whole job's changes uncommitted to release time; version numbers still bump only at release.
+- **Test scope at job wrap-up** ([D6.1](docs/02-workflow-spec.md#d6-tiered-verification)): wrap-up runs affected modules, dependents, and smoke scope; the full suite at wrap-up is required only when the job ships a release.
+- **Daemon keepalive between batches** ([D10.5](docs/02-workflow-spec.md#d10-build-machine-builds), [AND3.4](docs/03-android-profile.md#and3-remote-build-machine-operation)): build daemons and the Session stay alive between batches of one job; cold restarts require a stated reason. Daemons are still stopped at job end — the Android profile's batch-close stop is superseded.
+- **Parallel execution fixed in build scripts** ([D10.1](docs/02-workflow-spec.md#d10-build-machine-builds), [AND2.1](docs/03-android-profile.md#and2-build-cache-configuration)): `org.gradle.parallel=true` joins the two mandatory caches as a build-script setting; measured tuning values are recorded after the next measured build (Appendix A).
+
 ## [2026-12-05] — Simplification pass: one registry, one home per rule
 
 A full audit (Manager + Executor) measured the corpus at 221 clause IDs, 64% of them never cited outside their defining file, and found live drift caused by restatement. This pass removes duplication and ceremony; no safeguard that traces to a field incident was cut.
