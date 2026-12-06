@@ -65,10 +65,11 @@ The current product mapping of the tiers above — which named models and effort
   - Acceptance criteria MUST state measurable thresholds — counts, frame times, durations, sizes — wherever the accepted property is measurable. Delegating a measurable threshold to the Executor's judgment ("you decide") is prohibited: an unquantified criterion is an unfinished package, and it predictably costs an extra tuning round after the first render.
   - A decision that is genuinely a matter of taste MAY be delegated to the Executor, and MUST be marked as a taste decision in the package.
   - A diagnosis package MUST NOT preset a root cause. It states the reproduction steps and the evidence required; the root cause is a finding of the diagnosis, never an input to it.
-- D3.11 **Fixed closing clauses.** Every Task Package closes with the same three requirements:
+- D3.11 **Fixed closing clauses.** Every Task Package closes with the same four requirements:
   1. **One report.** The Result Envelope (D3.9) is the single delivery record — conclusion, key numbers, evidence paths. Long-form reports duplicated across channels (a report file plus the same content repeated in console output or follow-up messages) are prohibited.
   2. **Usage snapshot.** Executor usage is pulled from the official source and published as one snapshot in the same closing action (see [D4.1](#d4-quota-discipline)); a batch that consumed Executor quota MUST NOT close without it.
   3. **No card tokens.** Reports MUST NOT embed interactive card or widget tokens; they cite artifact paths instead, and attach only the key artifacts the Boss must see.
+  4. **Tier line and launch record.** Every Task Package MUST carry an explicit model-tier line naming the tier the Executor session runs at: the default of [D1.1](#d1-model-tiering) (Tier-Mid), unless the package states a different tier and names its approval source — a Boss instruction, or an Executor self-escalation under D1.2 recorded as such. A package transcribed or relayed onward for the Executor MUST NOT drop the tier line. The command that launches the Executor session, including its tier parameters, MUST be recorded in the batch's report or log, so the setting remains verifiable after the fact. A report that mentions the tier MUST cite that record; an unattributed tier claim (for example, that a tier was "set by the user" with no record behind it) is prohibited.
 
 ## D4 Quota Discipline
 

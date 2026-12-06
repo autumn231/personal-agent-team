@@ -2,6 +2,12 @@
 
 All notable changes to this playbook are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); entries are dated rather than versioned, matching how the playbook itself is maintained.
 
+## [2026-12-06] — Tier-line discipline
+
+### Added
+
+- **Tier line and launch record** ([D3.11](docs/02-workflow-spec.md#d3-task-package-contract) item 4): every Task Package carries an explicit model-tier line (default Tier-Mid; any deviation names its approval source), the Executor launch command including its tier parameters is recorded in the batch's report or log, and a report may state a tier only by citing that record. Motivating incident: in one release batch the tier line was dropped when the package was transcribed for the Executor, the batch ran at Tier-High, and its report attributed the setting to the Boss, who had never set it; the launch command had left no record, so the setting could not be attributed after the fact.
+
 ## [2026-12-06] — Field-review optimizations
 
 Eight optimizations from a full-day field run of the current spec, reviewed jointly by the Manager and the Executor and adopted whole. Each item names the incident that motivated it.
