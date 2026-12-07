@@ -2,6 +2,26 @@
 
 All notable changes to this playbook are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); entries are dated rather than versioned, matching how the playbook itself is maintained.
 
+## [2026-12-07] — Leftover-queue clearance
+
+The pending-decision queue left over from the 2026-12-03 review rounds is cleared in one pass.
+
+### Added
+
+- **Discussion round** ([D3.12](docs/02-workflow-spec.md#d3-task-package-contract)): the Manager–Executor discussion step for architecture-level changes gains its explicit landing point in the spec; its output is advisory, and decisions follow D0.
+- **Launch-condition rule** ([AND3.6](docs/03-android-profile.md#and3-remote-build-machine-operation)): the stdin rule of field lesson [L9](docs/06-field-lessons.md#l9-silent-hang-before-the-first-request) is promoted to a normative clause, and the lesson now names it as its codification.
+
+### Changed
+
+- **Role model clarified** ([A1.3](docs/01-team-architecture.md#a1-role-model)): Collaborators are capability providers, not actors; what "filled" means for that role is now stated.
+- **D1.5 current application recorded** ([08](docs/08-dependencies.md)): the bundled-pool exclusion now names its current case in the registry, completing the clarification the spec points to.
+- **Acknowledgements** in both READMEs mark the metered-seat provider as the current selection.
+
+### Notes
+
+- The Task Package front matter stays as designed: acceptance criteria live in section 1 of the package, and budget is a track-level quantity (see the template's own rationale) — the field-expansion question is closed with no change.
+- The billing red line [D16.1](docs/02-workflow-spec.md#d16-no-go-list) was re-checked against the internal handbook's bindings and stands as written; the Android profile (docs/03) needs no structural rewrite after the simplification pass; the internal clause-by-clause crosswalk remains unpublished by decision, with this changelog as the traceability record.
+
 ## [2026-12-06] — Tier-line discipline
 
 ### Added
@@ -148,3 +168,7 @@ Two full workflow audits (thirteen optimizations, thirteen small-team simplifica
 - **Changelog rule** (D14): the changelog is auto-drafted from commit history as its base text; the Manager hand-polishes major releases only. The rule now applies to all projects (a former single-project pilot limitation is removed).
 - **No-Go List split in two** (D16): hard red lines still require the full decision procedure; engineering preferences may be broken once by the Manager with a stated reason, single-use.
 - D5 (Quota Circuit Breakers) merged into D4 (Quota Discipline); D9 (Render Acceptance) merged into D8 (Rendering); D11 (build orchestration) merged into D10 (Build-Machine Builds). The merged numbers are retained as placeholders and MUST NOT be reused.
+
+## [2026-12-03] — Initial release
+
+The first public release of the playbook: the four-role team architecture (Boss, Manager, Executor, Collaborators), the development workflow spec (clauses D0–D16), the Android profile, the dual-track workflow, the dependency registry, and the working templates (Task Package, Session Handoff, Result Envelope, verification record) — 21 files under MIT, distilled from the team's internal handbook with all site-specific bindings removed.

@@ -140,7 +140,7 @@ Free-tier figures in this playbook are orders of magnitude as of writing. Platfo
 
 ## Acknowledgments
 
-Thanks to Haoyong API (hhyapi.cc) for providing the model services behind this workflow's metered seats.
+Thanks to Haoyong API (hhyapi.cc) for providing the model services behind this workflow's current metered seats.
 
 ---
 
