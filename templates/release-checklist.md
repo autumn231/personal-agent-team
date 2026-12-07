@@ -17,7 +17,7 @@
 - [ ] One full-suite run executed and green (the pre-release gate, [D6](../docs/02-workflow-spec.md#d6-tiered-verification)); test count reported by script, any net decrease explained
 - [ ] UI changes (if any): render previews from real code, confirmed per the graded rule of [D8.4](../docs/02-workflow-spec.md#d8-rendering)
 - [ ] Release package built on the Build Machine; signing material did not leave the Build Machine; version number monotonically increasing, small fixes on patch numbers only
-- [ ] Device testing per [D12](../docs/02-workflow-spec.md#d12-cloud-device-testing): mandatory Smoke Round completed with run ID, verdict, and failure screenshot locations recorded, within the day's reserved allocation ([AND4.3](../docs/03-android-profile.md#and4-pre-release-smoke-round)); otherwise the D12.2 substitution evidence is on file
+- [ ] Device testing per [D12](../docs/02-workflow-spec.md#d12-cloud-device-testing): mandatory Smoke Round completed with run ID, verdict, and failure screenshot locations recorded, within the day's reserved allocation ([AND4.1](../docs/03-android-profile.md#and4-pre-release-smoke-round)); otherwise the D12.2 substitution evidence is on file
 - [ ] Drift report passed (major releases, [D14.5](../docs/02-workflow-spec.md#d14-versions-and-changelog)); single distribution channel confirmed
 
 Any unchecked item blocks packaging; a failed Smoke Round blocks the release and returns it to development ([AND4.5](../docs/03-android-profile.md#and4-pre-release-smoke-round)).
