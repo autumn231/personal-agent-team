@@ -25,6 +25,10 @@ This table is the **single source of truth** for dependency figures: free-tier a
 | Build hosting | InstaBox (free-tier cloud development machine) | One free-tier instance | Free-tier terms set by the provider; the machine sleeps when idle | — | A self-owned idle machine | In use |
 | Video rendering hosting | Altare (free-tier sandbox server) | ≈1 vCPU / 4 GB RAM class, 20 GB disk | Free-tier terms set by the provider | — | Jobs queue at the Manager Environment until the node is available (star topology, [A9.7](01-team-architecture.md#a9-environment-topology)) | In use (on demand) |
 | 3D rendering hosting | Nodaroo (free-tier container) | 2 vCPU / 6 GB RAM, 50 GB disk | Free-tier terms set by the provider | — | Jobs queue at the Manager Environment until the node is available (star topology, [A9.7](01-team-architecture.md#a9-environment-topology)) | In use (on demand) |
+| Platform services API | Cloudflare | Account-included API access (docs retrieval and platform resource management) | Free-tier API limits set by the provider | — | Official web docs / console | In use |
+| Web retrieval | Parallel (hosted MCP) | Anonymous free tier (web search, page fetch, typed decisions, image search; deep research excluded) | Anonymous tier terms and rate limits set by the provider | — | Standard web search / fetch tools | In use |
+| Cloud storage backup | Google Drive | Account free storage quota | Free-tier storage policy set by the provider; Testing-status OAuth refresh tokens expire every 7 days ([P6.2](05-platform-access-and-credentials.md#p6-maintenance-notes)) | — | Local encrypted archive ([P3.5](05-platform-access-and-credentials.md#p3-storage-domains)) | In use |
+| Content production | NotebookLM (Gemini Notebook API) | Free for personal accounts during public preview (create/list notebooks and add web/text sources; Q&A and generation remain web-only) | Public preview API may change or graduate to paid terms | Preview period | Web interface | In use |
 
 ## Current Product Mapping — Executor Model Tiers
 
@@ -32,8 +36,9 @@ This section records the **current** product mapping for the abstract Model Tier
 
 | Abstract tier | Current product mapping |
 |---|---|
+| Tier-Low (sub-agent exploration; deletion-class / mechanical pending-test items) | Antigravity Hydrogen, Low effort |
 | Tier-Mid (the default; routine work runs here) | Antigravity Neon, Medium effort |
-| Tier-High (complex batches; self-escalation under D1) | Antigravity Neon, High effort; heavy rework batches MAY use Antigravity Hydrogen, High effort |
+| Tier-High (complex batches; self-escalation under D1) | Antigravity Neon, High effort; Antigravity Hydrogen, High effort (historical/fallback for heavy rework; sub-agent variant: `hydrogen-tiered-high`) |
 | Tier-XHigh (the tier above Tier-High; named use only) | Antigravity Neon, Extra-High effort |
 | Not for routine use | Antigravity Carbon family |
 

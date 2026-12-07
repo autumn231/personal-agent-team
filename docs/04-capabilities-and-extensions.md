@@ -50,7 +50,7 @@ Long-running jobs (e.g., GPU training, inference) run under four rule groups:
 
 - C4.4.1 Tool relay: modeling runs in a headless parametric modeling engine (the reference implementation is Forma, a Rust engine that evaluates modeling code to watertight meshes in milliseconds) and exports an interchange model (.glb). Lighting, materials, and camera work and the final render run in a headless 3D suite (the reference implementation is Blender) on the [Rendering Node](00-glossary.md#infrastructure-and-rules).
 - C4.4.2 Division of labor: the Executor authors the modeling code and the render scripts and completes local deterministic self-checks (evaluation reports, script syntax checks) before handoff, attaching the render command and checkpoints. The Manager relays the job to the Rendering Node and accepts by image review.
-- C4.4.3 The pipeline skill is maintained in two copies with identical normative content — one for the Manager, one for the Executor. The Executor's copy omits the cross-node transfer commands, which are the Manager's alone.
+- C4.4.3 The pipeline skill is maintained on one side only (the Executor side, without cross-node transfer commands); the Manager side keeps only a pointer to it and does not maintain a duplicate copy.
 - C4.4.4 Acceptance gates, in order: specification confirmation → evaluation-report self-check → low-sample form render → full render → image review.
 
 ### C5 Unattended Routine Duty
