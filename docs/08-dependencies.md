@@ -37,6 +37,8 @@ This section records the **current** product mapping for the abstract Model Tier
 | Tier-XHigh (the tier above Tier-High; named use only) | Antigravity Neon, Extra-High effort |
 | Not for routine use | Antigravity Carbon family |
 
+**Excluded under [D1.5](02-workflow-spec.md#d1-model-tiering):** the Claude model family bundled inside the Executor tool (Antigravity); its bundled quota is not used for production work. The exclusion is scoped to that bundled pool only — the same model family MAY be called through metered seats (see Metered model seats above) or through standalone products, where the quota logic differs.
+
 ## Cross-References
 
 - [01 · Team Architecture](01-team-architecture.md) — the Collaborator rules (A6) point here: this document is the single registry for functions, providers, limits, and exhaustion actions.

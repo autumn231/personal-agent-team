@@ -36,6 +36,7 @@ This document implements the general layer ([02 · Development Workflow Spec](02
 - AND3.3 Hosted small machines MAY sleep when idle or cap session length. While the pipeline runs, the machine is kept awake by periodic activity; long tasks MUST checkpoint per batch so an interruption resumes from the last checkpoint.
 - AND3.4 At job end: stop daemons, remove temporary files, retain caches (per AND2.4). Between batches of one job, daemons stay alive; a cold restart requires a stated reason in the batch report (see [D10.5](02-workflow-spec.md#d10-build-machine-builds)).
 - AND3.5 Signing and release material resides on the Build Machine only (red line: [D16.2](02-workflow-spec.md#d16-no-go-list); storage domains and the one encrypted-archive exception: [P3](05-platform-access-and-credentials.md#p3-storage-domains)).
+- AND3.6 Agent CLIs launched on the Build Machine through a non-TTY wrapper (an SSH wrapper, a relay script) MUST be started with standard input closed (e.g., `</dev/null`): a CLI that reads stdin to EOF before acting blocks silently when the wrapper holds the stream open — zero output, zero network traffic, indistinguishable from a remote hang. A zero-output hang is investigated at the launch conditions first; the link and the provider are suspected only after local causes are excluded (see [L9](06-field-lessons.md#l9-silent-hang-before-the-first-request)).
 
 ## AND4 Pre-Release Smoke Round
 

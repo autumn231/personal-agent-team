@@ -71,7 +71,7 @@ Each lesson follows a fixed format: **Phenomenon** (with the recognizable featur
 - **Phenomenon.** Agent CLIs launched through a non-TTY wrapper (e.g., an SSH wrapper) can read standard input until EOF before doing anything else. When the wrapper holds stdin open indefinitely, the process blocks before issuing its first request: zero output, zero network traffic, zero CPU — indistinguishable from a remote gateway hang. Observed case: the hang was first attributed to the provider's gateway and escalated as a compatibility report, before packet capture showed the client had never sent a single packet.
 - **Determination.** When a launched process hangs with zero output, inspect at the network layer (packet capture or the connection table). If no packet ever left the machine, the request was never sent and the fault lies in the launch conditions, not in the link or the provider.
 - **Rule.** Agent CLIs launched through a non-TTY wrapper MUST be started with stdin closed (e.g., `</dev/null`). A zero-output hang is investigated at the launch conditions first; the link and the provider are suspected only after local causes are excluded.
-- **Codified in:** —
+- **Codified in:** AND3.6
 
 ## Cross-References
 

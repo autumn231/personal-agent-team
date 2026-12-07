@@ -14,6 +14,7 @@ This document defines the four roles of the pipeline, the responsibilities and p
 
 - A1.1 The pipeline consists of four roles: [Boss](00-glossary.md#roles), [Manager](00-glossary.md#roles), [Executor](00-glossary.md#roles), and [Collaborators](00-glossary.md#roles). All four roles MUST be filled; no role MAY absorb another role's verification duty.
 - A1.2 The collaboration sequence is fixed: the Boss decides → the Manager packages → the Executor builds → the Manager verifies → the Boss accepts.
+- A1.3 The first three roles are actors. Collaborators are not: a Collaborator is a capability provider (a platform or service), carries no duties, and performs no verification. For the Collaborator role, "filled" in A1.1 means that every capability the pipeline needs has a provider registered in [08 Dependencies](08-dependencies.md).
 
 ## A2 Boss
 
