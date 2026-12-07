@@ -53,6 +53,19 @@ Long-running jobs (e.g., GPU training, inference) run under four rule groups:
 - C4.4.3 The pipeline skill is maintained on one side only (the Executor side, without cross-node transfer commands); the Manager side keeps only a pointer to it and does not maintain a duplicate copy.
 - C4.4.4 Acceptance gates, in order: specification confirmation → evaluation-report self-check → low-sample form render → full render → image review.
 
+### C4.5 Fast-Lane Iteration Protocol
+
+*On-demand protocol: load this section when a C4 creative-deliverable iteration round opens; it is not part of the always-on core.*
+
+- C4.5.1 Scope and dual-track switching: iterative rounds for creative deliverables under the C4 pipelines run under the dual-track tag declared at the top of the [Task Package](00-glossary.md#work-units-and-artifacts) (tag positioning: see [D3.2](02-workflow-spec.md#d3-task-package-contract)). The Executor switches verification and acceptance depth automatically according to that tag without requesting separate confirmation.
+- C4.5.2 Incremental Task Package: a `FAST-LANE` Task Package carries only the baseline-specification reference, the delta changes for the current round, the red lines, and the delivery path; it MUST NOT repeat the full baseline specification settled in the initial round.
+- C4.5.3 Incremental reproduction and reuse: when the project supports per-segment caching, artifacts from unchanged segments are reused by default; only the modified segments are regenerated and recomposited.
+- C4.5.4 Single-command machine self-check: after production, a single reusable check script runs once and reports deliverable existence, frame count, per-stream duration, resolution and codec, and audio-video duration delta, while automatically extracting one keyframe per segment (see [L5](06-field-lessons.md#l5-verify-every-stream-of-a-media-deliverable)).
+- C4.5.5 Minimal evidence: iterative rounds retain only one keyframe per segment under `preview_frames/` in the delivery directory and skip cut-point comparisons, contact sheets, and zoom-in montages. The Executor visually spot-checks only the segments modified in the current round.
+- C4.5.6 Acceptance division of labor: in a `FAST-LANE` round, the Manager performs a fast visual check of the final output and keyframes and ships directly. Full acceptance — red-line re-scan, checksum alignment, complete delivery report, and independent Manager re-verification — runs once at the `FINAL-GATE` round (tiered verification: see [D6](02-workflow-spec.md#d6-tiered-verification)).
+- C4.5.7 Return format: `FAST-LANE` rounds follow the three-line return defined in [D3.2](02-workflow-spec.md#d3-task-package-contract).
+- C4.5.8 Non-negotiable floors: iterative runs MUST NOT overwrite prior-version deliverables; credentials MUST NOT appear in deliverables or reports; media assets MUST remain lossless throughout the pipeline.
+
 ### C5 Unattended Routine Duty
 
 - C5.1 Routine work runs unattended under a silence-by-default rule: scheduled inspections; state monitoring that reports on change and stays silent on no-change; incremental backups by scheduled mirroring (silent on success, alarm on failure); quota bookkeeping by snapshot after each use.
