@@ -19,6 +19,7 @@
 - [ ] Release package built on the Build Machine; signing material did not leave the Build Machine; version number monotonically increasing, small fixes on patch numbers only
 - [ ] Device testing per [D12](../docs/02-workflow-spec.md#d12-cloud-device-testing): mandatory Smoke Round completed with run ID, verdict, and failure screenshot locations recorded, within the day's reserved allocation ([AND4.1](../docs/03-android-profile.md#and4-pre-release-smoke-round)); otherwise the D12.2 substitution evidence is on file
 - [ ] Drift report passed (major releases, [D14.5](../docs/02-workflow-spec.md#d14-versions-and-changelog)); single distribution channel confirmed
+- [ ] Launch & migration readiness verified ([D15.5](../docs/02-workflow-spec.md#d15-delivery), [D15.7](../docs/02-workflow-spec.md#d15-delivery), [D15.8](../docs/02-workflow-spec.md#d15-delivery)): rollback procedure confirmed, lockfile dependency audit clean of critical/high reachable vulnerabilities, production config/observability hooks in place, and any schema/interface migration verified through expand/contract stages
 
 Any unchecked item blocks packaging; a failed Smoke Round blocks the release and returns it to development ([AND4.5](../docs/03-android-profile.md#and4-pre-release-smoke-round)).
 
