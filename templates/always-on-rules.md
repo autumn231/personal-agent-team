@@ -17,6 +17,7 @@
 2. No tutorials. Procedures, background, and tool instructions belong in On-Demand Rules; the Always-on Rules keep a one-line pointer.
 3. No history. Rules state current requirements. Rationale is archived outside the Always-on Rules.
 4. Prune before adding. Before any addition, identify one stale or mergeable existing rule. The default direction of the total is downward.
+5. Agent-oriented phrasing ([D7.6](../docs/02-workflow-spec.md#d7-always-on-rules-budget), *source: `matt/writing-for-agents`*): sharpen every context pointer with exact distinct trigger branches; state target behaviors positively (pair hard prohibitions with the positive target); omit facts the environment already answers (configs, `--help`); delete no-op rules that merely restate model defaults.
 
 ### Sample Structure (adapt per project)
 

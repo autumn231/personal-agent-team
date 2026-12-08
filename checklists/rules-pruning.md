@@ -24,6 +24,8 @@
 - [ ] Historical rationale in the Always-on Rules → deleted; the Always-on Rules state current requirements only
 - [ ] Rules that have never fired → demoted to an On-Demand Rules file or deleted
 - [ ] Executor skills that have gone low-frequency, specialized, or superseded → moved to the parking directory, each with its reactivation trigger recorded in the parking manifest ([D7.5](../docs/02-workflow-spec.md#d7-always-on-rules-budget))
+- [ ] No-op instructions (already followed by default) or cached environment facts (readily available from configs/CLI) → deleted ([D7.6](../docs/02-workflow-spec.md#d7-always-on-rules-budget), *source: `matt/writing-for-agents`*)
+- [ ] Weak context pointers or negation-only rules → sharpened with exact trigger branches and paired with positive target behaviors ([D7.6](../docs/02-workflow-spec.md#d7-always-on-rules-budget))
 
 ### Addition Gate
 
