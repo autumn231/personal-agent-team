@@ -60,6 +60,14 @@ root_cause_tag: <tag>
 - Test counts are reported automatically by script; a net decrease in the test count is flagged to the Manager (see [D3.5](../docs/02-workflow-spec.md#d3-task-package-contract)). No manual reconciliation.
 - Root-cause tag for this batch: <tag, or `none` for a first-attempt package (see [D3.6](../docs/02-workflow-spec.md#d3-task-package-contract))>
 
+### 7. Quota Discipline
+
+> Both tiers. Quota is charged on agent work (chiefly reading and tool calls), not on prompt count; this section prices the batch before it runs.
+
+- Read scope for this batch: <files and directories the Executor is expected to read; widening beyond this scope is noted in the report>
+- Batch commands into as few tool calls as practical: every tool call passes a model-backed safety review, so call count itself is consumption.
+- Subagent models: <tier for any subagents this batch spawns; default one tier below the main agent — never inherit the top tier silently>
+
 ## Completion Criteria
 
 - Full tier: all six mandatory sections (1–6) are present and filled. Lite tier: sections 1 and 5 plus the exact verification commands are present and filled.
