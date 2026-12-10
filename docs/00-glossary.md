@@ -57,18 +57,19 @@ The current product mapping for the abstract Model Tiers is maintained in [08 De
 
 | Term | Definition |
 |---|---|
-| Build Machine | The core worker node that hosts the Executor, all builds, all signing material, and the 3D modeling front end. In the reference deployment it is called "the Work Machine". |
-| Editing Node | A free-tier worker node dedicated to code-driven video rendering, keyframe stills, and compositing. It holds no credentials and connects only to the Manager Environment. In the reference deployment it is called "the Editing Zone". |
-| Rendering Node | A free-tier worker node dedicated to headless 3D rendering. It holds no credentials and connects only to the Manager Environment. In the reference deployment it is called "the Rendering Zone". |
+| Worker Node | Any environment attached to the Manager Environment that executes Heavy Jobs. A Worker Node declares capability tags (`executor`, `build`, `signing`, `video-render`, `3d-render`, `compute-relay`); a deployment may consolidate all capabilities onto one node or spread them across several, subject to the isolation rules of [A9.8](01-team-architecture.md#a9-environment-topology) and [P3](05-platform-access-and-credentials.md#p3-storage-domains). |
+| Build Machine | The Worker Node role carrying the `executor`, `build`, and `signing` capabilities: it hosts the Executor, all builds, all signing material, and the 3D modeling front end. |
+| Editing Node | The `video-render` capability role: code-driven video rendering, keyframe stills, and compositing. It may be placed on a dedicated node or in an isolated boundary on a shared Worker Node; in either form it executes with zero access to the signing credential domain (see [A9.8](01-team-architecture.md#a9-environment-topology)). |
+| Rendering Node | The `3d-render` capability role: headless 3D rendering. It may be placed on a dedicated node or in an isolated boundary on a shared Worker Node; in either form it executes with zero access to the signing credential domain (see [A9.8](01-team-architecture.md#a9-environment-topology)). |
 | Single-Copy Rule | Each artifact class keeps exactly one canonical copy across all nodes; other nodes hold per-job replicas only (see [A9.8](01-team-architecture.md#a9-environment-topology)). |
 | Skill Parking | Moving non-resident Executor skills out of the default loaded set into a parking directory; criteria and restoration procedure are defined in [D7.5](02-workflow-spec.md#d7-always-on-rules-budget). |
-| Manager Environment | The sandboxed environment bundled with the Manager, used for coordination and light work only. Builds and training MUST NOT run in the Manager Environment. In the reference deployment it is called "the Office". |
+| Manager Environment | The sandboxed environment bundled with the Manager, used for coordination and light work only. Builds and training MUST NOT run in the Manager Environment. |
 | Heavy Job | A CPU- or memory-intensive operation (build, rendering, long Executor task, training run) subject to the Mutual-Exclusion Lock. |
-| Mutual-Exclusion Lock | The blocking lock that serializes Heavy Jobs on the Build Machine; see [scripts/heavy-lock.sh](../scripts/heavy-lock.sh). |
+| Mutual-Exclusion Lock | The blocking lock that serializes Heavy Jobs on a Worker Node; see [scripts/heavy-lock.sh](../scripts/heavy-lock.sh). |
 | Always-on Rules | The rule set loaded into every Session, capped at 2,000 tokens; see [D7](02-workflow-spec.md#d7-always-on-rules-budget). |
 | On-Demand Rules | Rule files read only when relevant to the current task; detail rules MUST reside here, not in the Always-on Rules. |
 | Credential Vault | The Manager-side secure store holding coordination-class credentials only; see [P3](05-platform-access-and-credentials.md#p3-storage-domains). |
-| Build-Machine-Only Credential | A credential or key file restricted to the Build Machine storage domain; scope and exceptions are defined in [P3](05-platform-access-and-credentials.md#p3-storage-domains). |
+| Build-Machine-Only Credential | A credential or key file restricted to the worker-side execution/signing storage domain; scope and exceptions are defined in [P3](05-platform-access-and-credentials.md#p3-storage-domains). |
 
 ## Cross-References
 

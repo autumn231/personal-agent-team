@@ -68,40 +68,43 @@ Rationale: each handoff is an independent check. The Executor's tests, the Manag
 
 ## A9 Environment Topology
 
-The pipeline runs on four environments in a star topology. The [Manager Environment](00-glossary.md#infrastructure-and-rules) is the hub; the [Build Machine](00-glossary.md#infrastructure-and-rules), the [Editing Node](00-glossary.md#infrastructure-and-rules), and the [Rendering Node](00-glossary.md#infrastructure-and-rules) are spokes that never connect to each other (see A9.7). Heavy work is placed by function (see A9.5); coordination runs only in the Manager Environment.
+The pipeline runs on a star topology of environments: one [Manager Environment](00-glossary.md#infrastructure-and-rules) as the hub, plus one or more [Worker Nodes](00-glossary.md#infrastructure-and-rules) as spokes that never connect to each other (see A9.7). A Worker Node is any environment attached to the hub that executes Heavy Jobs; each node declares capability tags (`executor`, `build`, `signing`, `video-render`, `3d-render`, `compute-relay`), and Heavy Work is placed by capability, not by machine identity (see A9.5). A deployment MAY consolidate every capability onto a single Worker Node or spread them across several; the rules of this section hold either way. Coordination runs only in the Manager Environment.
 
 ```mermaid
 flowchart TB
-    O["Manager Environment (Office · Hub)<br/>Coordination · Canonical media store · Cross-node relay"]
-    B["Build Machine (Work Machine)<br/>Executor Sessions · Builds · Signing · 3D modeling front end"]
-    E["Editing Node<br/>Video rendering · Keyframe stills · Compositing"]
-    R["Rendering Node<br/>Headless 3D rendering · Lighting · Materials · Camera"]
-    O <-->|"SSH · Task Packages and artifacts"| B
-    O <-->|"SSH · Synced inputs, stills and renders"| E
-    O <-->|"SSH · Synced models, scripts and renders"| R
+    O["Manager Environment (Hub)<br/>Coordination · Canonical media store · Cross-node relay"]
+    W1["Worker Node — capabilities: executor · build · signing<br/>Executor Sessions · Builds · Signing · 3D modeling front end"]
+    W2["Worker Node — capabilities: video-render · 3d-render<br/>Video rendering · Keyframe stills · Compositing · Headless 3D rendering"]
+    O <-->|"SSH or platform channel · Task Packages and artifacts"| W1
+    O <-->|"SSH or platform channel · Per-job synced inputs and outputs"| W2
 ```
 
-| Environment | Properties | Runs Here | Must Not Run |
-|---|---|---|---|
-| Manager Environment | A temporary sandbox with constrained CPU, memory, and storage; no build toolchain is installed. In the reference deployment it is called "the Office" | The Manager: coordination, Task Package authoring, review, scheduling, reporting, cross-node relay, and custody of raw media originals | Builds, training runs, rendering, and custody of signing material |
-| Build Machine | The reference deployment is one free-tier cloud development machine (e.g., InstaBox) with 4 vCPUs and 8 GB of RAM, as of writing; it has a persistent home directory, the toolchain (JDK, SDK) and the Executor are installed, and it sleeps when idle and wakes on demand. In the reference deployment it is called "the Work Machine" | Builds, signing, Executor Sessions, the 3D modeling front end, and relays for long compute jobs | Coordination duties of the Manager Environment; video rendering toolchains (headless browsers, media compositing tools) and custody of raw media originals — its disk is reserved for builds |
-| Editing Node | A free-tier cloud sandbox server of roughly 1 vCPU and 4 GB of RAM, as of writing; online on demand; holds no credentials | Code-driven video rendering, keyframe still production, and media compositing | Builds, signing, credential custody, and any direct connection to another spoke |
-| Rendering Node | A free-tier cloud container of 2 vCPUs and 6 GB of RAM, as of writing; online on demand; holds no credentials | Headless 3D rendering — lighting, materials, and camera work — from models and scripts synced per job | Builds, signing, credential custody, and any direct connection to another spoke |
+The two Worker Nodes drawn here are one possible grouping of capabilities, not a required count: a deployment may merge all capabilities onto one node or split them across more, subject to the isolation rules of A9.8 and [P3](05-platform-access-and-credentials.md#p3-storage-domains).
 
-- A9.1 The Manager reaches each spoke over SSH through thin wrapper scripts that expose three actions: execute, upload, and download. Every Heavy Job is dispatched through this channel.
-- A9.2 Heavy Jobs on the Build Machine are globally serialized under the [Mutual-Exclusion Lock](00-glossary.md#infrastructure-and-rules) (see [scripts/heavy-lock.sh](../scripts/heavy-lock.sh)): at most one Heavy Job runs at any time.
-- A9.3 Daemon memory on the Build Machine MUST be capped. Build caches MUST reside on the data volume, separate from the system disk.
+| Environment / Role | Properties | Runs Here | Must Not Run |
+|---|---|---|---|
+| Manager Environment | A temporary sandbox with constrained CPU, memory, and storage; no build toolchain is installed | The Manager: coordination, Task Package authoring, review, scheduling, reporting, cross-node relay, and custody of raw media originals | Builds, training runs, rendering, and custody of signing material |
+| Worker Node (any) | Any environment attached to the hub with a persistent workspace; it declares its capability tags and holds only the credentials of the storage domain(s) assigned to it (see [P3](05-platform-access-and-credentials.md#p3-storage-domains)) | Heavy Jobs matching its declared capabilities | Direct connection to another Worker Node; custody of credentials from a domain not assigned to it |
+| Build Machine (role: `executor` · `build` · `signing`) | A Worker Node with a persistent home directory; the toolchain (JDK, SDK) and the Executor are installed; build caches reside on a dedicated data volume (see A9.3) | Builds, signing, Executor Sessions, the 3D modeling front end, and relays for long compute jobs | Coordination duties of the Manager Environment; persistent custody of raw media originals (see A9.8) |
+| Render capabilities (`video-render` · `3d-render`) | Placed on a dedicated zero-credential Worker Node, or in an isolated logical boundary on a shared node; render execution has zero access to the signing credential domain (see A9.8) | Code-driven video rendering, keyframe still production, and media compositing; headless 3D rendering — lighting, materials, and camera work — from models and scripts synced per job | Builds, signing, credential custody, and any direct connection to another Worker Node |
+
+- A9.1 The Manager reaches each Worker Node over SSH or the platform's access channel, through thin wrapper scripts that expose three actions: execute, upload, and download. Every Heavy Job is dispatched through this channel.
+- A9.2 Heavy Jobs on a Worker Node are serialized under the [Mutual-Exclusion Lock](00-glossary.md#infrastructure-and-rules) (see [scripts/heavy-lock.sh](../scripts/heavy-lock.sh)): at most one Heavy Job runs at any time on that node.
+- A9.3 Daemon memory on a Worker Node MUST be capped. Build caches MUST reside on the data volume, separate from the system disk.
 - A9.4 At the end of a job, daemons MUST be stopped and temporary files removed. Dependency caches are exempt from cleanup (see [D10.5](02-workflow-spec.md#d10-build-machine-builds)).
-- A9.5 Placement by function is mandatory and follows the four-environment table above; violating the "Runs Here" / "Must Not Run" boundaries — including placing signing material outside [P3](05-platform-access-and-credentials.md#p3-storage-domains) — is prohibited.
+- A9.5 Placement by capability is mandatory and follows the capability placement table above; violating the "Runs Here" / "Must Not Run" boundaries — including placing signing material outside [P3](05-platform-access-and-credentials.md#p3-storage-domains) — is prohibited.
 - A9.6 Final acceptance by the Boss takes place on the Boss's own device, outside all environments.
-- A9.7 **Star topology and isolation.** The three spokes MUST NOT connect to each other directly and MUST NOT hold peer SSH keys or tunnels. The Manager Environment is the sole hub: every cross-node transfer relays through it.
+- A9.7 **Star topology and isolation.** Worker Nodes MUST NOT connect to each other directly and MUST NOT hold peer SSH keys or tunnels. The Manager Environment is the sole hub: every cross-node transfer relays through it.
 - A9.8 **Single-Copy Rule.** Each class of artifact has exactly one canonical copy; other nodes hold per-job replicas only, removed when the job closes.
+  - **Media custody and ephemeral sync.** Raw media originals are canonical in the Manager Environment only. They reach a Worker Node carrying the `video-render` or `3d-render` capability solely as ephemeral per-job copies listed in the Task Package's asset manifest and MUST be removed on job close; originals MUST NOT reside persistently on any Worker Node or occupy the persistent build-cache volume.
+  - **Signing-domain isolation.** Render jobs MUST execute with zero access to the signing/release credential domain. In multi-node deployments, place `video-render` and `3d-render` on zero-credential Worker Nodes separate from signing; in single-node deployments, isolate rendering within a separate logical boundary (e.g., a container or an unprivileged user/workspace) with no read access to signing material.
+  - **Build-disk and toolchain discipline.** Heavy rendering toolchains (headless browsers, media compositors, headless 3D suites) SHOULD be isolated from nodes carrying the `build` capability to protect build storage and daemon headroom. Where an adopter consolidates capabilities onto a single Worker Node, persistent build caches MUST remain on their dedicated volume and render scratch/outputs MUST remain ephemeral.
 
 | Artifact Class | Canonical Copy | Elsewhere |
 |---|---|---|
-| Project source code | The Git remote; the working copy on the Build Machine | Per-job synced replicas on the Editing and Rendering Nodes |
-| Raw media assets | The Manager Environment | Synced to the Editing Node per job; MUST NOT reside on the Build Machine |
-| Credentials and signing material | Per the storage domains of [P3](05-platform-access-and-credentials.md#p3-storage-domains) | Never on the Editing or Rendering Nodes |
+| Project source code | The Git remote; the working copy on the Worker Node carrying the `build` capability | Per-job synced replicas on other Worker Nodes |
+| Raw media assets | The Manager Environment | Ephemeral per-job copies on a `video-render` / `3d-render` node only; MUST NOT persist on any Worker Node or on the persistent build-cache volume |
+| Credentials and signing material | Per the storage domains of [P3](05-platform-access-and-credentials.md#p3-storage-domains) | Never on a node the domain is not assigned to; render execution has zero access to the signing domain |
 | Render outputs | Relayed to the Manager Environment for verification and delivery | Ephemeral on the producing node; cleaned on job close |
 
 ## Cross-References
