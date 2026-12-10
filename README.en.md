@@ -40,13 +40,9 @@ flowchart TB
     subgraph ME["Office (Manager Environment · Hub)"]
         M["Manager · Muse"]
     end
-    subgraph BM["Work Machine (Build Machine)"]
-        E["Executor · Antigravity"]
-    end
-    subgraph EN["Editing Zone (video node)"]
+    subgraph WN["Worker Nodes (one or more; capabilities may merge or split)"]
+        E["Executor · Antigravity (build · signing)"]
         V["Video rendering · Keyframe stills · Compositing"]
-    end
-    subgraph RN["Rendering Zone (3D node)"]
         R["Blender headless rendering"]
     end
     C["Collaborators (platforms and services)"]
@@ -60,11 +56,11 @@ flowchart TB
     C -.->|"Build and test capacity"| E
 ```
 
-The system runs on four environments in a star topology: the Manager Environment is the sole hub, the three worker nodes never connect to each other, and every cross-node transfer relays through the hub. The minimum loop for software work is two environments — the Manager Environment and the Build Machine; the Editing and Rendering Nodes are free-tier specialist spokes attached on demand, at no added cost.
+The system runs in a star topology: the Manager Environment is the sole hub, attached to one or more Worker Nodes that never connect to each other, and every cross-node transfer relays through the hub. Worker Nodes divide work by capability (Executor Sessions, builds, signing, video rendering, 3D rendering); one machine may carry several capabilities, or they may be split across machines — the deployment shape is freely composable, and the spec constrains capabilities and boundaries only. The minimum loop for software work is two environments: the Manager Environment and one Worker Node carrying the build capability.
 
-- **Manager Environment** (called "the Office"). The temporary sandbox bundled with the subscription: coordination, Task Package authoring, review, scheduling, and cross-node relay; the canonical store of raw media assets. Builds do not run here.
-- **Build Machine** (called "the Work Machine"). A free-tier cloud development machine hosting builds, signing, Executor Sessions, the 3D modeling front end, and long jobs (reference deployment: one free-tier InstaBox instance, 4 vCPUs and 8 GB of RAM, as of writing). It carries no video rendering toolchain and no raw media originals; its disk is reserved for builds. See [Environment Topology](docs/01-team-architecture.md#a9-environment-topology).
-- **Editing and Rendering Nodes** (called "the Editing Zone" and "the Rendering Zone"). Both are free tier, attached on demand, and hold no credentials: the Editing Node (a sandbox server) renders code-driven video, produces keyframe stills, and composites final media; the Rendering Node (a container) runs headless Blender rendering — lighting, materials, and camera work.
+- **Manager Environment.** The temporary sandbox bundled with the subscription: coordination, Task Package authoring, review, scheduling, and cross-node relay; the canonical store of raw media assets. Builds do not run here.
+- **Worker Node.** Any machine that carries Heavy Work, one node and up. The Build Machine role (builds, signing, Executor Sessions, the 3D modeling front end, and long jobs) is the core capability set; a Worker Node keeps no raw media originals, and build caches own a dedicated persistent volume. See [Environment Topology](docs/01-team-architecture.md#a9-environment-topology).
+- **Render capabilities (video / 3D).** Placed on a dedicated zero-credential node, or in an isolated boundary on a shared Worker Node; rendering has zero access to signing credentials, and media arrives only as ephemeral per-job copies, removed on job close.
 
 Cost structure: the Manager and the Executor are subscription AI tools; everything else comes from platform free tiers, so the pipeline requires no expenditure beyond one mainstream AI subscription. The human's part is exactly two duties: decisions and final acceptance.
 
@@ -81,7 +77,7 @@ The authoritative inventory is [Collaborators](docs/01-team-architecture.md#a5-c
 - **Remote compute.** Kaggle (GPU/TPU free tier for training and bulk jobs); Colab as a fallback access point, available and currently idle; Modal as metered compute, enabled on demand.
 - **Cloud Device Testing.** Firebase Test Lab: pre-release Smoke Rounds on physical devices.
 - **Hosting and backup.** EdgeOne Pages publishes web projects; Google Drive mirror-syncs the workspace on a schedule.
-- **Rendering nodes.** The Editing Zone (video rendering, keyframe stills, compositing) and the Rendering Zone (headless Blender rendering), both free tier, attached on demand.
+- **Render capabilities.** Video rendering, keyframe stills, and compositing, plus headless Blender rendering, attached on demand (dedicated node or isolated boundary on a shared node).
 - **Platform services and retrieval.** Cloudflare (official documentation retrieval and API resource management); Parallel (web search, fetch, and typed decisions through the provider's hosted MCP; anonymous tier, no credential); URNetwork (proxy egress through a distributed network).
 - **Content production.** NotebookLM: source-grounded notebooks. The API surface is partial; functions outside the API are performed in the web interface or not at all.
 - **Notification channel.** An instant-messaging push service that delivers delivery and decision notices to the Boss; the provider is not named.
@@ -121,7 +117,7 @@ Full spec: [Development Workflow Spec](docs/02-workflow-spec.md). Android implem
 
 ## How to Adopt This Playbook
 
-1. **Set up the two environments.** Use the subscription sandbox as the Manager Environment and one small cloud development machine as the Build Machine (a free tier suffices); builds, signing, and long jobs run only on the Build Machine. The video and 3D specialist nodes attach later, on demand. See [Environment Topology](docs/01-team-architecture.md#a9-environment-topology).
+1. **Set up the two environments.** Use the subscription sandbox as the Manager Environment and one small cloud development machine as a Worker Node (a free tier suffices); builds, signing, and long jobs run only on Worker Nodes. The video and 3D render capabilities attach later, on demand (a dedicated node, or an isolated boundary on the same node). See [Environment Topology](docs/01-team-architecture.md#a9-environment-topology).
 2. **Fix the four roles and the sequence.** The Boss only decides and accepts; the Manager only packages and verifies; the Executor only implements Task Packages; Collaborators connect on demand. See [Team Architecture](docs/01-team-architecture.md).
 3. **Install three disciplines first.** The Task Package contract (D3), Quota Circuit Breakers (D4), and the Delivery discipline (D15) come first; the rest follows. See [Development Workflow Spec](docs/02-workflow-spec.md).
 4. **Connect Collaborators on demand.** Code hosting and the notification channel first; compute, Cloud Device Testing, and backup one at a time as projects require, with each credential placed in its storage domain. See [Platform Access and Credentials](docs/05-platform-access-and-credentials.md).

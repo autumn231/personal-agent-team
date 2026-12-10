@@ -2,6 +2,15 @@
 
 All notable changes to this playbook are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); entries are dated rather than versioned, matching how the playbook itself is maintained.
 
+## [2026-12-10] — Pluggable environment topology
+
+### Changed
+
+- **Environment topology is now capability-based** ([A9](docs/01-team-architecture.md#a9-environment-topology)): the fixed hub-and-three-spokes deployment is replaced by one Manager Environment plus one or more Worker Nodes that declare capability tags (`executor`, `build`, `signing`, `video-render`, `3d-render`, `compute-relay`). A deployment may consolidate all capabilities onto a single node or split them across several; internal fleet changes no longer require spec changes. The [Glossary](docs/00-glossary.md) node terms are redefined as capability roles, and both READMEs are rewritten to match.
+- **Media and render boundaries restated as invariants** ([A9.8](docs/01-team-architecture.md#a9-environment-topology), [C4.3.2](docs/04-capabilities-and-extensions.md#c43-code-driven-video-pipeline), [D3.8](docs/02-workflow-spec.md#d3-task-package-contract)): media originals are canonical in the Manager Environment and reach render nodes only as ephemeral per-job copies; render execution has zero access to the signing credential domain in both multi-node and single-node (logical-boundary) deployments; build-disk and toolchain discipline is preserved.
+- **Storage domains decoupled from machine identity** ([P3](docs/05-platform-access-and-credentials.md#p3-storage-domains)): the `Build-Machine-Only` identifier is retained and redefined as the worker-side execution/signing domain; signing material resides on a single designated node and MUST NOT be replicated across nodes; the cross-node copy ban is made explicit. The P1 node-access rows are merged into one Worker Node row.
+- **Dependencies registry** ([08](docs/08-dependencies.md)): the named hosting rows for three specific machines are replaced by capability rows with reference classes, the provider column is renamed to Reference provider, and the Status column is removed — deployment status is an internal operational record, not spec content.
+
 ## [2026-12-07] — Leftover-queue clearance
 
 The pending-decision queue left over from the 2026-12-03 review rounds is cleared in one pass.
