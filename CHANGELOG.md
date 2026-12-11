@@ -2,6 +2,15 @@
 
 All notable changes to this playbook are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); entries are dated rather than versioned, matching how the playbook itself is maintained.
 
+## [2026-12-11] — Context budget and ownership discipline
+
+### Added
+
+- **Session decay threshold** ([D2.4](docs/02-workflow-spec.md#d2-one-session-per-job)): a fresh Session replaces a decayed one on job change, at the D2.2 split point, or on visible quality degradation; handoffs pass pointers, not copies.
+- **Ownership boundary and isolation mode** ([D3.13](docs/02-workflow-spec.md#d3-task-package-contract)): every Task Package states the files/deliverables it owns and whether it runs in a shared workspace or an isolated copy; parallel batches must not share an ownership boundary. [templates/task-package.md](templates/task-package.md) gains section 8.
+- **Acceptance as hooks** ([D6.14](docs/02-workflow-spec.md#d6-tiered-verification)): machine-decidable checks (formatting, secret leakage, required fields, lint, tests) must be automatic gates, not prose; Manager review is reserved for judgment items; a prose check that fails twice is promoted to a gate or deleted.
+- **Rule/skill layering** ([D7.7](docs/02-workflow-spec.md#d7-always-on-rules-budget)): resident context carries only short mandatory rules, long procedures load on demand as skills; rules are governed in system/project/personal tiers and a Session loads only the tiers its job needs.
+
 ## [2026-12-10] — Pluggable environment topology
 
 ### Changed

@@ -68,6 +68,14 @@ root_cause_tag: <tag>
 - Batch commands into as few tool calls as practical: every tool call passes a model-backed safety review, so call count itself is consumption.
 - Subagent models: <tier for any subagents this batch spawns; default one tier below the main agent — never inherit the top tier silently>
 
+### 8. Ownership Boundary and Isolation Mode
+
+> Both tiers (see [D3.13](../docs/02-workflow-spec.md#d3-task-package-contract)).
+
+- Files and deliverables this batch owns and may modify: <list; complement of the No-Go Zones in section 5>
+- Isolation mode: <shared workspace | isolated copy (checkout/worktree/branch name)>
+- Parallel batches running concurrently and their ownership boundaries: <list, or `none`; boundaries MUST NOT overlap>
+
 ## Completion Criteria
 
 - Full tier: all six mandatory sections (1–6) are present and filled. Lite tier: sections 1 and 5 plus the exact verification commands are present and filled.
