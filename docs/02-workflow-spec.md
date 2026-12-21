@@ -18,7 +18,7 @@ This document defines the general layer of the workflow: the rules that apply to
 
 Decisions are divided into two classes, handled by two different procedures.
 
-- D0.1 **Class A — product direction, spending, irreversible changes.** The Manager MUST complete all exploration and research before presenting an item, and MUST present items to the Boss one at a time. Presenting partially researched options, or dribbling decisions out one fragment at a time, is prohibited.
+- D0.1 **Class A — product direction, spending, irreversible changes.** The Manager MUST complete all exploration and research before presenting an item, and MUST present items to the Boss one at a time. Presenting partially researched options, or dribbling decisions out one fragment at a time, is prohibited. Exploration starts with an inventory of what already exists — connected APIs, saved sessions, recently proven flows ([L10](06-field-lessons.md#l10-inventory-before-work)).
 - D0.2 **Class B — purely technical implementation choices.** The Manager packages the choice as a default-execution plan, executes it, and reports it after the fact. Class B work runs on an isolated branch; if the direction proves wrong, the branch is discarded or reverted wholesale.
 - D0.3 When the class of an item is ambiguous, it MUST be treated as Class A. (Amendments to this spec follow the same split.)
 
@@ -137,6 +137,8 @@ This clause unifies bookkeeping and circuit breakers into a single quota discipl
 
 - D7.7 **Rule/skill layering; three rule tiers.** Resident context carries only short mandatory constraints (rules); long procedures load on demand (skills). A rule is paid for every round, so it states only what must always hold, phrased as the target behavior; a skill may be long and detailed because its cost is paid only when triggered. The same instruction given twice MUST be codified as a skill file (trigger, steps, example, verification) instead of being re-typed. Rules are governed in three tiers, and a rule lives in exactly one: (1) **system tier** — binding on the Manager and every Executor; (2) **project tier** — travels with the repository or Task Package; (3) **personal tier** — per-operator or per-agent preferences. Loading all three tiers into every Session is prohibited; a Session loads the system tier plus the project tier of its current job. Rarely triggered skills are parked per D7.5 — an over-broad trigger that loads a skill unneeded is a budget leak of the same kind as an over-long rule.
 
+- D7.8 **Skill sets activated per job; role-split inventories.** Executor skills are organized into named sets by job type (web, app, video, infra, …); before dispatch, the Manager scans the parking manifest and activates only the set(s) the job needs — never the whole inventory (extends D7.5). Installing a skill is announced before it happens: which skills, and onto which machine. Manager-side skills (splitting work, acceptance, reporting discipline) and Executor-side skills (doing the work) are separate inventories and MUST NOT be mixed across machines; a new skill is classified manager or executor before it is installed anywhere.
+
 ## D14 Versions and Changelog
 
 - D14.1 Version numbers derive from repository history (e.g., commit count), are monotonically increasing, and make every build unique and traceable. If the numbering scheme changes, alignment is performed once, manually, in that release.
@@ -213,11 +215,11 @@ The clauses below state only what holds for every stack. All implementation deta
 
 Items below are recorded here, outside the normative text, per the slimming decision of 2026-12-03. An item leaves this list only by being verified (and, where relevant, enabled) or by being struck.
 
-- Availability of the Session-compaction command on the current Executor version (D2).
+- Session-compaction quality on the current Executor version (D2): the command itself is available and verified (2026-12-21); post-compaction quality is still unmeasured.
 - The quality floor of Tier-Low on deletion-class work (D1).
 - CI rendering feasibility — the prerequisite for a CI-split clause; the clause stays disabled until the test passes (see the GitHub row in [08 Dependencies](08-dependencies.md)).
-- A current size measurement of the Always-on Rules (D7 prerequisite for the next pruning pass).
-- Headless availability of the fresh-context reviewer pack, and the quota cost of the Lite package tier (D3).
+- The effect of Always-on Rules size on compliance and quota spend (D7): a current size baseline is recorded locally (2026-12-21); the A/B measurement is still pending.
+- Quota cost and quality floor of the Lite package tier (D3): headless availability of the fresh-context reviewer route is verified in routine use (2026-12-21); the Lite-tier numbers are still pending.
 - Candidate Cloud Device Testing replacements for the D12.5 shutdown, to be evaluated before mid-2027.
 - Measured Gradle tuning values for parallel execution on the Build Machine (D10.1); the mandate is in force, the numbers are backfilled after the next measured build.
 

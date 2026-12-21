@@ -2,6 +2,18 @@
 
 All notable changes to this playbook are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); entries are dated rather than versioned, matching how the playbook itself is maintained.
 
+## [2026-12-21] — Weekly standards review: field lessons and skill-set governance
+
+### Added
+
+- **Three field lessons** ([06](docs/06-field-lessons.md)): L10 inventory before work (connected APIs, saved sessions, proven flows before any browser default), L11 ledgers need physical receipts (post-hoc list or inspection settles every entry), L12 waiting on background processes (specific PID exit plus log completion marker; pattern-matching waits prohibited).
+- **Skill-set governance** ([D7.8](docs/02-workflow-spec.md#d7-always-on-rules-budget)): Executor skills activate per job from named sets, installs are announced with target machine, and Manager/Executor skill inventories stay separate.
+- **Usable-viewport clarification** ([AND1.4](docs/03-android-profile.md#and1-render-acceptance)): phone review uses the height left after the host app's top bar and bottom navigation, not nominal resolution.
+
+### Changed
+
+- **Appendix A partial settlements** ([02](docs/02-workflow-spec.md#appendix-a-pending-field-tests)): Session-compaction command and headless reviewer route verified available; compaction quality, Always-on Rules size A/B, and Lite-tier cost remain pending. No figure in [08](docs/08-dependencies.md) was re-dated without re-verification.
+
 ## [2026-12-11] — Context budget and ownership discipline
 
 ### Added
