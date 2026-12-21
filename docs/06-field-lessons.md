@@ -73,6 +73,27 @@ Each lesson follows a fixed format: **Phenomenon** (with the recognizable featur
 - **Rule.** See [AND3.6](03-android-profile.md#and3-remote-build-machine-operation).
 - **Codified in:** AND3.6
 
+## L10 Inventory Before Work
+
+- **Phenomenon.** A job starts from a blank slate — a browser opened, a login re-done, a flow re-derived — while a connected API, a saved session, or a flow proven earlier the same week already covers it. Recognizable feature: the first step of the job re-asks a question the environment already answered.
+- **Determination.** Before starting, inventory three things: connected connectors/APIs, saved logins and sessions, and recently proven flows. A connector documented as "untested" is tested, not assumed unusable.
+- **Rule.** Work MUST NOT default to the browser, or be handed back to the Boss, before that inventory is checked. A proven flow is reused as-is; re-deriving it is rework.
+- **Codified in:** —
+
+## L11 Ledgers Need Physical Receipts
+
+- **Phenomenon.** A ledger entry — uploaded, completed, counted, hashed — is written from the expectation that the work finished, and later decisions cite the entry as fact while the artifact was never there, or drifted (a manifest still counting 41 skills after the 42nd was installed).
+- **Determination.** Every ledger entry is settled by a post-hoc list or direct inspection of the artifact itself. Before citing an old entry, re-verify the artifact; on mismatch the artifact wins and the entry is corrected on the spot.
+- **Rule.** No ledger entry without a physical receipt. Reports MUST NOT copy "next steps" or status wording from stale plan text without checking current state first.
+- **Codified in:** —
+
+## L12 Waiting on Background Processes
+
+- **Phenomenon.** A wait loop keyed on `pgrep -f <pattern>` matches the waiting shell's own command line, or an unrelated process carrying the pattern in its arguments, so the wait ends instantly or never — while the real job's state goes unchecked.
+- **Determination.** Completion is determined by two conditions together: the specific PID has exited, and the job's log carries its completion marker. Mid-wait, the target machine's actual state is inspected directly.
+- **Rule.** Pattern-matching process waits are prohibited as a completion condition. PID disappearance plus log marker is the only accepted pair.
+- **Codified in:** —
+
 ## Cross-References
 
 - [02 · Development Workflow Spec](02-workflow-spec.md)

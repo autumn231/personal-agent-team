@@ -16,7 +16,7 @@ General rendering rules — including shipping-component fidelity, graded confir
 
 - AND1.1 UI changes MUST be rendered off-screen from the real shipping components by screenshot tests and reviewed as images before packaging. The reference implementation is a Robolectric-based screenshot testing framework (e.g., Roborazzi).
 - AND1.3 Each preview set MUST cover both light and dark themes, with toggleable visual effects (translucency, blur) rendered in the device's default runtime state.
-- AND1.4 Review uses the actually usable viewport: the device viewport minus system bars and edge-to-edge safe areas. The Manager checks alignment, layering and occlusion errors, and spacing against settled parameter values, in that order, before Boss review.
+- AND1.4 Review uses the actually usable viewport: the device viewport minus system bars and edge-to-edge safe areas — on a phone, the height left after the host app's top bar and bottom navigation take their share, not the nominal device resolution. The Manager checks alignment, layering and occlusion errors, and spacing against settled parameter values, in that order, before Boss review.
 - AND1.5 Baseline images are recorded on the Build Machine and kept under version control. Each release runs verify-and-compare and produces side-by-side diffs; review examines diffs, not full screens.
 - AND1.7 Framework selection criteria, in priority order: (a) compatibility with the unit-test runtime; (b) rendering fidelity for translucency and blur effects. A framework failing criterion (b) produces previews that disagree with device output and MUST NOT be adopted.
 
