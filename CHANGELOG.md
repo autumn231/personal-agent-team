@@ -2,6 +2,21 @@
 
 All notable changes to this playbook are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); entries are dated rather than versioned, matching how the playbook itself is maintained.
 
+## [2026-12-24] — Standards review: device evidence, lifecycle, open-sourcing hygiene
+
+### Added
+
+- **Three field lessons** ([06](docs/06-field-lessons.md)): L13 cloud pass is not device pass (evidence class named in every report; virtual fallback never worded as physical pass), L14 acceptance includes the lifecycle (deletion granularity for persisted data, deterministic cleanup and caps for runtime artifacts), L15 opening a private repository starts with history (clean-history rebuild, full-object audit, re-scan on the public remote).
+- **Correction absorption** ([D3.14](docs/02-workflow-spec.md#d3-task-package-contract)): corrections overwrite conflicting text in place, are restated by the Executor before landing, and are checked first at acceptance against real artifacts; no hot edits of a running package.
+- **Generation pacing** ([D4.6](docs/02-workflow-spec.md#d4-quota-discipline)): generation-heavy work states its quota attribution qualitatively and is split into sub-batches paced across Short Windows, with official readings between sub-batches.
+- **Release order** ([AND5.6](docs/03-android-profile.md#and5-release-discipline)): formal public releases follow Boss real-device acceptance; unaccepted builds stay internal or draft/pre-release.
+
+### Changed
+
+- **Evidence-class recording** ([D12.4](02-workflow-spec.md#d12-cloud-device-testing), [AND4.6](03-android-profile.md#and4-pre-release-smoke-round)): device-testing reports name device type and input source behind every pass.
+- **Credential pointer** ([P5.5](05-platform-access-and-credentials.md#p5-handling-prohibitions)) and **release checklist** lifecycle regression item added.
+- **Dependencies partial recheck** ([08](08-dependencies.md)): cloud-device-testing allowance confirmed in practice 2026-12-24; other figures keep their 2026-12-05 date.
+
 ## [2026-12-21] — Weekly standards review: field lessons and skill-set governance
 
 ### Added

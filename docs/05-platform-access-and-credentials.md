@@ -54,6 +54,7 @@ Exactly two storage domains exist. Every credential is assigned to exactly one d
 - P5.2 Credential values MUST NOT appear in documents, commit history, logs, or reports. Reports state that a credential exists and where it is stored, never its value.
 - P5.3 Long random strings (authorization codes, signed URLs) MUST be transferred through file or byte channels, not manual transcription (see [L6](06-field-lessons.md#l6-long-random-string-transcription)).
 - P5.4 A credential required by a form is entered through the platform's secure capture page, not through chat.
+- P5.5 Opening a private repository to the public follows [L15](06-field-lessons.md#l15-opening-a-private-repository-starts-with-history): clean-history rebuild plus a full-object audit, re-scanned on the public remote, before the visibility change counts as done.
 
 ## P6 Maintenance Notes
 

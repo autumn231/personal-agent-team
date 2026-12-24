@@ -51,6 +51,7 @@ Any unchecked item blocks packaging; a failed Smoke Round blocks the release and
 - [ ] Main screens open in sequence; layout and themes (light, dark) correct
 - [ ] Core flows of the previous release function without regression
 - [ ] Pre-existing data opens correctly after upgrade (if the release changes data)
+- [ ] Lifecycle paths verified ([L14](../docs/06-field-lessons.md#l14-acceptance-includes-the-lifecycle)): imported/persisted data deletable at sane granularity; downloads, temp files, and update packages auto-cleaned with a cap
 
 ## Completion Criteria
 

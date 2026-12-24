@@ -38,12 +38,14 @@ General rendering rules — including shipping-component fidelity, graded confir
 - AND4.1 [Smoke Round](00-glossary.md#quota-and-verification) triggers, substitution rules, daily-allowance reserve, and result-recording requirements follow [D12.1–D12.4](02-workflow-spec.md#d12-cloud-device-testing) (Firebase Test Lab call template: [scripts/testlab-smoke.sh](../scripts/testlab-smoke.sh); key screens SHOULD also carry directed test scripts beyond automatic crawl).
 - AND4.2 The device configuration is fixed for all releases: one mainstream model, the target OS version, portrait orientation, the target locale. Fixed configuration keeps results comparable across releases.
 - AND4.5 A failed Smoke Round blocks the release. The Smoke Round supplements, and does not replace, Tiered Verification (D6).
+- AND4.6 A passed Smoke Round is a necessary condition, not device acceptance: visual, OCR, and interaction behavior are settled on the Boss's real device with real input, and the report states the device type and input source behind every pass (see [L13](06-field-lessons.md#l13-cloud-pass-is-not-device-pass)).
 
 ## AND5 Release Discipline
 
 - AND5.2 Small fixes take patch numbers. Major or minor version increments for minor changes are prohibited.
 - AND5.4 Project documentation updates accompany the merge.
 - AND5.5 The distribution channel is a project decision, subject to two constraints: exactly one canonical channel, and removal of superseded versions from that channel. Publication to a public app store is out of scope for this profile.
+- AND5.6 A formal public release is published only after Boss real-device acceptance. Unaccepted test builds are delivered internally or marked draft/pre-release; publishing first and deleting the public tag afterwards pollutes the version history and is prohibited as a routine path.
 
 ## Cross-References
 

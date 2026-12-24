@@ -94,6 +94,27 @@ Each lesson follows a fixed format: **Phenomenon** (with the recognizable featur
 - **Rule.** Pattern-matching process waits are prohibited as a completion condition. PID disappearance plus log marker is the only accepted pair.
 - **Codified in:** —
 
+## L13 Cloud Pass Is Not Device Pass
+
+- **Phenomenon.** A release passes every cloud-device run, then fails on the Boss's real phone: dark-mode screenshots of real chat history read badly through OCR that scored clean on synthetic samples, and on a heavy day the free physical-device allowance runs out and the round silently falls back to virtual devices while the report still says "cloud device testing passed".
+- **Determination.** Off-screen rendering, virtual devices, physical cloud devices, and synthetic inputs are necessary conditions, never sufficient ones. Visual, OCR, system-share/interaction, dark-mode, and vendor-ROM behavior are settled only by the Boss's real device with real input (see D8.6). Every verification report names its evidence class explicitly: device type (physical cloud device / virtual device / Boss's device) and input source (synthetic / real).
+- **Rule.** A cloud or virtual pass MUST NOT be reported as device acceptance, and a virtual-device fallback MUST NOT be worded as a physical-device pass. Limits of the evidence used are stated in the same report that claims the pass.
+- **Codified in:** [D12](02-workflow-spec.md#d12-cloud-device-testing), [AND4](03-android-profile.md#and4-pre-release-smoke-round)
+
+## L14 Acceptance Includes the Lifecycle
+
+- **Phenomenon.** A feature ships verified on the write path only: imported records cannot be deleted except by wiping everything, and the in-app update package stays in cache after installing. Storage grows without bound and the Boss finds the gap in acceptance, not the test suite.
+- **Determination.** Acceptance covers storage growth and cleanup, in two classes: user-persisted data (imports, history, offline packs) needs a deletion entry at a sane granularity (single item / per group), never uninstall-or-wipe as the only path; runtime artifacts (downloads, extracted temp files, update packages, render intermediates) need a deterministic auto-cleanup trigger (delete on install/verify-complete, plus a startup sweep) and a size or count cap. Deliberately immutable audit logs are the exception, accepted by cap and rotation instead of a delete button.
+- **Rule.** A feature without its deletion or cleanup path is unfinished, however green its functional tests are.
+- **Codified in:** [release checklist](../templates/release-checklist.md)
+
+## L15 Opening a Private Repository Starts with History
+
+- **Phenomenon.** A private repository is flipped public with its history intact: old commits, tags, and orphan blobs still carry credentials, real screenshots, private repository names, and personal addresses that the current tree no longer shows.
+- **Determination.** Publication is a history operation, not a visibility toggle: rebuild a clean history, then audit every object (`git rev-list --all --objects`) for secrets and personal material; after pushing, re-scan the public remote a second time. Both scans at zero hits close the job. Signing keys never leave the Build Machine — never committed, never attached to a release (D16.2, P3.2); signed binaries and large assets such as model weights ship as release attachments, not in the repository.
+- **Rule.** No repository goes public on its existing history, and no real user material (screenshots, chat records) enters a public repository at any point.
+- **Codified in:** [P5](05-platform-access-and-credentials.md#p5-handling-prohibitions)
+
 ## Cross-References
 
 - [02 · Development Workflow Spec](02-workflow-spec.md)
