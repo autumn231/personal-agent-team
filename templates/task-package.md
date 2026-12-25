@@ -72,15 +72,15 @@ root_cause_tag: <tag>
 
 ### 8. Ownership Boundary and Isolation Mode
 
-> Both tiers (see [D3.13](../docs/02-workflow-spec.md#d3-task-package-contract)).
+> All tiers, including `FAST-LANE` and short hotfixes (see [D3.13](../docs/02-workflow-spec.md#d3-task-package-contract)). For single-agent non-parallel batches, writing `N/A` explicitly for non-applicable lines is valid; leaving this section missing or blank fails validation.
 
 - Files and deliverables this batch owns and may modify: <list; complement of the No-Go Zones in section 5>
 - Isolation mode: <shared workspace | isolated copy (checkout/worktree/branch name)>
-- Parallel batches running concurrently and their ownership boundaries: <list, or `none`; boundaries MUST NOT overlap>
+- Parallel batches running concurrently and their ownership boundaries: <list, or `N/A` / `none`; boundaries MUST NOT overlap>
 
 ## Completion Criteria
 
-- Full tier: all eight mandatory sections (1–8) are present and filled. Lite tier: sections 1, 5, 7, and 8 plus the exact verification commands of section 4 are present and filled.
-- Machine validation (validate-dispatch.py) covers the front matter and the presence of the required section headings; whether the sections are *filled* is confirmed at Manager review.
+- Full tier: all eight mandatory sections (1–8) are present and filled. Lite tier (including `FAST-LANE`): sections 1, 5, 7, and 8 plus the exact verification commands of section 4 are present and filled.
+- Machine validation (`validate-dispatch.py`) covers the front matter (including optional `track_tag` enum `FAST-LANE` | `FINAL-GATE`), the presence of the required section headings, and non-empty substantive content in every required section; semantic completeness is confirmed at Manager review.
 - Every acceptance criterion is checkable as stated.
 - The verification level names a stage defined in [D6](../docs/02-workflow-spec.md#d6-tiered-verification).

@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# usage-snapshot-hook.sh — pull one official usage snapshot after each executor use.
+# usage-snapshot-hook.sh — pull one official usage snapshot on every official read.
 #
 # Purpose:
-#   Lightweight quota bookkeeping (spec D4): no per-call ledger; one snapshot
-#   after each use, appended to a JSONL file. Circuit-breaker decisions (D4)
-#   are made from these readings.
+#   Lightweight quota bookkeeping (spec D4.1-D4.2): no per-call ledger; every
+#   official read (start of work, Session switch, wrap-up) appends one snapshot
+#   to a JSONL file and pairs with publishing to the shared usage view.
+#   Circuit-breaker decisions (D4.4) are made from these official readings.
 #
 # Decoupled by design:
 #   This skeleton is bound to no specific tool. Point USAGE_CMD at any command
@@ -12,9 +13,11 @@
 #   wrapped in a script).
 #
 # Scope:
-#   This hook only pulls the reading and appends the snapshot. Publishing
-#   the snapshot to the usage page is a separate step of the same closing
-#   action (spec D4.1) and is not performed here.
+#   This hook pulls the official reading and appends the snapshot. Publishing
+#   the snapshot to the shared usage view is the paired step of the same action
+#   (spec D4.1) and MUST validate snapshot freshness (e.g., age <= 10 minutes)
+#   and completeness of required reading fields before pushing, failing non-zero
+#   on stale or incomplete data.
 
 set -euo pipefail
 

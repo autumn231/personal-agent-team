@@ -7,8 +7,9 @@ a completed instance:
 
 - required fields are present, non-empty, and actually filled in
   (an unfilled `<placeholder>` counts as missing);
-- `tier` of a Task Package is `lite` or `full`, and `model_tier` is
-  explicitly declared (default `Tier-Mid`, D3.11);
+- `tier` of a Task Package is `lite` or `full`, `model_tier` is
+  explicitly declared (default `Tier-Mid`, D3.11), and optional
+  `track_tag`, when present, is `FAST-LANE` or `FINAL-GATE` (D3.2);
 - `status` of a Result Envelope is `complete`, `partial`, or `blocked`,
   and a `partial` or `blocked` envelope names at least one real
   remaining issue (D3.9);
@@ -18,7 +19,8 @@ a completed instance:
   1–8 for the Full tier; sections 1, 4, 5, 7, and 8 for the Lite tier —
   covering Quota Discipline in section 7 and Ownership Boundary and
   Isolation Mode in section 8 per D3.13 and the template's Completion
-  Criteria);
+  Criteria), and each required section contains non-empty substantive
+  content rather than being blank or unfilled placeholders;
 - a `rework_summary` field, when present, does not exceed 8 KB (D6.4).
 
 Every failure prints a copy-pasteable fix hint. Exit code 0 when valid,
@@ -34,7 +36,13 @@ import tempfile
 REWORK_CAP_BYTES = 8 * 1024
 
 SECTION_RE = re.compile(r"^#{2,4}\s+(\d+)\.\s", re.MULTILINE)
+ANY_HEADING_RE = re.compile(r"^#{1,6}\s+", re.MULTILINE)
+PLACEHOLDER_RE = re.compile(r"<[^>\n]+>")
+EMPTY_LABEL_BULLET_RE = re.compile(r"^\s*[-*+]\s+[^:\n]+:\s*$")
+BARE_BULLET_RE = re.compile(r"^\s*[-*+]\s*$")
+TABLE_SEP_RE = re.compile(r"^\s*\|[\s:|-]+\|\s*$")
 PACKAGE_SECTIONS = {"full": [1, 2, 3, 4, 5, 6, 7, 8], "lite": [1, 4, 5, 7, 8]}
+VALID_TRACK_TAGS = ("FAST-LANE", "FINAL-GATE")
 
 REQUIRED = {
     "task-package": {
@@ -57,6 +65,7 @@ REQUIRED = {
 FIX_HINTS = {
     "tier": "set `tier: lite` or `tier: full` in the front matter",
     "model_tier": "set `model_tier: Tier-Mid` (or another tier with its D1.2/D3.11 approval source) in the front matter",
+    "track_tag": "set `track_tag: FAST-LANE` or `track_tag: FINAL-GATE` (or omit the optional field, D3.2)",
     "job": "set `job: <job identifier>` in the front matter",
     "batch": "set `batch: <batch identifier>` in the front matter",
     "objective": "set `objective: <one sentence>` in the front matter",
@@ -120,6 +129,47 @@ def is_filled(value):
     return bool(v) and not (v.startswith("<") and v.endswith(">"))
 
 
+def extract_sections(text):
+    """Map numbered section index -> raw body text up to the next heading."""
+    matches = list(SECTION_RE.finditer(text))
+    sections = {}
+    for m in matches:
+        num = int(m.group(1))
+        line_end = text.find("\n", m.end())
+        body_start = len(text) if line_end == -1 else line_end + 1
+        next_heading = ANY_HEADING_RE.search(text, body_start)
+        body_end = next_heading.start() if next_heading else len(text)
+        sections[num] = text[body_start:body_end]
+    return sections
+
+
+def has_substantive_content(body):
+    """Return True if a section body has real content beyond notes/placeholders."""
+    lines = body.splitlines()
+    skip_indices = set()
+    for idx, line in enumerate(lines):
+        if TABLE_SEP_RE.match(line):
+            skip_indices.add(idx)
+            if idx > 0 and lines[idx - 1].strip().startswith("|"):
+                skip_indices.add(idx - 1)
+    for idx, raw in enumerate(lines):
+        if idx in skip_indices:
+            continue
+        stripped = raw.strip()
+        if not stripped or stripped.startswith(">"):
+            continue
+        if re.match(r"^[-*_]{3,}$", stripped):
+            continue
+        cleaned = PLACEHOLDER_RE.sub("", raw)
+        if cleaned.strip().startswith("|"):
+            cleaned = cleaned.replace("|", "")
+        if EMPTY_LABEL_BULLET_RE.match(cleaned) or BARE_BULLET_RE.match(cleaned):
+            continue
+        if cleaned.strip():
+            return True
+    return False
+
+
 def validate(path, text):
     errors = []
     fields = parse_front_matter(text)
@@ -145,6 +195,12 @@ def validate(path, text):
         if fields["tier"] not in ("lite", "full"):
             errors.append("field `tier` must be `lite` or `full`, got %r — fix: %s"
                           % (fields["tier"], FIX_HINTS["tier"]))
+    if kind == "task-package" and "track_tag" in fields:
+        tag = fields.get("track_tag")
+        if not is_filled(tag) or tag not in VALID_TRACK_TAGS:
+            errors.append(
+                "field `track_tag` must be `FAST-LANE` or `FINAL-GATE`, got %r — fix: %s"
+                % (tag, FIX_HINTS["track_tag"]))
     if kind == "result-envelope" and is_filled(fields.get("status")):
         if fields["status"] not in ("complete", "partial", "blocked"):
             errors.append("field `status` must be `complete`, `partial`, or "
@@ -166,14 +222,22 @@ def validate(path, text):
     if kind == "task-package":
         tier = fields.get("tier")
         if tier in PACKAGE_SECTIONS:
-            present = {int(n) for n in SECTION_RE.findall(text)}
-            missing = [n for n in PACKAGE_SECTIONS[tier] if n not in present]
+            sections = extract_sections(text)
+            missing = [n for n in PACKAGE_SECTIONS[tier] if n not in sections]
             if missing:
                 errors.append(
                     "body section(s) %s missing — fix: keep the numbered "
                     "section headings of the template (### N. ...) and "
                     "complete the sections the %s tier requires"
                     % (", ".join(str(n) for n in missing), tier))
+            empty = [n for n in PACKAGE_SECTIONS[tier]
+                     if n in sections and not has_substantive_content(sections[n])]
+            if empty:
+                errors.append(
+                    "body section(s) %s empty or placeholder-only — fix: fill "
+                    "each required section with concrete content (explicit `N/A` "
+                    "is valid in section 8 for single-agent batches, D3.13)"
+                    % (", ".join(str(n) for n in empty)))
     summary = fields.get("rework_summary")
     if isinstance(summary, str) and len(summary.encode("utf-8")) > REWORK_CAP_BYTES:
         errors.append("`rework_summary` is %d bytes, over the 8 KB cap — fix: %s"
@@ -418,19 +482,115 @@ remaining_issues:
 # Result Envelope
 """
 
+VALID_PACKAGE_FAST_LANE = """---
+type: task-package
+tier: lite
+model_tier: Tier-Mid
+track_tag: FAST-LANE
+job: demo-job
+batch: batch-3
+objective: Tune spacing on settings card
+no_go_zones:
+  - src/core/router.py
+verification_command: pytest tests/test_ui.py -q
+root_cause_tag: none
+---
+
+# Task Package
+
+### 1. Goal and Acceptance Criteria
+
+- Batch objective: Adjust settings card padding to 16 dp
+
+### 4. Affected Tests and Verification Level
+
+- Verification command: pytest tests/test_ui.py -q
+
+### 5. No-Go Zones
+
+- src/core/router.py
+
+### 7. Quota Discipline
+
+- Read scope: src/ui/settings.py
+- Subagent models: Tier-Low
+
+### 8. Ownership Boundary and Isolation Mode
+
+- Files owned: src/ui/settings.py
+- Isolation mode: shared workspace
+- Parallel batches: N/A
+"""
+
+INVALID_PACKAGE_BAD_TRACK_TAG = VALID_PACKAGE_FAST_LANE.replace(
+    "track_tag: FAST-LANE", "track_tag: HOTFIX"
+)
+
+INVALID_PACKAGE_EMPTY_SECTION = """---
+type: task-package
+tier: lite
+model_tier: Tier-Mid
+track_tag: FINAL-GATE
+job: demo-job
+batch: batch-4
+objective: Fix export crash
+no_go_zones:
+  - src/export/api.py
+verification_command: pytest tests/test_export.py -q
+root_cause_tag: empty-input
+---
+
+# Task Package
+
+### 1. Goal and Acceptance Criteria
+
+- Batch objective: Fix export crash
+
+### 4. Affected Tests and Verification Level
+
+- Verification command: pytest tests/test_export.py -q
+
+### 5. No-Go Zones
+
+> Do not leave empty.
+
+### 7. Quota Discipline
+
+- Read scope: src/export/
+
+### 8. Ownership Boundary and Isolation Mode
+
+- Files owned: src/export/writer.py
+- Isolation mode: isolated copy (branch fix/export)
+- Parallel batches: none
+"""
+
+INVALID_PACKAGE_PLACEHOLDER_SECTION = VALID_PACKAGE_FAST_LANE.replace(
+    "- Batch objective: Adjust settings card padding to 16 dp",
+    "- Batch objective: <one sentence>",
+)
+
 
 def self_test():
     cases = [
         ("valid task package (lite, sections 1/4/5/7/8)", VALID_PACKAGE, True),
         ("valid task package (full, sections 1-8)", VALID_PACKAGE_FULL, True),
+        ("valid task package (FAST-LANE track_tag, N/A in sec 8)",
+         VALID_PACKAGE_FAST_LANE, True),
         ("valid session handoff", VALID_HANDOFF, True),
         ("valid result envelope", VALID_ENVELOPE, True),
         ("invalid task package (bad tier, placeholder, missing fields)",
          INVALID_PACKAGE, False),
+        ("invalid task package (bad track_tag value)",
+         INVALID_PACKAGE_BAD_TRACK_TAG, False),
         ("invalid task package (lite tier, sections 7/8 missing)",
          INVALID_PACKAGE_MISSING_7_8, False),
         ("invalid task package (full tier, body sections missing)",
          INVALID_PACKAGE_NO_SECTIONS, False),
+        ("invalid task package (empty required body section)",
+         INVALID_PACKAGE_EMPTY_SECTION, False),
+        ("invalid task package (placeholder-only body section)",
+         INVALID_PACKAGE_PLACEHOLDER_SECTION, False),
         ("invalid session handoff (negative_samples empty)",
          INVALID_HANDOFF, False),
         ("invalid result envelope (bad status, artifacts empty)",
