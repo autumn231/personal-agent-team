@@ -17,6 +17,7 @@ org.gradle.caching=true
 
 # Size the daemon and parallelism to a small machine, and let the daemon
 # exit when idle.
+org.gradle.parallel=true
 org.gradle.jvmargs=-Xmx2g
 # The Kotlin compile daemon is a separate JVM and is NOT covered by
 # org.gradle.jvmargs; cap it separately.

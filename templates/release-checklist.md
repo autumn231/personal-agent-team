@@ -17,7 +17,7 @@
 - [ ] One full-suite run executed and green (the pre-release gate, [D6](../docs/02-workflow-spec.md#d6-tiered-verification)); test count reported by script, any net decrease explained
 - [ ] UI changes (if any): render previews from real code, confirmed per the graded rule of [D8.4](../docs/02-workflow-spec.md#d8-rendering)
 - [ ] Release package built on the Build Machine; signing material did not leave the Build Machine; version number monotonically increasing, small fixes on patch numbers only
-- [ ] Device testing per [D12](../docs/02-workflow-spec.md#d12-cloud-device-testing): mandatory Smoke Round completed with run ID, verdict, and failure screenshot locations recorded, within the day's reserved allocation ([AND4.1](../docs/03-android-profile.md#and4-pre-release-smoke-round)); otherwise the D12.2 substitution evidence is on file
+- [ ] Device testing per [D12](../docs/02-workflow-spec.md#d12-cloud-device-testing): mandatory Smoke Round completed with run ID, verdict, evidence class (device type: physical cloud device / virtual device; input source: synthetic / real input), and failure screenshot locations recorded, within the day's reserved allocation ([AND4.1](../docs/03-android-profile.md#and4-pre-release-smoke-round), [D12.4](../docs/02-workflow-spec.md#d12-cloud-device-testing)); otherwise the D12.2 substitution evidence is on file
 - [ ] Drift report passed (major releases, [D14.5](../docs/02-workflow-spec.md#d14-versions-and-changelog)); single distribution channel confirmed
 - [ ] Launch & migration readiness verified ([D15.5](../docs/02-workflow-spec.md#d15-delivery), [D15.7](../docs/02-workflow-spec.md#d15-delivery), [D15.8](../docs/02-workflow-spec.md#d15-delivery)): rollback procedure confirmed, lockfile dependency audit clean of critical/high reachable vulnerabilities, production config/observability hooks in place, and any schema/interface migration verified through expand/contract stages
 
@@ -37,7 +37,7 @@ Any unchecked item blocks packaging; a failed Smoke Round blocks the release and
 
 - [ ] Release package (single channel; superseded versions removed)
 - [ ] Changelog (the section above; README entries generated from the same source)
-- [ ] Smoke Round result, where a round is mandatory under [D12](../docs/02-workflow-spec.md#d12-cloud-device-testing) (run ID: <run / matrix ID from the D12 smoke round>, verdict: <pass or fail>); otherwise the D12.2 substitution evidence (local tests + rendering)
+- [ ] Smoke Round result, where a round is mandatory under [D12](../docs/02-workflow-spec.md#d12-cloud-device-testing) (run ID: <run / matrix ID from the D12 smoke round>, verdict: <pass or fail>, evidence class: <physical cloud device | virtual device; synthetic | real input>); otherwise the D12.2 substitution evidence (local tests + rendering)
 - [ ] This checklist
 
 ### Per-Change Acceptance (executed on a real device)

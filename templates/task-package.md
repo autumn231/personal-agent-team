@@ -1,6 +1,8 @@
 ---
 type: task-package
 tier: <lite | full>
+model_tier: Tier-Mid
+# track_tag: <FAST-LANE | FINAL-GATE>  # optional dual-track tag for iterative rounds (D3.2)
 job: <job identifier>
 batch: <batch identifier>
 objective: <one sentence>
@@ -12,7 +14,7 @@ root_cause_tag: <tag>
 
 # Task Package Template
 
-> Usage: The Manager copies this whole file — including the YAML front matter at the top — and completes it when assigning work. The front matter is the machine-checkable form of [D3](../docs/02-workflow-spec.md#d3-task-package-contract); validate a completed package with [scripts/validate-dispatch.py](../scripts/validate-dispatch.py) before dispatch (example: `python3 scripts/validate-dispatch.py <path-to-file.md>`). The front matter is the machine-checked source of truth; the body sections expand it, and on any conflict the front matter governs until the package is reissued. Acceptance criteria live in section 1, not in the front matter; budget is a track-level quantity (see [07](../docs/07-dual-track-workflow.md)) and is deliberately not a package field. Two tiers exist (see [D3](../docs/02-workflow-spec.md#d3-task-package-contract)): the **Lite tier** completes sections 1, 5, and the verification commands of section 4 only; the **Full tier** completes sections 1–6, and is mandatory for cross-module work, public-contract changes, and new features. The Executor's return format is the Result Envelope ([result-envelope.md](result-envelope.md), [D3.9](../docs/02-workflow-spec.md#d3-task-package-contract)). The Executor is autonomous on implementation; red lines constrain outcomes only.
+> Usage: The Manager copies this whole file — including the YAML front matter at the top — and completes it when assigning work. The front matter is the machine-checkable form of [D3](../docs/02-workflow-spec.md#d3-task-package-contract); validate a completed package with [scripts/validate-dispatch.py](../scripts/validate-dispatch.py) before dispatch (example: `python3 scripts/validate-dispatch.py <path-to-file.md>`). The front matter is the machine-checked source of truth; the body sections expand it, and on any conflict the front matter governs until the package is reissued. Acceptance criteria live in section 1, not in the front matter; budget is a track-level quantity (see [07](../docs/07-dual-track-workflow.md)) and is deliberately not a package field. Two tiers exist (see [D3](../docs/02-workflow-spec.md#d3-task-package-contract)): the **Lite tier** completes sections 1, 4 (verification commands), 5, 7, and 8; the **Full tier** completes all eight sections (1–8), and is mandatory for cross-module work, public-contract changes, and new features. Every package declares `model_tier` in the front matter (default `Tier-Mid`, per [D3.11](../docs/02-workflow-spec.md#d3-task-package-contract)); iterative rounds may additionally carry a dual-track tag (`FAST-LANE` or `FINAL-GATE`, per [D3.2](../docs/02-workflow-spec.md#d3-task-package-contract)). The Executor's return format is the Result Envelope ([result-envelope.md](result-envelope.md), [D3.9](../docs/02-workflow-spec.md#d3-task-package-contract)). The Executor is autonomous on implementation; red lines constrain outcomes only.
 
 ---
 
@@ -78,7 +80,7 @@ root_cause_tag: <tag>
 
 ## Completion Criteria
 
-- Full tier: all six mandatory sections (1–6) are present and filled. Lite tier: sections 1 and 5 plus the exact verification commands are present and filled.
+- Full tier: all eight mandatory sections (1–8) are present and filled. Lite tier: sections 1, 5, 7, and 8 plus the exact verification commands of section 4 are present and filled.
 - Machine validation (validate-dispatch.py) covers the front matter and the presence of the required section headings; whether the sections are *filled* is confirmed at Manager review.
 - Every acceptance criterion is checkable as stated.
 - The verification level names a stage defined in [D6](../docs/02-workflow-spec.md#d6-tiered-verification).

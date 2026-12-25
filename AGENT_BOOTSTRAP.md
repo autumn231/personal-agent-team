@@ -14,7 +14,7 @@ Three rules govern the whole bootstrap:
 
 ## Step 0 — Read in Order
 
-Read these before touching anything: [Glossary](docs/00-glossary.md) (shared vocabulary), [Team Architecture](docs/01-team-architecture.md) (the roles and who may do what), [Workflow Spec](docs/02-workflow-spec.md) (the normative clauses, D0–D16), [Capabilities and Extensions](docs/04-capabilities-and-extensions.md) (the status discipline of Rule 3), [Dependencies](docs/08-dependencies.md) (what each capability requires and costs), and the [Quickstart](docs/90-quickstart.md) (the layout and minimum set this bootstrap instantiates). The surge runbook ([07](docs/07-dual-track-workflow.md)) is on-demand and is not read during bootstrap.
+Read these before touching anything: [Glossary](docs/00-glossary.md) (shared vocabulary), [Team Architecture](docs/01-team-architecture.md) (the roles and who may do what), [Workflow Spec](docs/02-workflow-spec.md) (the normative clauses, D0–D16), [Capabilities and Extensions](docs/04-capabilities-and-extensions.md) (the status discipline of Rule 3), [Platform Access and Credentials](docs/05-platform-access-and-credentials.md) (credential types, acquisition paths, and storage domains), [Dependencies](docs/08-dependencies.md) (what each capability requires and costs), and the [Quickstart](docs/90-quickstart.md) (the layout and minimum set this bootstrap instantiates). The surge runbook ([07](docs/07-dual-track-workflow.md)) is on-demand and is not read during bootstrap.
 
 ## Step 1 — Inspect the Environment
 

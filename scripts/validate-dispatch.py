@@ -7,15 +7,18 @@ a completed instance:
 
 - required fields are present, non-empty, and actually filled in
   (an unfilled `<placeholder>` counts as missing);
-- `tier` of a Task Package is `lite` or `full`;
+- `tier` of a Task Package is `lite` or `full`, and `model_tier` is
+  explicitly declared (default `Tier-Mid`, D3.11);
 - `status` of a Result Envelope is `complete`, `partial`, or `blocked`,
   and a `partial` or `blocked` envelope names at least one real
   remaining issue (D3.9);
 - `negative_samples` of a Session Handoff is present and non-empty
   (D2.3: the field MUST NOT be omitted);
-- a Task Package carries its numbered body sections (all six for the
-  Full tier; sections 1, 4, and 5 for the Lite tier — the template's
-  Completion Criteria);
+- a Task Package carries its numbered body sections (all eight sections
+  1–8 for the Full tier; sections 1, 4, 5, 7, and 8 for the Lite tier —
+  covering Quota Discipline in section 7 and Ownership Boundary and
+  Isolation Mode in section 8 per D3.13 and the template's Completion
+  Criteria);
 - a `rework_summary` field, when present, does not exceed 8 KB (D6.4).
 
 Every failure prints a copy-pasteable fix hint. Exit code 0 when valid,
@@ -31,12 +34,12 @@ import tempfile
 REWORK_CAP_BYTES = 8 * 1024
 
 SECTION_RE = re.compile(r"^#{2,4}\s+(\d+)\.\s", re.MULTILINE)
-PACKAGE_SECTIONS = {"full": [1, 2, 3, 4, 5, 6], "lite": [1, 4, 5]}
+PACKAGE_SECTIONS = {"full": [1, 2, 3, 4, 5, 6, 7, 8], "lite": [1, 4, 5, 7, 8]}
 
 REQUIRED = {
     "task-package": {
-        "scalars": ["tier", "job", "batch", "objective", "verification_command",
-                    "root_cause_tag"],
+        "scalars": ["tier", "model_tier", "job", "batch", "objective",
+                    "verification_command", "root_cause_tag"],
         "lists": ["no_go_zones"],
     },
     "session-handoff": {
@@ -53,6 +56,7 @@ REQUIRED = {
 
 FIX_HINTS = {
     "tier": "set `tier: lite` or `tier: full` in the front matter",
+    "model_tier": "set `model_tier: Tier-Mid` (or another tier with its D1.2/D3.11 approval source) in the front matter",
     "job": "set `job: <job identifier>` in the front matter",
     "batch": "set `batch: <batch identifier>` in the front matter",
     "objective": "set `objective: <one sentence>` in the front matter",
@@ -180,6 +184,97 @@ def validate(path, text):
 VALID_PACKAGE = """---
 type: task-package
 tier: lite
+model_tier: Tier-Mid
+job: demo-job
+batch: batch-1
+objective: Fix the export crash on empty lists
+no_go_zones:
+  - src/export/api.py public signatures
+verification_command: pytest tests/test_export.py -q
+root_cause_tag: empty-input
+---
+
+# Task Package
+
+### 1. Goal and Acceptance Criteria
+
+- Batch objective: Fix the export crash on empty lists
+
+### 4. Affected Tests and Verification Level
+
+- Verification command: pytest tests/test_export.py -q
+
+### 5. No-Go Zones
+
+- src/export/api.py public signatures
+
+### 7. Quota Discipline
+
+- Read scope: src/export/ and tests/test_export.py
+- Subagent models: Tier-Low
+
+### 8. Ownership Boundary and Isolation Mode
+
+- Files owned: src/export/writer.py, tests/test_export.py
+- Isolation mode: isolated copy (branch fix/export-empty)
+- Parallel batches: none
+"""
+
+VALID_PACKAGE_FULL = """---
+type: task-package
+tier: full
+model_tier: Tier-Mid
+job: demo-job
+batch: batch-2
+objective: Add streaming export mode for large datasets
+no_go_zones:
+  - src/export/legacy.py
+verification_command: pytest tests/test_export.py -q
+root_cause_tag: none
+---
+
+# Task Package
+
+### 1. Goal and Acceptance Criteria
+
+- Batch objective: Add streaming export mode
+
+### 2. Definition Points
+
+- src/export/stream.py:1
+
+### 3. Reference Points
+
+- src/export/api.py:42
+
+### 4. Affected Tests and Verification Level
+
+- Verification command: pytest tests/test_export.py -q
+
+### 5. No-Go Zones
+
+- src/export/legacy.py
+
+### 6. Commit Requirements
+
+- Standalone commit with feat(export): prefix
+
+### 7. Quota Discipline
+
+- Read scope: src/export/ and tests/
+- Subagent models: Tier-Low
+
+### 8. Ownership Boundary and Isolation Mode
+
+- Files owned: src/export/stream.py, tests/test_export.py
+- Isolation mode: isolated copy (branch feat/streaming-export)
+- Parallel batches: none
+"""
+
+INVALID_PACKAGE_MISSING_7_8 = """---
+type: task-package
+tier: lite
+model_tier: Tier-Mid
 job: demo-job
 batch: batch-1
 objective: Fix the export crash on empty lists
@@ -207,6 +302,7 @@ root_cause_tag: empty-input
 INVALID_PACKAGE_NO_SECTIONS = """---
 type: task-package
 tier: full
+model_tier: Tier-Mid
 job: demo-job
 batch: batch-1
 objective: Fix the export crash on empty lists
@@ -325,11 +421,14 @@ remaining_issues:
 
 def self_test():
     cases = [
-        ("valid task package", VALID_PACKAGE, True),
+        ("valid task package (lite, sections 1/4/5/7/8)", VALID_PACKAGE, True),
+        ("valid task package (full, sections 1-8)", VALID_PACKAGE_FULL, True),
         ("valid session handoff", VALID_HANDOFF, True),
         ("valid result envelope", VALID_ENVELOPE, True),
         ("invalid task package (bad tier, placeholder, missing fields)",
          INVALID_PACKAGE, False),
+        ("invalid task package (lite tier, sections 7/8 missing)",
+         INVALID_PACKAGE_MISSING_7_8, False),
         ("invalid task package (full tier, body sections missing)",
          INVALID_PACKAGE_NO_SECTIONS, False),
         ("invalid session handoff (negative_samples empty)",
