@@ -1,12 +1,12 @@
 # Release Checklist Template
 
-> Usage: One instance per large release (small releases use the three-line note of [D15.2](../docs/02-workflow-spec.md#d15-delivery) instead). The Manager assembles the Delivery Set and sends it to the Boss; the Boss executes every acceptance item on a real device. Acceptance gates the formal release; the merge to the main line follows Manager acceptance per D15.4, except for high-risk changes, which merge only after Boss acceptance (D15.5).
+> Usage: One instance per large release (small releases use the three-line note of [D15.2](../docs/02-workflow-spec.md#d15-delivery) instead). The Manager assembles the Delivery Set and sends it to the Developer; the Developer executes every acceptance item on a real device. Acceptance gates the formal release; the merge to the main line follows Manager acceptance per D15.4, except for high-risk changes, which merge only after Developer acceptance (D15.5).
 
 ---
 
 ## Purpose and Trigger
 
-- Purpose: carry one release from packaging to Boss acceptance as a single auditable document.
+- Purpose: carry one release from packaging to Developer acceptance as a single auditable document.
 - Trigger: a release build exists and the Manager pre-package gate (Section A below) has passed.
 
 ## Required Sections

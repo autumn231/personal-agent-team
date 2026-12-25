@@ -12,22 +12,22 @@ This document defines the four roles of the pipeline, the responsibilities and p
 
 ## A1 Role Model
 
-- A1.1 The pipeline consists of four roles: [Boss](00-glossary.md#roles), [Manager](00-glossary.md#roles), [Executor](00-glossary.md#roles), and [Collaborators](00-glossary.md#roles). All four roles MUST be filled; no role MAY absorb another role's verification duty.
-- A1.2 The collaboration sequence is fixed: the Boss decides → the Manager packages → the Executor builds → the Manager verifies → the Boss accepts.
+- A1.1 The pipeline consists of four roles: [Developer](00-glossary.md#roles), [Manager](00-glossary.md#roles), [Executor](00-glossary.md#roles), and [Collaborators](00-glossary.md#roles). All four roles MUST be filled; no role MAY absorb another role's verification duty.
+- A1.2 The collaboration sequence is fixed: the Developer scopes and decides → the Manager packages → the Executor builds → the Manager verifies → the Developer accepts.
 - A1.3 The first three roles are actors. Collaborators are not: a Collaborator is a capability provider (a platform or service), carries no duties, and performs no verification. For the Collaborator role, "filled" in A1.1 means that every capability the pipeline needs has a provider registered in [08 Dependencies](08-dependencies.md).
 
-## A2 Boss
+## A2 Developer
 
-- A2.1 The Boss sets direction: scope, exclusions, and priority order.
-- A2.2 The Boss approves decision items one at a time. The Manager MUST complete research before presenting an item (see [D0](02-workflow-spec.md#d0-meta-rule)).
-- A2.3 The Boss performs final acceptance on a real device against the [Acceptance Checklist](00-glossary.md#work-units-and-artifacts).
-- A2.4 During an active pipeline batch, the Boss (the human developer and workflow designer) MUST NOT directly edit the Executor's in-flight implementation or perform the Manager's scheduling — this is a division-of-labor boundary to preserve independent review and prevent self-review, not a limitation on coding capability. Outside delegated batches, the developer owns workflow and architecture evolution and retains full independent development capability.
+- A2.1 The Developer designs and iterates the workflow boundaries and sets direction: scope, exclusions, and priority order.
+- A2.2 The Developer approves decision items one at a time. The Manager MUST complete research before presenting an item (see [D0](02-workflow-spec.md#d0-meta-rule)).
+- A2.3 The Developer performs final acceptance on a real device against the [Acceptance Checklist](00-glossary.md#work-units-and-artifacts).
+- A2.4 During an active pipeline batch, the Developer (the human workflow designer) MUST NOT directly edit the Executor's in-flight implementation or perform the Manager's scheduling — this is a division-of-labor boundary to preserve independent review and prevent self-review, not a limitation on coding capability. Outside delegated batches, the Developer owns workflow and architecture evolution and retains full independent development capability.
 
 ## A3 Manager
 
-- A3.1 The Manager decomposes the Boss's direction into [Task Packages](00-glossary.md#work-units-and-artifacts), each independently verifiable (see [D3](02-workflow-spec.md#d3-task-package-contract)).
+- A3.1 The Manager decomposes the Developer's direction into [Task Packages](00-glossary.md#work-units-and-artifacts), each independently verifiable (see [D3](02-workflow-spec.md#d3-task-package-contract)).
 - A3.2 The Manager reviews every Executor change and runs verification directly. The Manager MUST NOT accept the Executor's self-report as verification. Acceptance MUST be based on a written verification record — the commands run verbatim, their exit codes, execution timestamps, test counts before and after, the diff's commit SHA, and the paths of key logs — and the acceptance statement MUST cite that record (format: [templates/verification-record.md](../templates/verification-record.md); fields per [D6.7](02-workflow-spec.md#d6-tiered-verification)). No record, no acceptance: an acceptance that cites no record is treated as not verified.
-- A3.3 For UI changes, the Manager produces render previews from real code, self-checks the previews, and routes them for confirmation per the graded rule of [D8.4](02-workflow-spec.md#d8-rendering) — micro changes are self-checked; medium and large changes go to the Boss for approval (see [D8](02-workflow-spec.md#d8-rendering)). Boundary: Manager-produced render previews serve the Boss confirmation gate specifically; the Executor's build-time self-verification renders are not restricted by this clause (see [D8.5](02-workflow-spec.md#d8-rendering)).
+- A3.3 For UI changes, the Manager produces render previews from real code, self-checks the previews, and routes them for confirmation per the graded rule of [D8.4](02-workflow-spec.md#d8-rendering) — micro changes are self-checked; medium and large changes go to the Developer for approval (see [D8](02-workflow-spec.md#d8-rendering)). Boundary: Manager-produced render previews serve the Developer confirmation gate specifically; the Executor's build-time self-verification renders are not restricted by this clause (see [D8.5](02-workflow-spec.md#d8-rendering)).
 - A3.4 The Manager monitors quota on all platforms, assigns Model Tiers and pacing per batch, and halts work with a [Status Summary](00-glossary.md#work-units-and-artifacts) when a [Quota Circuit Breaker](00-glossary.md#quota-and-verification) trips.
 - A3.5 The Manager MUST NOT write code in the Executor's place. Manager-authored code eliminates independent review. The same prohibition covers media production: the Manager MUST NOT edit video or build 3D models in the Executor's place. For video and 3D work, the Manager's duties are Task Package authoring, cross-node relay, and acceptance — frame sampling for video, image review for 3D (see [C4.3](04-capabilities-and-extensions.md#c43-code-driven-video-pipeline) and [C4.4](04-capabilities-and-extensions.md#c44-3d-modeling-and-rendering-pipeline)).
 
@@ -36,7 +36,7 @@ This document defines the four roles of the pipeline, the responsibilities and p
 - A4.1 The Executor implements Task Packages, runs builds, and delivers changes that meet the package's commit requirements.
 - A4.2 The Executor is autonomous on approach and implementation. A Task Package constrains the goal, the acceptance criteria, and the No-Go Zones; the implementation path is the Executor's decision, including substitution of a better path, which MUST be stated in the report.
 - A4.3 The Executor reports results with evidence (test output, build output). Unsubstantiated completion claims are non-conforming.
-- A4.4 The Executor MUST raise an [Objection](00-glossary.md#work-units-and-artifacts) and halt when any of three conditions holds: (a) the Task Package is ambiguous; (b) execution risks breaking existing behavior; (c) a significantly simpler approach exists. The Manager answers Objections; unresolved disputes escalate to the Boss.
+- A4.4 The Executor MUST raise an [Objection](00-glossary.md#work-units-and-artifacts) and halt when any of three conditions holds: (a) the Task Package is ambiguous; (b) execution risks breaking existing behavior; (c) a significantly simpler approach exists. The Manager answers Objections; unresolved disputes escalate to the Developer.
 - A4.5 The Executor's remit covers media and 3D production code as well: video project code and compositing scripts, modeling code, and render scripts. Before handoff, the Executor MUST complete the stack's local deterministic self-checks and attach the reproducible render command and checkpoints (see [D6.3](02-workflow-spec.md#d6-tiered-verification)).
 
 ## A5 Collaborators
@@ -53,18 +53,18 @@ The Collaborator inventory — each capability's function, example providers, fr
 
 One release, end to end:
 
-1. **Decision.** The Boss defines the release scope and the definition of done.
+1. **Decision.** The Developer defines the release scope and the definition of done.
 2. **Packaging.** The Manager converts the scope into Task Packages with reference points, affected tests, No-Go Zones, and a verification level, and issues the packages to the Executor.
 3. **Construction.** The Executor works in one continuous Session, batch by batch: code, affected tests, commits per specification. Out-of-scope or ambiguous items halt the batch and are reported before further work.
 4. **Verification.** The Manager reviews the changes, re-runs the tests, and renders previews for UI work. Failed items return to the Executor; only passing work proceeds.
 5. **Packaging and device testing.** The release build is produced and tested per [D12.1](02-workflow-spec.md#d12-cloud-device-testing) (mandatory Smoke Round triggers) and [D12.2](02-workflow-spec.md#d12-cloud-device-testing) (substitution rules).
-6. **Merge and acceptance.** Passing work merges with a pre-release tag per [D15.4](02-workflow-spec.md#d15-delivery), and the Manager delivers the [Delivery Set](00-glossary.md#work-units-and-artifacts) for Boss real-device acceptance (high-risk merge exceptions follow [D15.5](02-workflow-spec.md#d15-delivery)).
+6. **Merge and acceptance.** Passing work merges with a pre-release tag per [D15.4](02-workflow-spec.md#d15-delivery), and the Manager delivers the [Delivery Set](00-glossary.md#work-units-and-artifacts) for Developer real-device acceptance (high-risk merge exceptions follow [D15.5](02-workflow-spec.md#d15-delivery)).
 
 Media and 3D deliverables run this same sequence with their own acceptance gates (see [C4.3](04-capabilities-and-extensions.md#c43-code-driven-video-pipeline) and [C4.4](04-capabilities-and-extensions.md#c44-3d-modeling-and-rendering-pipeline)).
 
 ## A8 Boundary Rationale
 
-Rationale: each handoff is an independent check. The Executor's tests, the Manager's review, and the Boss's acceptance examine the same code from three positions. Collapsing the three roles into one agent removes all independent checks; the coordination cost saved reappears as rework.
+Rationale: each handoff is an independent check. The Executor's tests, the Manager's review, and the Developer's acceptance examine the same code from three positions. Collapsing the three roles into one agent removes all independent checks; the coordination cost saved reappears as rework.
 
 ## A9 Environment Topology
 
@@ -93,7 +93,7 @@ The two Worker Nodes drawn here are one possible grouping of capabilities, not a
 - A9.3 Daemon memory on a Worker Node MUST be capped. Build caches MUST reside on the data volume, separate from the system disk.
 - A9.4 At the end of a job, daemons MUST be stopped and temporary files removed. Dependency caches are exempt from cleanup (see [D10.5](02-workflow-spec.md#d10-build-machine-builds)).
 - A9.5 Placement by capability is mandatory and follows the capability placement table above; violating the "Runs Here" / "Must Not Run" boundaries — including placing signing material outside [P3](05-platform-access-and-credentials.md#p3-storage-domains) — is prohibited.
-- A9.6 Final acceptance by the Boss takes place on the Boss's own device, outside all environments.
+- A9.6 Final acceptance by the Developer takes place on the Developer's own device, outside all environments.
 - A9.7 **Star topology and isolation.** Worker Nodes MUST NOT connect to each other directly and MUST NOT hold peer SSH keys or tunnels. The Manager Environment is the sole hub: every cross-node transfer relays through it.
 - A9.8 **Single-Copy Rule.** Each class of artifact has exactly one canonical copy; other nodes hold per-job replicas only, removed when the job closes.
   - **Media custody and ephemeral sync.** Raw media originals are canonical in the Manager Environment only. They reach a Worker Node carrying the `video-render` or `3d-render` capability solely as ephemeral per-job copies listed in the Task Package's asset manifest and MUST be removed on job close; originals MUST NOT reside persistently on any Worker Node or occupy the persistent build-cache volume.
@@ -111,3 +111,4 @@ The two Worker Nodes drawn here are one possible grouping of capabilities, not a
 
 - [02 · Development Workflow Spec](02-workflow-spec.md)
 - [05 · Platform Access and Credentials](05-platform-access-and-credentials.md)
+- [09 · Worker Node Setup](09-worker-node-setup.md)

@@ -108,7 +108,7 @@ flowchart TB
 
 | 目录 | 内容 |
 |---|---|
-| `docs/` | 规范正文（均为英文）：[术语表](docs/00-glossary.md)、[团队架构](docs/01-team-architecture.md)、[工作流规范](docs/02-workflow-spec.md)、[Android 技术栈包](docs/03-android-profile.md)、[能力与拓展](docs/04-capabilities-and-extensions.md)、[平台接入与凭证](docs/05-platform-access-and-credentials.md)、[实测经验与教训](docs/06-field-lessons.md)、[双流程攻坚手册（按需）](docs/07-dual-track-workflow.md)、[依赖清单](docs/08-dependencies.md)（额度与到期日单一来源）、[快速上手](docs/90-quickstart.md)；根目录另有 [Agent 接手入口](AGENT_BOOTSTRAP.md) 与 [更新日志](CHANGELOG.md) |
+| `docs/` | 规范正文（均为英文）：[术语表](docs/00-glossary.md)、[团队架构](docs/01-team-architecture.md)、[工作流规范](docs/02-workflow-spec.md)、[Android 技术栈包](docs/03-android-profile.md)、[能力与拓展](docs/04-capabilities-and-extensions.md)、[平台接入与凭证](docs/05-platform-access-and-credentials.md)、[实测经验与教训](docs/06-field-lessons.md)、[双流程攻坚手册（按需）](docs/07-dual-track-workflow.md)、[依赖清单](docs/08-dependencies.md)（额度与到期日单一来源）、[工作节点接入指南](docs/09-worker-node-setup.md)、[快速上手](docs/90-quickstart.md)；根目录另有 [Agent 接手入口](AGENT_BOOTSTRAP.md) 与 [更新日志](CHANGELOG.md) |
 | `templates/` | [任务包](templates/task-package.md)、[回执](templates/result-envelope.md)、[交接摘要](templates/session-handoff.md)、[验证记录](templates/verification-record.md)、[常开规则范本](templates/always-on-rules.md)、[发版交付与验收清单](templates/release-checklist.md)（均为英文） |
 | `checklists/` | [规则瘦身复核](checklists/rules-pruning.md)（英文） |
 | `scripts/` | [引用完整性校验](scripts/check-references.py)、[派单与回执校验](scripts/validate-dispatch.py)、[重型任务互斥锁](scripts/heavy-lock.sh)、[Gradle 双缓存](scripts/gradle-dual-cache.md)、[云真机冒烟](scripts/testlab-smoke.sh)、[用量快照钩子](scripts/usage-snapshot-hook.sh) |
@@ -117,7 +117,7 @@ flowchart TB
 
 ## 如何套用这套手册
 
-1. **备齐两个环境**：订阅自带的沙箱作办公室，另备一台小型云开发机作工作节点（免费层即可）；构建、签名与长任务只在工作节点执行。视频与 3D 渲染能力按需后挂（独立节点或同机隔离），起步不需要。见 [环境拓扑](docs/01-team-architecture.md#a9-environment-topology)（英文）。
+1. **备齐两个环境**：订阅自带的沙箱作办公室，另备一台小型云开发机作工作节点（免费层即可）；构建、签名与长任务只在工作节点执行。视频与 3D 渲染能力按需后挂（独立节点或同机隔离），起步不需要。见 [环境拓扑](docs/01-team-architecture.md#a9-environment-topology) 与 [工作节点接入指南](docs/09-worker-node-setup.md)（英文）。
 2. **定四角色与时序**：开发者负责流程设计、定界决策与终验，经理负责拆包与验收，执行者只按任务包落地，协作者按需接入。见 [团队架构](docs/01-team-architecture.md)（英文）。
 3. **先落三条纪律**：任务包契约（D3）、额度熔断（D4）与交付纪律（D15）先行，其余随后补齐。见 [开发工作流规范](docs/02-workflow-spec.md)（英文）。
 4. **按需接协作者**：先接代码托管与通知通道；算力、云真机测试与备份按项目需要逐个接入，凭证按存放域分置。见 [平台接入与凭证](docs/05-platform-access-and-credentials.md)（英文）。

@@ -19,7 +19,7 @@ This document records two disjoint sets: capabilities proven in practice (C1–C
 
 ### C2 Parallel Maintenance of Multiple Projects
 
-- C2.1 The Manager schedules tasks, quota, and acceptance cadence across projects centrally; one project advances while others wait, without Boss context-switching.
+- C2.1 The Manager schedules tasks, quota, and acceptance cadence across projects centrally; one project advances while others wait, without Developer context-switching.
 - C2.2 Each project keeps separate Task Packages and Acceptance Checklists. The quota pool is shared; the Quota Circuit Breaker (D4) prevents a single project from exhausting the pool.
 
 ### C3 Orchestration of Remote Compute Jobs
@@ -33,7 +33,7 @@ Long-running jobs (e.g., GPU training, inference) run under four rule groups:
 
 ### C4 Content Production Collaboration
 
-- C4.1 Non-code output follows the same division of labor: the Manager decomposes structure and source materials; the Executor produces the draft; the Manager reviews; the Boss gives final approval.
+- C4.1 Non-code output follows the same division of labor: the Manager decomposes structure and source materials; the Executor produces the draft; the Manager reviews; the Developer gives final approval.
 - C4.2 Acceptance criteria for content replace tests with fact-checking and form review; all other gates are unchanged.
 
 ### C4.3 Code-Driven Video Pipeline
@@ -42,7 +42,7 @@ Long-running jobs (e.g., GPU training, inference) run under four rule groups:
 
 - C4.3.1 Division of labor: the Executor authors the video project (the reference implementation is a Remotion project) and the compositing scripts, and completes local deterministic self-checks (e.g., type checking) before handoff, attaching the render command and checkpoints (see [D6.3](02-workflow-spec.md#d6-tiered-verification)). The Manager reviews, relays the job through the Manager Environment to the Worker Node carrying the `video-render` capability, and accepts by frame sampling.
 - C4.3.2 Node and asset boundaries: raw media originals are canonical in the Manager Environment only and reach the `video-render` node solely as ephemeral per-job copies listed in the Task Package's asset manifest; they MUST NOT persist on any Worker Node or on the persistent build-cache volume. Render jobs execute with zero access to the signing credential domain — on a dedicated zero-credential node, or in an isolated logical boundary on a shared node — and heavy rendering toolchains (headless browsers, media compositing tools) SHOULD be isolated from the `build` environment (see [D3.8](02-workflow-spec.md#d3-task-package-contract) and [A9.8](01-team-architecture.md#a9-environment-topology)).
-- C4.3.3 Acceptance gates, in order: storyboard confirmation by the Boss → keyframe still review (stills are produced on the `video-render` node) → full render → frame sampling and per-stream verification of the final media (see [L5](06-field-lessons.md#l5-verify-every-stream-of-a-media-deliverable)).
+- C4.3.3 Acceptance gates, in order: storyboard confirmation by the Developer → keyframe still review (stills are produced on the `video-render` node) → full render → frame sampling and per-stream verification of the final media (see [L5](06-field-lessons.md#l5-verify-every-stream-of-a-media-deliverable)).
 
 ### C4.4 3D Modeling and Rendering Pipeline
 
@@ -93,7 +93,7 @@ Reserved items MUST NOT be cited as capabilities. Each path below is recorded in
 
 ### C10 Deeper Automation
 
-- Status: reserved. Full release automation is a mechanical extension of C1; one step is excluded by decision and never automates: Boss final acceptance on a real device ([A2.3](01-team-architecture.md#a2-boss)).
+- Status: reserved. Full release automation is a mechanical extension of C1; one step is excluded by decision and never automates: Developer final acceptance on a real device ([A2.3](01-team-architecture.md#a2-developer)).
 
 ## Cross-References
 

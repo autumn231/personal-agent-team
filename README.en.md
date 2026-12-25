@@ -32,7 +32,7 @@ Target adopters: solo developers and teams of two to five. The body documents ar
 | Executor | Antigravity (agy) | Implements Task Packages and production scripts; runs builds and local self-checks; reports results with evidence; raises Objections |
 | Collaborators | Platforms and services | External capacity on demand; the inventory is given in Currently Available Capabilities below |
 
-The collaboration sequence is fixed: **Developer scopes & decides → Manager packages → Executor builds → Manager verifies → Developer accepts.** The role boundaries are the quality gate. Full definitions: [Team Architecture](docs/01-team-architecture.md) (note: the normative English clauses retain the short role identifier `Boss` to refer to this Developer / Workflow Designer role).
+The collaboration sequence is fixed: **Developer scopes & decides → Manager packages → Executor builds → Manager verifies → Developer accepts.** The role boundaries are the quality gate. Full definitions: [Team Architecture](docs/01-team-architecture.md).
 
 ```mermaid
 flowchart TB
@@ -108,7 +108,7 @@ Full spec: [Development Workflow Spec](docs/02-workflow-spec.md). Android implem
 
 | Directory | Contents |
 |---|---|
-| `docs/` | The spec corpus: [Glossary](docs/00-glossary.md), [Team Architecture](docs/01-team-architecture.md), [Workflow Spec](docs/02-workflow-spec.md), [Android Profile](docs/03-android-profile.md), [Capabilities and Extensions](docs/04-capabilities-and-extensions.md), [Platform Access and Credentials](docs/05-platform-access-and-credentials.md), [Field Lessons](docs/06-field-lessons.md), [Dual-Track Workflow](docs/07-dual-track-workflow.md) (on-demand surge runbook), [Dependencies](docs/08-dependencies.md) (single source for quotas and expiry dates), [Quickstart](docs/90-quickstart.md) (first full cycle in about two hours); plus the [Agent Bootstrap](AGENT_BOOTSTRAP.md) and the [Changelog](CHANGELOG.md) at the repository root |
+| `docs/` | The spec corpus: [Glossary](docs/00-glossary.md), [Team Architecture](docs/01-team-architecture.md), [Workflow Spec](docs/02-workflow-spec.md), [Android Profile](docs/03-android-profile.md), [Capabilities and Extensions](docs/04-capabilities-and-extensions.md), [Platform Access and Credentials](docs/05-platform-access-and-credentials.md), [Field Lessons](docs/06-field-lessons.md), [Dual-Track Workflow](docs/07-dual-track-workflow.md) (on-demand surge runbook), [Dependencies](docs/08-dependencies.md) (single source for quotas and expiry dates), [Worker Node Setup](docs/09-worker-node-setup.md) (generic Worker Node onboarding), [Quickstart](docs/90-quickstart.md) (first full cycle in about two hours); plus the [Agent Bootstrap](AGENT_BOOTSTRAP.md) and the [Changelog](CHANGELOG.md) at the repository root |
 | `templates/` | [Task Package](templates/task-package.md), [Result Envelope](templates/result-envelope.md), [Session Handoff](templates/session-handoff.md), [Verification Record](templates/verification-record.md), [Always-on Rules](templates/always-on-rules.md), [Release Checklist](templates/release-checklist.md) |
 | `checklists/` | [Rules Pruning](checklists/rules-pruning.md) |
 | `scripts/` | [Reference Integrity Checker](scripts/check-references.py), [Dispatch & Envelope Validator](scripts/validate-dispatch.py), [Heavy-Job Lock](scripts/heavy-lock.sh), [Gradle Dual Cache](scripts/gradle-dual-cache.md), [Cloud Device Smoke Round](scripts/testlab-smoke.sh), [Usage Snapshot Hook](scripts/usage-snapshot-hook.sh) |
@@ -117,7 +117,7 @@ Full spec: [Development Workflow Spec](docs/02-workflow-spec.md). Android implem
 
 ## How to Adopt This Playbook
 
-1. **Set up the two environments.** Use the subscription sandbox as the Manager Environment and one small cloud development machine as a Worker Node (a free tier suffices); builds, signing, and long jobs run only on Worker Nodes. The video and 3D render capabilities attach later, on demand (a dedicated node, or an isolated boundary on the same node). See [Environment Topology](docs/01-team-architecture.md#a9-environment-topology).
+1. **Set up the two environments.** Use the subscription sandbox as the Manager Environment and one small cloud development machine as a Worker Node (a free tier suffices); builds, signing, and long jobs run only on Worker Nodes. The video and 3D render capabilities attach later, on demand (a dedicated node, or an isolated boundary on the same node). See [Environment Topology](docs/01-team-architecture.md#a9-environment-topology) and [Worker Node Setup](docs/09-worker-node-setup.md).
 2. **Fix the four roles and the sequence.** The developer owns workflow design, scoping decisions, and final acceptance; the Manager packages and verifies; the Executor implements Task Packages; Collaborators connect on demand. See [Team Architecture](docs/01-team-architecture.md).
 3. **Install three disciplines first.** The Task Package contract (D3), Quota Circuit Breakers (D4), and the Delivery discipline (D15) come first; the rest follows. See [Development Workflow Spec](docs/02-workflow-spec.md).
 4. **Connect Collaborators on demand.** Code hosting and the notification channel first; compute, Cloud Device Testing, and backup one at a time as projects require, with each credential placed in its storage domain. See [Platform Access and Credentials](docs/05-platform-access-and-credentials.md).

@@ -17,7 +17,7 @@ Create the workspace layout and copy in the templates:
 
 | Path | Contents |
 |---|---|
-| `docs/` | Your copy of the spec documents (00–08 plus this quickstart, 90, of this repository), pruned to what your stack needs |
+| `docs/` | Your copy of the spec documents (00–09 plus this quickstart, 90, of this repository), pruned to what your stack needs |
 | `templates/` | [task-package.md](../templates/task-package.md), [result-envelope.md](../templates/result-envelope.md), [session-handoff.md](../templates/session-handoff.md), [verification-record.md](../templates/verification-record.md), [release-checklist.md](../templates/release-checklist.md), [always-on-rules.md](../templates/always-on-rules.md) |
 | `checklists/` | [rules-pruning.md](../checklists/rules-pruning.md) |
 | `scripts/` | [check-references.py](../scripts/check-references.py), [validate-dispatch.py](../scripts/validate-dispatch.py), plus your quota snapshot hook (reference: [usage-snapshot-hook.sh](../scripts/usage-snapshot-hook.sh)) — the minimum subset; the remaining scripts (the lock, the smoke-round template, the cache configuration) are adopted with the clauses that use them (D10, D12) |
@@ -38,11 +38,11 @@ Adopt exactly three clauses first. They are the load-bearing set: one governs ho
 
 One cycle counts as **run through** when all five steps have happened once, in order, on a real (small) piece of work:
 
-1. **Decide.** The Boss settles the direction; the Manager completes all research first and presents decision items one at a time (D0).
+1. **Scope & Decide.** The Developer defines the workflow boundaries and settles the direction; the Manager completes all research first and presents decision items one at a time (D0).
 2. **Package.** The Manager writes a Task Package (D3), validates it, and dispatches it.
 3. **Build.** The Executor implements the package in one Session (D2), self-checks, and reports against the acceptance criteria.
 4. **Verify.** The Manager re-runs verification directly and writes a verification record; acceptance cites the record (A3.2, D6.7). The Executor's self-report alone does not pass this step.
-5. **Accept.** The Boss performs final acceptance on the real target (device, site, artifact) against the Delivery Set (D15).
+5. **Accept.** The Developer performs final acceptance on the real target (device, site, artifact) against the Delivery Set (D15).
 
 After the first cycle, add mechanisms in the order your failures demand them — rendering discipline (D8) when the first UI change lands, device testing (D12) at the first major release, the surge track ([07](07-dual-track-workflow.md)) at the first deadline that needs it.
 
@@ -56,3 +56,4 @@ Syncing with upstream: the upstream documents evolve by dated revisions (see [CH
 
 - [02 · Development Workflow Spec](02-workflow-spec.md)
 - [07 · Dual-Track Workflow](07-dual-track-workflow.md)
+- [09 · Worker Node Setup](09-worker-node-setup.md)

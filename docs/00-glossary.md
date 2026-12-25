@@ -14,7 +14,7 @@ This glossary is the single source of truth for playbook terminology. Each core 
 
 | Term | Definition |
 |---|---|
-| Boss | The human developer and workflow designer who architects the pipeline boundaries, sets scope and technical direction, makes key decisions, and performs final acceptance (the short term "Boss" is retained as a stable role identifier across clauses). |
+| Developer | The human developer and workflow designer who architects and iterates the pipeline boundaries, retains independent development capability, sets scope and technical direction, makes key decisions, and performs final acceptance. |
 | Manager | The coordinating agent (e.g., Muse). The Manager decomposes work into Task Packages, reviews output, runs verification, schedules quota, and relays artifacts between nodes. For media work, acceptance is visual (frame sampling and image review). The Manager MUST NOT write code in the Executor's place. |
 | Executor | The coding agent (e.g., Antigravity). The Executor implements Task Packages, runs builds, and reports results with evidence. The remit includes video and 3D production code; handoff requires local deterministic self-checks (see [D6.3](02-workflow-spec.md#d6-tiered-verification)). |
 | Collaborator | An external platform or service that supplies a defined capability (compute, hosting, testing, notification, backup, content production) under a defined free-tier limit. |
@@ -31,7 +31,7 @@ This glossary is the single source of truth for playbook terminology. Each core 
 | No-Go Zone | A file, behavior, or settled decision that a Task Package or the spec prohibits changing. |
 | Delivery Set | The items shipped together at a release, tiered by release size; see [D15](02-workflow-spec.md#d15-delivery). |
 | Changelog | The per-release record of concrete changes, written in plain language against the actual diff. |
-| Acceptance Checklist | The itemized list the Boss executes on a real device to accept or reject a release. |
+| Acceptance Checklist | The itemized list the Developer executes on a real device to accept or reject a release. |
 
 ## Quota and Verification
 
@@ -77,3 +77,4 @@ The current product mapping for the abstract Model Tiers is maintained in [08 De
 - [02 · Development Workflow Spec](02-workflow-spec.md)
 - [05 · Platform Access and Credentials](05-platform-access-and-credentials.md)
 - [07 · Dual-Track Workflow](07-dual-track-workflow.md)
+- [09 · Worker Node Setup](09-worker-node-setup.md)

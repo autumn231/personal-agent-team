@@ -8,7 +8,7 @@ status: proven
 
 ## Scope
 
-This document is an **on-demand runbook**: load it when the Boss opens a surge campaign (a contest, a hard problem, a deadline). It is not part of the always-on core. Routine-track operation needs nothing here — packaging, coding, review, and delivery follow the [Workflow Spec](02-workflow-spec.md) unchanged, and the routine track's metered-seat call-outs are defined in [D1.6](02-workflow-spec.md#d1-model-tiering). What this runbook adds is only what surge changes: the metered seats, their division of labor, and the cost circuit breaker. Terms follow the [Glossary](00-glossary.md).
+This document is an **on-demand runbook**: load it when the Developer opens a surge campaign (a contest, a hard problem, a deadline). It is not part of the always-on core. Routine-track operation needs nothing here — packaging, coding, review, and delivery follow the [Workflow Spec](02-workflow-spec.md) unchanged, and the routine track's metered-seat call-outs are defined in [D1.6](02-workflow-spec.md#d1-model-tiering). What this runbook adds is only what surge changes: the metered seats, their division of labor, and the cost circuit breaker. Terms follow the [Glossary](00-glossary.md).
 
 ## Seats (Surge Only)
 

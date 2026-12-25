@@ -77,7 +77,7 @@ Each lesson follows a fixed format: **Phenomenon** (with the recognizable featur
 
 - **Phenomenon.** A job starts from a blank slate — a browser opened, a login re-done, a flow re-derived — while a connected API, a saved session, or a flow proven earlier the same week already covers it. Recognizable feature: the first step of the job re-asks a question the environment already answered.
 - **Determination.** Before starting, inventory three things: connected connectors/APIs, saved logins and sessions, and recently proven flows. A connector documented as "untested" is tested, not assumed unusable.
-- **Rule.** Work MUST NOT default to the browser, or be handed back to the Boss, before that inventory is checked. A proven flow is reused as-is; re-deriving it is rework.
+- **Rule.** Work MUST NOT default to the browser, or be handed back to the Developer, before that inventory is checked. A proven flow is reused as-is; re-deriving it is rework.
 - **Codified in:** D0.1
 
 ## L11 Ledgers Need Physical Receipts
@@ -96,14 +96,14 @@ Each lesson follows a fixed format: **Phenomenon** (with the recognizable featur
 
 ## L13 Cloud Pass Is Not Device Pass
 
-- **Phenomenon.** A release passes every cloud-device run, then fails on the Boss's real phone: dark-mode screenshots of real chat history read badly through OCR that scored clean on synthetic samples, and on a heavy day the free physical-device allowance runs out and the round silently falls back to virtual devices while the report still says "cloud device testing passed".
-- **Determination.** Off-screen rendering, virtual devices, physical cloud devices, and synthetic inputs are necessary conditions, never sufficient ones. Visual, OCR, system-share/interaction, dark-mode, and vendor-ROM behavior are settled only by the Boss's real device with real input (see D8.6). Every verification report names its evidence class explicitly: device type (physical cloud device / virtual device / Boss's device) and input source (synthetic / real).
+- **Phenomenon.** A release passes every cloud-device run, then fails on the Developer's real phone: dark-mode screenshots of real chat history read badly through OCR that scored clean on synthetic samples, and on a heavy day the free physical-device allowance runs out and the round silently falls back to virtual devices while the report still says "cloud device testing passed".
+- **Determination.** Off-screen rendering, virtual devices, physical cloud devices, and synthetic inputs are necessary conditions, never sufficient ones. Visual, OCR, system-share/interaction, dark-mode, and vendor-ROM behavior are settled only by the Developer's real device with real input (see D8.6). Every verification report names its evidence class explicitly: device type (physical cloud device / virtual device / Developer's device) and input source (synthetic / real).
 - **Rule.** A cloud or virtual pass MUST NOT be reported as device acceptance, and a virtual-device fallback MUST NOT be worded as a physical-device pass. Limits of the evidence used are stated in the same report that claims the pass.
 - **Codified in:** D12.4, AND4.6
 
 ## L14 Acceptance Includes the Lifecycle
 
-- **Phenomenon.** A feature ships verified on the write path only: imported records cannot be deleted except by wiping everything, and the in-app update package stays in cache after installing. Storage grows without bound and the Boss finds the gap in acceptance, not the test suite.
+- **Phenomenon.** A feature ships verified on the write path only: imported records cannot be deleted except by wiping everything, and the in-app update package stays in cache after installing. Storage grows without bound and the Developer finds the gap in acceptance, not the test suite.
 - **Determination.** Acceptance covers storage growth and cleanup, in two classes: user-persisted data (imports, history, offline packs) needs a deletion entry at a sane granularity (single item / per group), never uninstall-or-wipe as the only path; runtime artifacts (downloads, extracted temp files, update packages, render intermediates) need a deterministic auto-cleanup trigger (delete on install/verify-complete, plus a startup sweep) and a size or count cap. Deliberately immutable audit logs are the exception, accepted by cap and rotation instead of a delete button.
 - **Rule.** A feature without its deletion or cleanup path is unfinished, however green its functional tests are.
 - **Codified in:** templates/release-checklist.md

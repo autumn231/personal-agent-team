@@ -30,15 +30,15 @@
 
 ## Quota
 - Read official usage at the check points (before starting work, at Session switches, at job wrap-up); on a tripped breaker, stop and write a Status Summary (thresholds: docs/02-workflow-spec.md, D4).
-- Metered-seat rescue ceiling, pre-authorized: <figure set by the Boss> (see docs/07-dual-track-workflow.md).
+- Metered-seat rescue ceiling, pre-authorized: <figure set by the Developer> (see docs/07-dual-track-workflow.md).
 
 ## Acceptance
 - UI changes pass Render Acceptance before packaging.
 - The full test suite runs before release (and at job wrap-up only when the job ships a release); all other stages run the affected subset (plus dependents and smoke scope per D6.1).
 
 ## No-Go Zones
-- Signing and release material stays on the Build Machine; never in a repository, never in a routine backup in plaintext. The only exception is the encrypted disaster-recovery archive (see P3.5), whose passphrase the Boss holds alone.
-- No free-tier service is upgraded to a paid tier without Boss approval.
+- Signing and release material stays on the Build Machine; never in a repository, never in a routine backup in plaintext. The only exception is the encrypted disaster-recovery archive (see P3.5), whose passphrase the Developer holds alone.
+- No free-tier service is upgraded to a paid tier without Developer approval.
 
 ## Detail Index
 - Task Package format: templates/task-package.md. Release flow: templates/release-checklist.md.
