@@ -48,6 +48,7 @@ This glossary is the single source of truth for playbook terminology. Each core 
 | Routine Track | The default workflow track of [07](07-dual-track-workflow.md): metered seats stay off by default and engage only under named conditions. |
 | Surge Track | The workflow track of [07](07-dual-track-workflow.md) for contests and hard problems: metered seats join the pipeline under a cost cap fixed at kickoff. |
 | Cloud Device Testing | Automated testing on physical or virtual devices operated by an external platform (e.g., Firebase Test Lab). |
+| Multi-Model Cross-Review | Blind peer review of high-stakes specifications, implementations, or deliverables by an independent model family separate from the producing Executor; review findings are advisory, calibrated to the target bar, evidence-backed, and quota/cost-capped (see [D6.15](02-workflow-spec.md#d6-tiered-verification)). |
 
 ## Current Product Mapping — Executor Model Tiers
 
@@ -62,7 +63,8 @@ The current product mapping for the abstract Model Tiers is maintained in [08 De
 | Editing Node | The `video-render` capability role: code-driven video rendering, keyframe stills, and compositing. It may be placed on a dedicated node or in an isolated boundary on a shared Worker Node; in either form it executes with zero access to the signing credential domain (see [A9.8](01-team-architecture.md#a9-environment-topology)). |
 | Rendering Node | The `3d-render` capability role: headless 3D rendering. It may be placed on a dedicated node or in an isolated boundary on a shared Worker Node; in either form it executes with zero access to the signing credential domain (see [A9.8](01-team-architecture.md#a9-environment-topology)). |
 | Single-Copy Rule | Each artifact class keeps exactly one canonical copy across all nodes; other nodes hold per-job replicas only (see [A9.8](01-team-architecture.md#a9-environment-topology)). |
-| Skill Parking | Moving non-resident Executor skills out of the default loaded set into a parking directory; criteria and restoration procedure are defined in [D7.5](02-workflow-spec.md#d7-always-on-rules-budget). |
+| Skill Parking | Moving non-resident Executor skills out of the active set into a canonical parking store indexed by a reactivation manifest; criteria and per-job composable suite activation are defined in [D7.5](02-workflow-spec.md#d7-always-on-rules-budget) and [D7.8](02-workflow-spec.md#d7-always-on-rules-budget). |
+| Skill Suite | A named domain group of Executor skills (e.g., web, app, video, infra) stored in the parking store and activated on demand — singly or stacked in combination — before job dispatch, strictly separated from the Manager's coordination skill inventory (see [D7.8](02-workflow-spec.md#d7-always-on-rules-budget)). |
 | Manager Environment | The sandboxed environment bundled with the Manager, used for coordination and light work only. Builds and training MUST NOT run in the Manager Environment. |
 | Heavy Job | A CPU- or memory-intensive operation (build, rendering, long Executor task, training run) subject to the Mutual-Exclusion Lock. |
 | Mutual-Exclusion Lock | The blocking lock that serializes Heavy Jobs on a Worker Node; see [scripts/heavy-lock.sh](../scripts/heavy-lock.sh). |

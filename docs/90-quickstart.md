@@ -20,11 +20,11 @@ Create the workspace layout and copy in the templates:
 | `docs/` | Your copy of the spec documents (00–09 plus this quickstart, 90, of this repository), pruned to what your stack needs |
 | `templates/` | [task-package.md](../templates/task-package.md), [result-envelope.md](../templates/result-envelope.md), [session-handoff.md](../templates/session-handoff.md), [verification-record.md](../templates/verification-record.md), [release-checklist.md](../templates/release-checklist.md), [always-on-rules.md](../templates/always-on-rules.md) |
 | `checklists/` | [rules-pruning.md](../checklists/rules-pruning.md) |
-| `scripts/` | [check-references.py](../scripts/check-references.py), [validate-dispatch.py](../scripts/validate-dispatch.py), plus your quota snapshot hook (reference: [usage-snapshot-hook.sh](../scripts/usage-snapshot-hook.sh)) — the minimum subset; the remaining scripts (the lock, the smoke-round template, the cache configuration) are adopted with the clauses that use them (D10, D12) |
+| `scripts/` | [check-references.py](../scripts/check-references.py), [validate-dispatch.py](../scripts/validate-dispatch.py), [validate-delivery.py](../scripts/validate-delivery.py), plus your quota snapshot hook (reference: [usage-snapshot-hook.sh](../scripts/usage-snapshot-hook.sh)) — the minimum subset; the remaining scripts (the lock, the smoke-round template, the cache configuration) are adopted with the clauses that use them (D10, D12) |
 
 Fill in the Always-on Rules template first, under its 2,000-token budget: red lines and settled decisions only. Everything else stays on demand.
 
-Sanity-check the copied corpus before the first cycle: `python3 scripts/check-references.py` must pass (links, anchors, clause citations), and `python3 scripts/validate-dispatch.py --self-test` must pass.
+Sanity-check the copied corpus before the first cycle: `python3 scripts/check-references.py`, `python3 scripts/validate-dispatch.py --self-test`, and `python3 scripts/validate-delivery.py --self-test` must all pass.
 
 ## The Minimum Set: Three Disciplines
 

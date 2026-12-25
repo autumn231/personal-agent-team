@@ -89,10 +89,10 @@ Each lesson follows a fixed format: **Phenomenon** (with the recognizable featur
 
 ## L12 Waiting on Background Processes
 
-- **Phenomenon.** A wait loop keyed on `pgrep -f <pattern>` matches the waiting shell's own command line, or an unrelated process carrying the pattern in its arguments, so the wait ends instantly or never — while the real job's state goes unchecked.
-- **Determination.** Completion is determined by two conditions together: the specific PID has exited, and the job's log carries its completion marker. Mid-wait, the target machine's actual state is inspected directly.
-- **Rule.** Pattern-matching process waits are prohibited as a completion condition. PID disappearance plus log marker is the only accepted pair.
-- **Codified in:** —
+- **Phenomenon.** Two related traps: (a) a wait loop keyed on `pgrep -f <pattern>` matches the waiting shell's own command line, or an unrelated process carrying the pattern in its arguments, so the wait ends instantly or never — while the real job's state goes unchecked; (b) a Manager Environment (control-plane) restart, session drop, or wrapper `exec` timeout severs the waiting connection while the build or background job continues running normally on the Worker Node, causing a false failure report or a blind duplicate re-run.
+- **Determination.** Completion is determined by two conditions together on the target Worker Node: the specific PID has exited, and the job's log carries its completion marker. Mid-wait or after any control-plane disconnect/restart, inspect the target Worker Node's actual PID and job log directly rather than trusting the interrupted control-plane exit status.
+- **Rule.** Pattern-matching process waits are prohibited as a completion condition, and a control-plane disconnect or restart MUST NOT be treated as job failure or trigger a blind re-run. PID disappearance plus the Worker Node's log completion marker is the only accepted status pair.
+- **Codified in:** docs/09-worker-node-setup.md
 
 ## L13 Cloud Pass Is Not Device Pass
 
@@ -110,10 +110,17 @@ Each lesson follows a fixed format: **Phenomenon** (with the recognizable featur
 
 ## L15 Opening a Private Repository Starts with History
 
-- **Phenomenon.** A private repository is flipped public with its history intact: old commits, tags, and orphan blobs still carry credentials, real screenshots, private repository names, and personal addresses that the current tree no longer shows.
-- **Determination.** Publication is a history operation, not a visibility toggle: rebuild a clean history, then audit every object (`git rev-list --all --objects`) for secrets and personal material; after pushing, re-scan the public remote a second time. Both scans at zero hits close the job. Signing keys never leave the Build Machine — never committed, never attached to a release (D16.2, P3.2); signed binaries and large assets such as model weights ship as release attachments, not in the repository.
-- **Rule.** No repository goes public on its existing history, and no real user material (screenshots, chat records) enters a public repository at any point.
+- **Phenomenon.** A private repository is flipped public with its history intact — or commits accumulate under a personal Git email address — so old commits, tags, commit author/committer metadata, and orphan blobs carry credentials, real screenshots, private repository names, and personal email addresses that the current tree no longer shows.
+- **Determination.** Publication is a history operation, not a visibility toggle: rebuild a clean history when needed, audit every object (`git rev-list --all --objects`) for secrets and personal material, and audit all commit author/committer metadata (`git log --all --format="%ae %ce"`) for non-noreply personal addresses. If any personal email or leaked artifact is found, scrub it with a history-rewriting tool; after pushing, re-scan the public remote a second time. Both scans at zero hits close the job. Signing keys never leave the Build Machine — never committed, never attached to a release (D16.2, P3.2); signed binaries and large assets such as model weights ship as release attachments, not in the repository.
+- **Rule.** Configure Git `user.email` to the hosting platform's noreply address as standing hygiene on every Worker Node and public repository. No repository goes public on an unaudited history, and no real user material (screenshots, chat records) or personal email metadata enters a public repository at any point.
 - **Codified in:** P5.5
+
+## L16 Verify Repositories and Declare Research Scope
+
+- **Phenomenon.** Two recurring research-reporting failures: (a) an open-source repository is cited or recommended with detailed feature claims from memory while the repository does not exist, has been renamed/archived, or lacks those features; (b) a "landscape" or comparative survey omits categories the team actually uses in production or presents a partial sample as exhaustive coverage.
+- **Determination.** For any cited open-source project, directly open the live repository page and inspect its README and Releases before summarizing capabilities; if unreachable or unfound, report it as unverified first without detailing features. For any survey, inventory currently used production categories first and state explicitly which categories were surveyed and which remain out of scope.
+- **Rule.** Confirm an open-source repository really exists before reporting its features, and cover currently used categories first while declaring coverage bounds whenever a survey is incomplete.
+- **Codified in:** A6.4
 
 ## Cross-References
 

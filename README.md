@@ -96,7 +96,8 @@ flowchart TB
 - **任务包契约（D3）**：目标与验收口径、定义点、引用点、受影响测试、禁区与提交要求齐备；执行者在实现路径上自主，红线只约束结果。
 - **额度熔断（D4）**：开工前、切会话、整单收尾三个必查点读取官方用量；触及阈值即按规定限制或停工，并写状态摘要。
 - **模型分档（D1）**：默认中档；执行者啃不动时可自升一档并在汇报里注明；更高档位仅开发者显式指定时使用。
-- **分级验证（D6）**：开发中与常规整单收尾只跑受影响测试及必要冒烟，全量测试仅在发版前（及含发版的整单收尾）运行；验收以书面验证记录为准，不认执行者自报。
+- **分级验证与多模型互审（D6）**：开发中与常规整单收尾只跑受影响测试及必要冒烟，全量测试仅在发版前（及含发版的整单收尾）运行；验收以书面验证记录为准，不认执行者自报；高风险交付支持不同模型交叉盲审（D6.15），执行者不自审，评审意见按目标档位校准、须带证据且仅作参考而非命令。
+- **技能套装与停放区治理（D7.8）**：执行者技能按工作领域分套装常驻停放区，派活前扫描停放区并按活按需激活（支持多套装叠加），装前先报，且经理与执行者技能库存严格隔离、不混装。
 - **先渲染后编包（D8）**：界面改动先以真实代码渲染预览、按改动大小分级确认后才打包；手绘示意图不得充当预览。
 - **交付（D15）**：大版附验收清单，在真实设备上逐条执行；合线与发版解耦——经理验收通过即合线，真机验收门禁正式发版。
 
@@ -111,7 +112,7 @@ flowchart TB
 | `docs/` | 规范正文（均为英文）：[术语表](docs/00-glossary.md)、[团队架构](docs/01-team-architecture.md)、[工作流规范](docs/02-workflow-spec.md)、[Android 技术栈包](docs/03-android-profile.md)、[能力与拓展](docs/04-capabilities-and-extensions.md)、[平台接入与凭证](docs/05-platform-access-and-credentials.md)、[实测经验与教训](docs/06-field-lessons.md)、[双流程攻坚手册（按需）](docs/07-dual-track-workflow.md)、[依赖清单](docs/08-dependencies.md)（额度与到期日单一来源）、[工作节点接入指南](docs/09-worker-node-setup.md)、[快速上手](docs/90-quickstart.md)；根目录另有 [Agent 接手入口](AGENT_BOOTSTRAP.md) 与 [更新日志](CHANGELOG.md) |
 | `templates/` | [任务包](templates/task-package.md)、[回执](templates/result-envelope.md)、[交接摘要](templates/session-handoff.md)、[验证记录](templates/verification-record.md)、[常开规则范本](templates/always-on-rules.md)、[发版交付与验收清单](templates/release-checklist.md)（均为英文） |
 | `checklists/` | [规则瘦身复核](checklists/rules-pruning.md)（英文） |
-| `scripts/` | [引用完整性校验](scripts/check-references.py)、[派单与回执校验](scripts/validate-dispatch.py)、[重型任务互斥锁](scripts/heavy-lock.sh)、[Gradle 双缓存](scripts/gradle-dual-cache.md)、[云真机冒烟](scripts/testlab-smoke.sh)、[用量快照钩子](scripts/usage-snapshot-hook.sh) |
+| `scripts/` | [引用完整性校验](scripts/check-references.py)、[派单与回执校验](scripts/validate-dispatch.py)、[交付门禁校验](scripts/validate-delivery.py)、[重型任务互斥锁](scripts/heavy-lock.sh)、[Gradle 双缓存](scripts/gradle-dual-cache.md)、[云真机冒烟](scripts/testlab-smoke.sh)、[用量快照钩子](scripts/usage-snapshot-hook.sh) |
 
 ---
 

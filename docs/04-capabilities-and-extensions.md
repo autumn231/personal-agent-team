@@ -30,6 +30,7 @@ Long-running jobs (e.g., GPU training, inference) run under four rule groups:
 - C3.2 Billing: quota is read from the official source before scheduling; the billing treatment of failed sessions is established before the run and budgeted at worst case (see [L2](06-field-lessons.md#l2-failed-session-billing)); duration guardrails are written into the job definition.
 - C3.3 Checkpoints: long jobs persist state in stages; an interruption resumes from the last checkpoint, not from zero.
 - C3.4 Acceptance: outputs are checked item by item against the criteria fixed before the run. A job's self-report is not acceptance evidence (see [L4](06-field-lessons.md#l4-acceptance-is-not-execution)).
+- C3.5 Direct node submission: remote compute jobs MAY be submitted directly from a Worker Node carrying the `compute-relay` capability using submission credentials in its Build-Machine-Only domain ([P3.2](05-platform-access-and-credentials.md#p3-storage-domains)) without routing job payloads through the Manager Environment. The Manager side retains at most read-only status and quota inspection access and MUST NOT duplicate job submission.
 
 ### C4 Content Production Collaboration
 
@@ -68,8 +69,10 @@ Long-running jobs (e.g., GPU training, inference) run under four rule groups:
 
 ### C5 Unattended Routine Duty
 
-- C5.1 Routine work runs unattended under a silence-by-default rule: scheduled inspections; state monitoring that reports on change and stays silent on no-change; incremental backups by scheduled mirroring (silent on success, alarm on failure); quota bookkeeping by snapshot after each use.
+- C5.1 Routine work runs unattended under a silence-by-default rule: scheduled inspections; state monitoring that reports on change and stays silent on no-change; incremental backups by scheduled mirroring (silent on success, alarm on failure); quota bookkeeping by snapshot after each official read.
 - C5.2 A duty automation MUST emit a message only when a defined trigger condition holds. Continuous notification output is non-conforming.
+- C5.3 **Active failure alarm — no silent continuation.** Whenever any scheduled inspection, backup, sync, or monitor encounters a connection failure, expired credential, or inability to obtain a real result, it MUST emit an active alarm immediately naming the fault and affected capability. Silently continuing or looping on stale state is prohibited (see [P6.6](05-platform-access-and-credentials.md#p6-maintenance-notes)).
+- C5.4 **Stop on approval-gate rejection.** When an unattended or batched operation requires an explicit human approval gate (e.g., batch upload approval or a [D0.1](02-workflow-spec.md#d0-meta-rule) Class A gate) and the Developer rejects the prompt, execution MUST halt immediately. Retrying the rejected prompt or bypassing the gate through an alternate channel is prohibited; resume from the last checkpoint only after the Developer explicitly instructs to continue.
 
 ## Reserved Extension Paths
 
