@@ -21,7 +21,7 @@ This document defines the four roles of the pipeline, the responsibilities and p
 - A2.1 The Boss sets direction: scope, exclusions, and priority order.
 - A2.2 The Boss approves decision items one at a time. The Manager MUST complete research before presenting an item (see [D0](02-workflow-spec.md#d0-meta-rule)).
 - A2.3 The Boss performs final acceptance on a real device against the [Acceptance Checklist](00-glossary.md#work-units-and-artifacts).
-- A2.4 The Boss MUST NOT write code, modify implementation details, or perform the Manager's scheduling. Boss time is the scarcest resource in the system.
+- A2.4 During an active pipeline batch, the Boss (the human developer and workflow designer) MUST NOT directly edit the Executor's in-flight implementation or perform the Manager's scheduling — this is a division-of-labor boundary to preserve independent review and prevent self-review, not a limitation on coding capability. Outside delegated batches, the developer owns workflow and architecture evolution and retains full independent development capability.
 
 ## A3 Manager
 

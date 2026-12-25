@@ -14,7 +14,7 @@ This glossary is the single source of truth for playbook terminology. Each core 
 
 | Term | Definition |
 |---|---|
-| Boss | The human who sets direction, approves decisions, and performs final acceptance. |
+| Boss | The human developer and workflow designer who architects the pipeline boundaries, sets scope and technical direction, makes key decisions, and performs final acceptance (the short term "Boss" is retained as a stable role identifier across clauses). |
 | Manager | The coordinating agent (e.g., Muse). The Manager decomposes work into Task Packages, reviews output, runs verification, schedules quota, and relays artifacts between nodes. For media work, acceptance is visual (frame sampling and image review). The Manager MUST NOT write code in the Executor's place. |
 | Executor | The coding agent (e.g., Antigravity). The Executor implements Task Packages, runs builds, and reports results with evidence. The remit includes video and 3D production code; handoff requires local deterministic self-checks (see [D6.3](02-workflow-spec.md#d6-tiered-verification)). |
 | Collaborator | An external platform or service that supplies a defined capability (compute, hosting, testing, notification, backup, content production) under a defined free-tier limit. |

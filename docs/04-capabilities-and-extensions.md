@@ -15,7 +15,7 @@ This document records two disjoint sets: capabilities proven in practice (C1–C
 ### C1 Continuous Iteration and Release Pipeline
 
 - C1.1 The full chain has been run repeatedly for real applications: requirements confirmation → Task Packaging → Executor implementation → Tiered Verification → Render Acceptance → Smoke Round → release delivery.
-- C1.2 Human input in the chain is exactly two items: decisions at the start and final acceptance at the end.
+- C1.2 Beyond workflow design and architectural scoping, routine per-cycle human intervention concentrates at two control points: scoping decisions at the start and final acceptance at the end.
 
 ### C2 Parallel Maintenance of Multiple Projects
 

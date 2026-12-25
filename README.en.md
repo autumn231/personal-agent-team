@@ -14,7 +14,7 @@
 
 ## Highlights
 
-- **Lightweight.** Daily operation requires no local computer: the Boss issues decisions and performs final acceptance from a phone; the Manager runs in the cloud sandbox bundled with the subscription; execution and builds run on a free-tier cloud Build Machine. A computer owned by the adopter can also be connected to serve as the Build Machine, adding a node of your own.
+- **Lightweight.** Daily operation requires no local computer: the developer designs and continuously iterates this workflow, issuing tasks, making key decisions, and performing final acceptance from a phone; the Manager runs in the cloud sandbox bundled with the subscription; execution and builds run on a free-tier Worker Node. A computer owned by the adopter can also be connected to serve as the Build Machine role, adding an extra Worker Node.
 - **Low cost.** The core cost is one mainstream AI subscription (the Executor is driven by Google AI Pro); build, compute, device testing, code hosting, and backup all run on platform free tiers. One exception: metered compute (e.g., Modal) requires a linked bank card even when only the free credit is used; where card linking is unacceptable, that slot can be filled by free-tier compute instead.
 - **Pluggable capabilities.** Collaborators connect through capability interfaces; replacing a provider does not change the workflow itself — remote compute can be swapped between Kaggle and Colab, and likewise for hosting and device-testing platforms. Adding or removing a capability changes only the access configuration and credential placement, not the spec clauses.
 - **Professional, not bloated.** The full discipline set is defined — Task Packages, Quota Circuit Breakers, Tiered Verification, release gates — but every clause is sized for small scale: solo developers and teams of two to five, with no heavy multi-agent framework and no dedicated operations role.
@@ -27,16 +27,16 @@ Target adopters: solo developers and teams of two to five. The body documents ar
 
 | Role | Filled By | Responsibilities |
 |---|---|---|
-| Boss | A human | Sets direction; approves decisions one item at a time; performs final acceptance on a real device |
+| Developer (Workflow Designer) | A human | Designs and iterates role boundaries, Task Package contracts, and acceptance gates; sets architectural boundaries and direction; makes key decisions one item at a time; performs final acceptance on a real device |
 | Manager | Muse | Decomposes work into Task Packages; reviews code; runs verification; produces render previews; relays artifacts between nodes; accepts media work by frame sampling and image review; schedules quota and pacing |
 | Executor | Antigravity (agy) | Implements Task Packages and production scripts; runs builds and local self-checks; reports results with evidence; raises Objections |
 | Collaborators | Platforms and services | External capacity on demand; the inventory is given in Currently Available Capabilities below |
 
-The collaboration sequence is fixed: **Boss decides → Manager packages → Executor builds → Manager verifies → Boss accepts.** The role boundaries are the quality gate. Full definitions: [Team Architecture](docs/01-team-architecture.md).
+The collaboration sequence is fixed: **Developer scopes & decides → Manager packages → Executor builds → Manager verifies → Developer accepts.** The role boundaries are the quality gate. Full definitions: [Team Architecture](docs/01-team-architecture.md) (note: the normative English clauses retain the short role identifier `Boss` to refer to this Developer / Workflow Designer role).
 
 ```mermaid
 flowchart TB
-    B["Boss (human)"]
+    B["Developer (Workflow Designer · human)"]
     subgraph ME["Office (Manager Environment · Hub)"]
         M["Manager · Muse"]
     end
@@ -46,7 +46,7 @@ flowchart TB
         R["Blender headless rendering"]
     end
     C["Collaborators (platforms and services)"]
-    B -->|"1 Direction and one-at-a-time decisions"| M
+    B -->|"1 Scoping & key decisions"| M
     M -->|"2 Task Packages"| E
     E -->|"3 Results with evidence"| M
     M -->|"4 Verified delivery"| B
@@ -62,7 +62,7 @@ The system runs in a star topology: the Manager Environment is the sole hub, att
 - **Worker Node.** Any machine that carries Heavy Work, one node and up. The Build Machine role (builds, signing, Executor Sessions, the 3D modeling front end, and long jobs) is the core capability set; a Worker Node keeps no raw media originals, and build caches own a dedicated persistent volume. See [Environment Topology](docs/01-team-architecture.md#a9-environment-topology).
 - **Render capabilities (video / 3D).** Placed on a dedicated zero-credential node, or in an isolated boundary on a shared Worker Node; rendering has zero access to signing credentials, and media arrives only as ephemeral per-job copies, removed on job close.
 
-Cost structure: the Manager and the Executor are subscription AI tools; everything else comes from platform free tiers, so the pipeline requires no expenditure beyond one mainstream AI subscription. The human's part is exactly two duties: decisions and final acceptance.
+Cost structure: the Manager and the Executor are subscription AI tools; everything else comes from platform free tiers, so the pipeline requires no expenditure beyond one mainstream AI subscription. The developer designs this workflow — defining role boundaries, gates, architecture, and acceptance criteria while retaining the core capability to build independently without AI; AI handles verifiable execution and review stages.
 
 ---
 
@@ -80,7 +80,7 @@ The authoritative inventory is [Collaborators](docs/01-team-architecture.md#a5-c
 - **Render capabilities.** Video rendering, keyframe stills, and compositing, plus headless Blender rendering, attached on demand (dedicated node or isolated boundary on a shared node).
 - **Platform services and retrieval.** Cloudflare (official documentation retrieval and API resource management); Parallel (web search, fetch, and typed decisions through the provider's hosted MCP; anonymous tier, no credential); URNetwork (proxy egress through a distributed network).
 - **Content production.** NotebookLM: source-grounded notebooks. The API surface is partial; functions outside the API are performed in the web interface or not at all.
-- **Notification channel.** An instant-messaging push service that delivers delivery and decision notices to the Boss; the provider is not named.
+- **Notification channel.** An instant-messaging push service that delivers release and decision notices to the developer; the provider is not named.
 
 Proven workflow-level capabilities: continuous iteration and release for real applications; parallel maintenance of multiple projects; orchestration of remote compute jobs; content and multimedia production collaboration (text, code-driven video, 3D modeling and rendering); unattended routine duty. Itemized definitions: [Proven Capabilities](docs/04-capabilities-and-extensions.md#proven-capabilities).
 
@@ -95,8 +95,8 @@ Proven workflow-level capabilities: continuous iteration and release for real ap
 - **Decisions first (D0).** For plan-level decisions, research is completed in full before an item is presented; items are presented one at a time.
 - **Task Package contract (D3).** Every assignment carries a goal with acceptance criteria, definition points, reference points, affected tests, No-Go Zones, and commit requirements. The Executor is autonomous on the implementation path; red lines constrain outcomes.
 - **Quota Circuit Breakers (D4).** Usage is read from the official source at three mandatory checkpoints — before work, at Session switches, at job wrap-up. At defined thresholds, work is restricted or stopped and a Status Summary is written.
-- **Model Tiering (D1).** Tier-Mid is the flat default; the Executor self-escalates to Tier-High when stuck and notes it in its report. Tiers above Tier-High are used only when the Boss names them.
-- **Tiered Verification (D6).** Affected tests during development; the full suite at job wrap-up and before release only. Acceptance cites a written Verification Record, never the Executor's self-report.
+- **Model Tiering (D1).** Tier-Mid is the flat default; the Executor self-escalates to Tier-High when stuck and notes it in its report. Tiers above Tier-High are used only when explicitly designated by the developer.
+- **Tiered Verification (D6).** Affected tests during development (plus dependents and smoke scope at routine job wrap-up); the full suite runs before release (or at release-shipping wrap-up) only. Acceptance cites a written Verification Record, never the Executor's self-report.
 - **Render Acceptance (D8).** UI changes are rendered from real code and confirmed under a graded rule before packaging. Hand-drawn mockups are prohibited as previews.
 - **Delivery (D15).** Large releases ship with an Acceptance Checklist executed on physical hardware. Merge and release are decoupled: merge follows Manager acceptance; real-device acceptance gates the formal release.
 
@@ -111,17 +111,17 @@ Full spec: [Development Workflow Spec](docs/02-workflow-spec.md). Android implem
 | `docs/` | The spec corpus: [Glossary](docs/00-glossary.md), [Team Architecture](docs/01-team-architecture.md), [Workflow Spec](docs/02-workflow-spec.md), [Android Profile](docs/03-android-profile.md), [Capabilities and Extensions](docs/04-capabilities-and-extensions.md), [Platform Access and Credentials](docs/05-platform-access-and-credentials.md), [Field Lessons](docs/06-field-lessons.md), [Dual-Track Workflow](docs/07-dual-track-workflow.md) (on-demand surge runbook), [Dependencies](docs/08-dependencies.md) (single source for quotas and expiry dates), [Quickstart](docs/90-quickstart.md) (first full cycle in about two hours); plus the [Agent Bootstrap](AGENT_BOOTSTRAP.md) and the [Changelog](CHANGELOG.md) at the repository root |
 | `templates/` | [Task Package](templates/task-package.md), [Result Envelope](templates/result-envelope.md), [Session Handoff](templates/session-handoff.md), [Verification Record](templates/verification-record.md), [Always-on Rules](templates/always-on-rules.md), [Release Checklist](templates/release-checklist.md) |
 | `checklists/` | [Rules Pruning](checklists/rules-pruning.md) |
-| `scripts/` | [Heavy-Job Lock](scripts/heavy-lock.sh), [Gradle Dual Cache](scripts/gradle-dual-cache.md), [Cloud Device Smoke Round](scripts/testlab-smoke.sh), [Usage Snapshot Hook](scripts/usage-snapshot-hook.sh) |
+| `scripts/` | [Reference Integrity Checker](scripts/check-references.py), [Dispatch & Envelope Validator](scripts/validate-dispatch.py), [Heavy-Job Lock](scripts/heavy-lock.sh), [Gradle Dual Cache](scripts/gradle-dual-cache.md), [Cloud Device Smoke Round](scripts/testlab-smoke.sh), [Usage Snapshot Hook](scripts/usage-snapshot-hook.sh) |
 
 ---
 
 ## How to Adopt This Playbook
 
 1. **Set up the two environments.** Use the subscription sandbox as the Manager Environment and one small cloud development machine as a Worker Node (a free tier suffices); builds, signing, and long jobs run only on Worker Nodes. The video and 3D render capabilities attach later, on demand (a dedicated node, or an isolated boundary on the same node). See [Environment Topology](docs/01-team-architecture.md#a9-environment-topology).
-2. **Fix the four roles and the sequence.** The Boss only decides and accepts; the Manager only packages and verifies; the Executor only implements Task Packages; Collaborators connect on demand. See [Team Architecture](docs/01-team-architecture.md).
+2. **Fix the four roles and the sequence.** The developer owns workflow design, scoping decisions, and final acceptance; the Manager packages and verifies; the Executor implements Task Packages; Collaborators connect on demand. See [Team Architecture](docs/01-team-architecture.md).
 3. **Install three disciplines first.** The Task Package contract (D3), Quota Circuit Breakers (D4), and the Delivery discipline (D15) come first; the rest follows. See [Development Workflow Spec](docs/02-workflow-spec.md).
 4. **Connect Collaborators on demand.** Code hosting and the notification channel first; compute, Cloud Device Testing, and backup one at a time as projects require, with each credential placed in its storage domain. See [Platform Access and Credentials](docs/05-platform-access-and-credentials.md).
-5. **Run one small project end to end.** Validate the role split and the gates with one full release cycle (decide → package → build → verify → accept) before scaling to parallel projects. See [Proven Capabilities](docs/04-capabilities-and-extensions.md#proven-capabilities).
+5. **Run one small project end to end.** Validate the role split and the gates with one full release cycle (scope & decide → package → build → verify → accept) before scaling to parallel projects. See [Proven Capabilities](docs/04-capabilities-and-extensions.md#proven-capabilities).
 6. **Gate every release.** Render previews for UI changes; run a cloud-device Smoke Round where [D12](docs/02-workflow-spec.md#d12-cloud-device-testing) makes it mandatory; for large releases, execute the Acceptance Checklist on physical hardware. See the [Release Checklist](templates/release-checklist.md) (which carries the Manager pre-package gate as its Section A).
 
 ---
@@ -136,7 +136,7 @@ Free-tier figures in this playbook are orders of magnitude as of writing. Platfo
 
 ## Acknowledgments
 
-Thanks to Haoyong API (hhyapi.cc) for providing the model services behind this workflow's current metered seats.
+Thanks to the standard-protocol metered API providers and free-tier platform services that allow this workflow to extend capacity on demand at low cost.
 
 ---
 

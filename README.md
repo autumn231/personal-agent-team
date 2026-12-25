@@ -36,7 +36,7 @@
 
 ```mermaid
 flowchart TB
-    B["老板（真人）"]
+    B["开发者（流程设计者 · 真人）"]
     subgraph OFFICE["办公室（经理环境 · 枢纽）"]
         M["经理 · Muse"]
     end
@@ -46,7 +46,7 @@ flowchart TB
         R["Blender 无头渲染"]
     end
     C["协作者（平台与服务）"]
-    B -->|"1 定方向、逐条拍板"| M
+    B -->|"1 定界与决策"| M
     M -->|"2 任务包"| E
     E -->|"3 以证据回报"| M
     M -->|"4 验收后的交付"| B
@@ -80,7 +80,7 @@ flowchart TB
 - **渲染能力**：视频渲染、静帧与合成、Blender 无头渲染，按需接入（独立节点或同机隔离边界）。
 - **平台与检索**：Cloudflare（官方文档检索与 API 管理）；Parallel（经官方托管 MCP 做网页检索，匿名档、无凭证）；URNetwork（分布式网络代理出站）。
 - **内容生产**：NotebookLM，基于来源的笔记本；API 能力面不完整，API 之外的功能走网页端或不用。
-- **通知通道**：即时消息推送服务，向老板送达交付与拍板通知（服务商不具名）。
+- **通知通道**：即时消息推送服务，向开发者送达交付与决策确认通知（服务商不具名）。
 
 工作流层面的已验证能力：真实应用的持续迭代与发版、多项目并行维护、远程算力任务编排、内容与多媒体生产协作（文本、代码驱动视频、3D 建模渲染）、自动化值守。逐项定义见 [已验证能力](docs/04-capabilities-and-extensions.md#proven-capabilities)（英文）。
 
@@ -92,11 +92,11 @@ flowchart TB
 
 ## 核心机制
 
-- **决策先行（D0）**：方案类事项先完成全部调研，再逐条提交老板确认。
+- **决策先行（D0）**：方案类事项先完成全部调研，再逐条提交开发者决策确认。
 - **任务包契约（D3）**：目标与验收口径、定义点、引用点、受影响测试、禁区与提交要求齐备；执行者在实现路径上自主，红线只约束结果。
 - **额度熔断（D4）**：开工前、切会话、整单收尾三个必查点读取官方用量；触及阈值即按规定限制或停工，并写状态摘要。
-- **模型分档（D1）**：默认中档；执行者啃不动时可自升一档并在汇报里注明；更高档位仅老板点名时使用。
-- **分级验证（D6）**：开发中只跑受影响测试，全量仅在整单收尾与发版前；验收以书面验证记录为准，不认执行者自报。
+- **模型分档（D1）**：默认中档；执行者啃不动时可自升一档并在汇报里注明；更高档位仅开发者显式指定时使用。
+- **分级验证（D6）**：开发中与常规整单收尾只跑受影响测试及必要冒烟，全量测试仅在发版前（及含发版的整单收尾）运行；验收以书面验证记录为准，不认执行者自报。
 - **先渲染后编包（D8）**：界面改动先以真实代码渲染预览、按改动大小分级确认后才打包；手绘示意图不得充当预览。
 - **交付（D15）**：大版附验收清单，在真实设备上逐条执行；合线与发版解耦——经理验收通过即合线，真机验收门禁正式发版。
 
@@ -111,7 +111,7 @@ flowchart TB
 | `docs/` | 规范正文（均为英文）：[术语表](docs/00-glossary.md)、[团队架构](docs/01-team-architecture.md)、[工作流规范](docs/02-workflow-spec.md)、[Android 技术栈包](docs/03-android-profile.md)、[能力与拓展](docs/04-capabilities-and-extensions.md)、[平台接入与凭证](docs/05-platform-access-and-credentials.md)、[实测经验与教训](docs/06-field-lessons.md)、[双流程攻坚手册（按需）](docs/07-dual-track-workflow.md)、[依赖清单](docs/08-dependencies.md)（额度与到期日单一来源）、[快速上手](docs/90-quickstart.md)；根目录另有 [Agent 接手入口](AGENT_BOOTSTRAP.md) 与 [更新日志](CHANGELOG.md) |
 | `templates/` | [任务包](templates/task-package.md)、[回执](templates/result-envelope.md)、[交接摘要](templates/session-handoff.md)、[验证记录](templates/verification-record.md)、[常开规则范本](templates/always-on-rules.md)、[发版交付与验收清单](templates/release-checklist.md)（均为英文） |
 | `checklists/` | [规则瘦身复核](checklists/rules-pruning.md)（英文） |
-| `scripts/` | [重型任务互斥锁](scripts/heavy-lock.sh)、[Gradle 双缓存](scripts/gradle-dual-cache.md)、[云真机冒烟](scripts/testlab-smoke.sh)、[用量快照钩子](scripts/usage-snapshot-hook.sh) |
+| `scripts/` | [引用完整性校验](scripts/check-references.py)、[派单与回执校验](scripts/validate-dispatch.py)、[重型任务互斥锁](scripts/heavy-lock.sh)、[Gradle 双缓存](scripts/gradle-dual-cache.md)、[云真机冒烟](scripts/testlab-smoke.sh)、[用量快照钩子](scripts/usage-snapshot-hook.sh) |
 
 ---
 
@@ -121,7 +121,7 @@ flowchart TB
 2. **定四角色与时序**：开发者负责流程设计、定界决策与终验，经理负责拆包与验收，执行者只按任务包落地，协作者按需接入。见 [团队架构](docs/01-team-architecture.md)（英文）。
 3. **先落三条纪律**：任务包契约（D3）、额度熔断（D4）与交付纪律（D15）先行，其余随后补齐。见 [开发工作流规范](docs/02-workflow-spec.md)（英文）。
 4. **按需接协作者**：先接代码托管与通知通道；算力、云真机测试与备份按项目需要逐个接入，凭证按存放域分置。见 [平台接入与凭证](docs/05-platform-access-and-credentials.md)（英文）。
-5. **先跑通一个小项目**：以一个完整版本周期（拍板 → 拆包 → 落地 → 验收 → 终验）验证分工与门禁，再扩到多项目并行。见 [已验证能力](docs/04-capabilities-and-extensions.md#proven-capabilities)（英文）。
+5. **先跑通一个小项目**：以一个完整版本周期（定界与决策 → 拆包 → 落地 → 验收 → 终验）验证分工与门禁，再扩到多项目并行。见 [已验证能力](docs/04-capabilities-and-extensions.md#proven-capabilities)（英文）。
 6. **发版走门禁**：界面改动先渲染预览；云真机冒烟按 [D12](docs/02-workflow-spec.md#d12-cloud-device-testing) 的强制情形执行；大版在真机上执行验收清单。见 [发版清单](templates/release-checklist.md)（英文，含经理打包门禁一节）。
 
 ---
@@ -136,7 +136,7 @@ flowchart TB
 
 ## 鸣谢
 
-感谢好好用 API（hhyapi.cc）为本工作流当前的按量付费席位提供模型服务支持。
+感谢提供兼容标准协议的按量付费 API 接口与各类免费层平台服务，使本工作流能够在低成本前提下按需扩展能力。
 
 ---
 

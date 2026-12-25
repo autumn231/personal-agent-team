@@ -34,7 +34,7 @@
 
 ## Acceptance
 - UI changes pass Render Acceptance before packaging.
-- The full test suite runs at job wrap-up and before release only; all other stages run the affected subset.
+- The full test suite runs before release (and at job wrap-up only when the job ships a release); all other stages run the affected subset (plus dependents and smoke scope per D6.1).
 
 ## No-Go Zones
 - Signing and release material stays on the Build Machine; never in a repository, never in a routine backup in plaintext. The only exception is the encrypted disaster-recovery archive (see P3.5), whose passphrase the Boss holds alone.

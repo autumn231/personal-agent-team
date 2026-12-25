@@ -18,7 +18,7 @@ This table is the **single source of truth** for dependency figures: free-tier a
 | Overflow compute | Modal | USD 30 of free credit per month | Credit program may change; spend is approval-gated | Monthly reset | — |
 | Code hosting and CI | GitHub | 2,000 CI minutes per month | Free-tier minutes set by the provider | — | Build Machine retains full runs |
 | AI subscription seats (Manager, Executor) | Google AI Pro / Antigravity | Included with the subscription | Plan terms and quota policy may change | Subscription term | Metered seats for the same model families (see [07](07-dual-track-workflow.md)) |
-| Metered model seats | Haoyong API (hhyapi.cc) | None (per-token billing) | Pricing and availability set by the provider; seats are closed by default | — | Any OpenAI-compatible or Anthropic-native relay; seats are pluggable (see [07](07-dual-track-workflow.md)) |
+| Metered model seats | Pluggable metered API (OpenAI-compatible / Anthropic-native) | None (per-token billing) | Pricing and availability set by the provider; seats are closed by default | — | Any OpenAI-compatible or Anthropic-native API provider; when metered seats are unavailable, fall back to the subscription Routine Track (see [07](07-dual-track-workflow.md)) |
 | Network egress | URNetwork | 30 GiB of traffic per day | Free-tier allowance set by the provider | Daily reset | — |
 | Notification | Push service (see the Access Inventory, [P1](05-platform-access-and-credentials.md#p1-access-inventory)) | 300 messages per day | Free-tier allowance set by the provider | Daily reset | — |
 | Deployment | EdgeOne Pages | Free tier, sufficient for small projects | Free-tier limits set by the provider | — | Evaluate a paid tier only after limits are exceeded |
@@ -34,13 +34,13 @@ This table is the **single source of truth** for dependency figures: free-tier a
 
 This section records the **current** product mapping for the abstract Model Tiers of [D1](02-workflow-spec.md#d1-model-tiering). It is a current mapping, not normative text: product names and effort levels change, and if a product is renamed or withdrawn, the abstract Tier names govern and this table is simply updated.
 
-| Abstract tier | Current product mapping |
+| Abstract tier | Current capability-tier mapping |
 |---|---|
-| Tier-Low (sub-agent exploration; deletion-class / mechanical pending-test items) | Antigravity Hydrogen, Low effort |
-| Tier-Mid (the default; routine work runs here) | Antigravity Neon, Medium effort |
-| Tier-High (complex batches; self-escalation under D1) | Antigravity Neon, High effort; Antigravity Hydrogen, High effort (historical/fallback for heavy rework; sub-agent variant: `hydrogen-tiered-high`) |
-| Tier-XHigh (the tier above Tier-High; named use only) | Antigravity Neon, Extra-High effort |
-| Not for routine use | Antigravity Carbon family |
+| Tier-Low (sub-agent exploration; deletion-class / mechanical pending-test items) | Fast / lightweight model tier, Low reasoning effort |
+| Tier-Mid (the default; routine work runs here) | Balanced / standard model tier, Medium reasoning effort |
+| Tier-High (complex batches; self-escalation under D1) | Balanced / standard model tier, High reasoning effort (or fast/high-effort fallback for heavy rework and high-effort sub-agents) |
+| Tier-XHigh (the tier above Tier-High; named use only) | Max-reasoning tier, Extra-High effort |
+| Not for routine use | Reserved / non-routine model family (explicitly designated use only) |
 
 **Excluded under [D1.5](02-workflow-spec.md#d1-model-tiering):** the Claude model family bundled inside the Executor tool (Antigravity); its bundled quota is not used for production work. The exclusion is scoped to that bundled pool only — the same model family MAY be called through metered seats (see Metered model seats above) or through standalone products, where the quota logic differs.
 

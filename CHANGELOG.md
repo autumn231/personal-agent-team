@@ -2,6 +2,19 @@
 
 All notable changes to this playbook are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); entries are dated rather than versioned, matching how the playbook itself is maintained.
 
+## [2026-12-25] — Narrative alignment, redaction, and link fixes
+
+### Changed
+
+- **Bilingual narrative alignment** ([README.md](README.md), [README.en.md](README.en.md), [00](docs/00-glossary.md), [A2.4](docs/01-team-architecture.md#a2-boss), [C1.2](docs/04-capabilities-and-extensions.md#c1-continuous-iteration-and-release-pipeline)): unified the human role framing as Developer (Workflow Designer) across both READMEs (including diagrams, Worker Node terminology, and retention of independent development capability), clarified `Boss` as a stable clause identifier for this role, and framed A2.4 and C1.2 as division-of-labor boundaries during active batches.
+- **Validation tooling listed in READMEs** ([README.md](README.md), [README.en.md](README.en.md)): added `scripts/check-references.py` and `scripts/validate-dispatch.py` to the `scripts/` layout row in both READMEs.
+- **Sanitization and abstraction** ([08](docs/08-dependencies.md), [05](docs/05-platform-access-and-credentials.md), [D3.2](docs/02-workflow-spec.md#d3-task-package-contract), [README.md](README.md), [README.en.md](README.en.md)): replaced internal model codenames in the tier mapping with generic capability-tier descriptions, removed a non-existent local linter name from D3.2, abstracted metered model seat references to pluggable standard-protocol APIs with fallback to the subscription Routine Track, and removed third-party relay domain names.
+- **Full-suite verification wording** ([README.md](README.md), [README.en.md](README.en.md), [templates/always-on-rules.md](templates/always-on-rules.md)): aligned full-suite timing with [D6.1](docs/02-workflow-spec.md#d6-tiered-verification) (before release or release-shipping wrap-up only).
+
+### Fixed
+
+- **Changelog links** ([CHANGELOG.md](CHANGELOG.md)): added the missing `docs/` prefix to four links in the 2026-12-24 entry and converted two removed `index.md` links in 2026-12-03 entries to plain text.
+
 ## [2026-12-24] — Standards review: device evidence, lifecycle, open-sourcing hygiene
 
 ### Added
@@ -13,9 +26,9 @@ All notable changes to this playbook are recorded here. The format follows [Keep
 
 ### Changed
 
-- **Evidence-class recording** ([D12.4](02-workflow-spec.md#d12-cloud-device-testing), [AND4.6](03-android-profile.md#and4-pre-release-smoke-round)): device-testing reports name device type and input source behind every pass.
-- **Credential pointer** ([P5.5](05-platform-access-and-credentials.md#p5-handling-prohibitions)) and **release checklist** lifecycle regression item added.
-- **Dependencies partial recheck** ([08](08-dependencies.md)): cloud-device-testing allowance confirmed in practice 2026-12-24; other figures keep their 2026-12-05 date.
+- **Evidence-class recording** ([D12.4](docs/02-workflow-spec.md#d12-cloud-device-testing), [AND4.6](docs/03-android-profile.md#and4-pre-release-smoke-round)): device-testing reports name device type and input source behind every pass.
+- **Credential pointer** ([P5.5](docs/05-platform-access-and-credentials.md#p5-handling-prohibitions)) and **release checklist** lifecycle regression item added.
+- **Dependencies partial recheck** ([08](docs/08-dependencies.md)): cloud-device-testing allowance confirmed in practice 2026-12-24; other figures keep their 2026-12-05 date.
 
 ## [2026-12-21] — Weekly standards review: field lessons and skill-set governance
 
@@ -160,7 +173,7 @@ A post-publication consistency pass over the whole corpus: the two READMEs re-al
 
 ### Added
 
-- **Architecture clauses under reference checking**: the checker (scripts/check-references.py) now covers the A series of [docs/01](docs/01-team-architecture.md) alongside the D, AND, C, P, and L series; the generated [index](index.md) includes them, and both scripts answer `--help`.
+- **Architecture clauses under reference checking**: the checker (scripts/check-references.py) now covers the A series of [docs/01](docs/01-team-architecture.md) alongside the D, AND, C, P, and L series; the generated `index.md` includes them, and both scripts answer `--help`.
 - **Body-section validation**: scripts/validate-dispatch.py now verifies that a Task Package carries its numbered body sections (all six for the Full tier; sections 1, 4, and 5 for the Lite tier), not only its front matter.
 - **Filled verification-record example** in [templates/verification-record.md](templates/verification-record.md), and the optional `rework_summary` field (D6.4) in [templates/session-handoff.md](templates/session-handoff.md).
 
@@ -177,7 +190,7 @@ The published playbook gained its documentation tooling: machine-checked referen
 
 ### Added
 
-- **Reference-integrity checking** (scripts/check-references.py): local links, heading anchors, and clause-ID citations are verified across the corpus; CI runs the check on every push and regenerates the [cross-reference index](index.md).
+- **Reference-integrity checking** (scripts/check-references.py): local links, heading anchors, and clause-ID citations are verified across the corpus; CI runs the check on every push and regenerates the cross-reference index (`index.md`).
 - **Verification record as an acceptance requirement** (A3.2, D6.7): acceptance MUST cite a written verification record; no record, no acceptance.
 - **Task Package schema**: the front-matter form of [templates/task-package.md](templates/task-package.md), validated before dispatch by scripts/validate-dispatch.py.
 - **Single source for platform figures** ([docs/08](docs/08-dependencies.md)): free-tier allowances, expiries, and evaluation deadlines live in that table only; other documents state the rule and point there.
