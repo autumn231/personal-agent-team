@@ -19,7 +19,7 @@ This document is an **on-demand runbook**: load it when the Developer opens a su
 | Review seat | A cost-effective metered model, called by API | A second, independent review of specifications and diffs |
 | Consultation seat | A top-tier metered model, called by API | Adjudication on the hardest design questions only |
 
-Which provider currently supplies the metered seats is a current selection, recorded in [08 Dependencies](08-dependencies.md) — seats are pluggable; replacing the provider changes connection configuration and credential storage only. One current selection under [D1.5](02-workflow-spec.md#d1-model-tiering): a model family bundled in the Executor's own subscription is not used inside the Executor, because its bundled quota is too small to be useful; the same family is called through the metered seats instead.
+Which provider currently supplies the metered seats is a current selection, recorded in [08 Dependencies](08-dependencies.md) — seats are pluggable; replacing the provider changes connection configuration and credential storage only. One current selection under [D1.5](02-workflow-spec.md#d1-model-tiering): a model family bundled in the Executor's own subscription is not used inside the Executor, because its bundled quota is too small to be useful; the same family is called through the metered seats instead. Any third-party or aggregated metered API endpoint used for these seats is subject to the data-retention, training, and sanitization boundary of [P5.7](05-platform-access-and-credentials.md#p5-handling-prohibitions).
 
 ## Surge Track
 
